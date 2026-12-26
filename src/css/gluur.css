@@ -89,7 +89,7 @@ html[data-theme='dark'] {
 
 /* Notes and warnings: one shape, and a colour at the edge. */
 .alert { --ifm-alert-background-color: var(--raised); --ifm-alert-foreground-color: var(--ifm-font-color-base); --ifm-alert-shadow: none; border-left-width: 4px; border-radius: 0; }
-[class*='admonitionHeading'] { text-transform: none; font-size: 1rem; }
+.alert [class*='admonitionHeading'] { text-transform: none; font-size: 1rem; }
 .alert--secondary, .alert--info, .alert--success { --ifm-alert-border-color: #8a909c; }
 .alert--warning { --ifm-alert-border-color: var(--yellow); }
 .alert--danger { --ifm-alert-border-color: #d0473d; }
