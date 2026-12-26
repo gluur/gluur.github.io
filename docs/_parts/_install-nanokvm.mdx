@@ -23,7 +23,7 @@ Everything on the card is erased.
 1. Check the image. `VERSION` is the version that you downloaded:
 
    ```bash
-   shasum -a 256 -c gluur-sg2002-VERSION.img.sha256
+   shasum -a 256 -c gluur-nanokvm-VERSION.img.sha256
    ```
 
    The output ends with `OK`.
@@ -34,14 +34,14 @@ Everything on the card is erased.
 
    ```bash
    diskutil unmountDisk /dev/diskN
-   sudo dd if=gluur-sg2002-VERSION.img of=/dev/rdiskN bs=4m
+   sudo dd if=gluur-nanokvm-VERSION.img of=/dev/rdiskN bs=4m
    diskutil eject /dev/diskN
    ```
 
    On Linux, replace `sdX` with the name of the card:
 
    ```bash
-   sudo dd if=gluur-sg2002-VERSION.img of=/dev/sdX bs=4M conv=fsync
+   sudo dd if=gluur-nanokvm-VERSION.img of=/dev/sdX bs=4M conv=fsync
    ```
 
 4. Take the original card out of the device, and put the new one in.
