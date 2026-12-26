@@ -1,6 +1,6 @@
 # Gluur documentation
 
-The website of Gluur, <https://gluur.github.io>. It is made with [Docusaurus](https://docusaurus.io).
+The website of Gluur, <https://gluur.github.io>. Gluur is open source software to see and control a computer from a browser, and it opens the [video stack](docs/project/open-video.mdx) too, wherever that is possible. The site is made with [Docusaurus](https://docusaurus.io).
 
 ## Working on it
 

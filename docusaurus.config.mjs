@@ -36,7 +36,7 @@ export default {
     footer: {
       links: [
         { title: 'Documentation', items: [{ label: 'Getting started', to: '/docs/' }, { label: 'Supported hardware', to: '/docs/hardware/' }, { label: 'Troubleshooting', to: '/docs/troubleshooting/' }] },
-        { title: 'Project', items: [{ label: 'Status', to: '/docs/project/status/' }, { label: 'Source code', to: '/docs/project/source-code/' }, { label: 'GitHub', href: 'https://github.com/gluur' }] },
+        { title: 'Project', items: [{ label: 'Open video stack', to: '/docs/project/open-video/' }, { label: 'Status', to: '/docs/project/status/' }, { label: 'Source code', to: '/docs/project/source-code/' }, { label: 'GitHub', href: 'https://github.com/gluur' }] },
       ],
       copyright: 'Gluur is an independent project. The makers of the devices named here did not make it and do not support it.',
     },

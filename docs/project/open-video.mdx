@@ -1,0 +1,58 @@
+---
+title: Open video stack
+description: Which parts of the video path in Gluur are open source, which ones we wrote ourselves, and what is still closed.
+---
+
+Gluur opens the whole video stack of a KVM, wherever that is possible: the drivers that capture the picture, the firmware that encodes it, the server that sends it, and the page that shows it. The aim is that you can read, change, and build all of these parts yourself.
+
+:::note[Not everything is public yet]
+
+The kernel, the drivers, and our encoder firmware are public. The server, with the page and the code that controls the video, is not public yet.
+
+:::
+
+The original systems of the NanoKVM and JetKVM have an open server, but it depends on video parts that come only as finished files. Nobody else can fix a fault in such a file, add a screen size, or check what it does. We replace these files with source code. Where we cannot, this page says so.
+
+## NanoKVM Cube and PCIe
+
+On these devices, everything that runs on the main chip to turn the HDMI signal into video for your browser has source code. The picture passes these parts, from top to bottom:
+
+| Part | Original system | Gluur | License |
+|---|---|---|---|
+| Firmware inside the HDMI chip | Closed | Closed, unchanged | None for the source |
+| Drivers that capture and scale the picture | Open | Open, with our fixes | GPL |
+| Driver of the H.264 encoder | Open | Open, with our fixes | GPL |
+| Firmware of the H.264 encoder | Closed | **Open, written by us** | MIT |
+| Library that controls capture and encoding | Closed | **Open, written by us** | MIT |
+| Driver that encrypts the video in the chip | None | **Open, written by us** | GPL-2.0-only |
+| Server and page in the browser | Open | **Open, written by us** | BSD-3-Clause |
+
+The drivers are in [`linux-sg2002`](https://github.com/gluur/linux-sg2002). The source of the encoder firmware is there too, in [`firmware/coda980`](https://github.com/gluur/linux-sg2002/tree/main/firmware/coda980), together with the assembler that builds it. The control library is a part of the server.
+
+Our encoder firmware runs on both of our test devices, a Cube and a PCIe card. It is the same file as in version `v0.1.0` of `linux-sg2002`.
+
+## Raspberry Pi 4 and PiKVM
+
+The drivers for the HDMI input and the encoder are open and belong to Linux. The encoder in the chip needs closed firmware by the makers of the Raspberry Pi. That firmware also starts the device, so Gluur cannot avoid it completely.
+
+For the video, there is an open way around it: the processor can encode instead of the chip. We wrote an encoder for computer screens in Rust that is fast enough for this. On a Raspberry Pi 4, it made 47 to 120 pictures per second at 1920 × 1080, measured with test pictures. It is not in the server yet.
+
+## JetKVM
+
+The original system uses a closed encoder driver and closed video libraries. We chose a Linux kernel with an open driver for the encoder, written by another project. It has not run on a real device yet.
+
+## What is still closed
+
+| Part | Devices | Why |
+|---|---|---|
+| Firmware inside the HDMI chip | NanoKVM | It is stored in that chip, and we do not change it |
+| Start code inside the main chip | All | It is fixed in the chip |
+| Firmware of the video chip | Raspberry Pi 4, PiKVM | The makers give no source, and the device needs it to start |
+| Code that sets up the memory | JetKVM | The maker of the chip gives no source |
+| Firmware for H.265 video | NanoKVM | Our kernel release contains it, but Gluur sends H.264 and does not use it |
+| Firmware for Wi-Fi and Bluetooth | Boards with these chips | The makers give no source. It has no part in the video |
+
+## Next steps
+
+- [Get the source code](source-code.mdx)
+- [See what works today](status.mdx)

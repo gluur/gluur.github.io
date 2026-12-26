@@ -3,13 +3,13 @@ title: Source code and licenses
 description: Where the parts of Gluur are, and under which licenses.
 ---
 
-Gluur has several repositories, because its parts have different licenses and versions.
+Gluur has several repositories, because its parts have different licenses and versions. Together they hold the source of everything that we wrote, including the [video stack](open-video.mdx).
 
 | Repository | Contents | License | Public |
 |---|---|---|---|
-| `server` | The server and the page in the browser, in Rust | BSD-3-Clause, with some MIT parts | Not yet |
+| `server` | The server, its video control, and the page in the browser, in Rust | BSD-3-Clause, with some MIT parts | Not yet |
 | `image` | Puts all parts together into an SD card image | GPL-3.0 | Not yet |
-| [`linux-sg2002`](https://github.com/gluur/linux-sg2002) | Linux 5.10, drivers, and firmware for the NanoKVM boards | GPL-2.0-only for our parts, MIT for the encoder firmware | Yes |
+| [`linux-sg2002`](https://github.com/gluur/linux-sg2002) | Linux 5.10, video drivers, and our H.264 encoder firmware for the NanoKVM boards | GPL-2.0-only for our parts, MIT for the encoder firmware | Yes |
 | [`boot-sg2002`](https://github.com/gluur/boot-sg2002) | The first boot files for the NanoKVM boards | BSD-3-Clause for our scripts | Yes |
 | [`gluur.github.io`](https://github.com/gluur/gluur.github.io) | This documentation | BSD-3-Clause | Yes |
 

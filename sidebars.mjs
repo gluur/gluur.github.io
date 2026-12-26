@@ -5,6 +5,6 @@ export default {
     { type: 'category', label: 'Using a computer', items: ['using/screen-keyboard-mouse', 'using/power', 'using/virtual-drive', 'using/device-screen'] },
     { type: 'category', label: 'Managing a device', items: ['managing/users', 'managing/login', 'managing/network', 'managing/certificate', 'managing/updates', 'managing/ai-agents', 'managing/settings-file'] },
     'troubleshooting',
-    { type: 'category', label: 'About the project', items: ['project/status', 'project/source-code', 'project/adding-a-device'] },
+    { type: 'category', label: 'About the project', items: ['project/open-video', 'project/status', 'project/source-code', 'project/adding-a-device'] },
   ],
 };
