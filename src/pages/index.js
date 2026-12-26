@@ -5,18 +5,36 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import Eyes from '@site/src/components/Eyes';
 import { Boards } from '@site/src/components/boards';
 
+const states = { closed: 'Still closed', open: 'Open, with our fixes', ours: 'Open, written by us' };
+const path = [
+  ['HDMI chip', 'closed', 'Its firmware is stored in the chip'],
+  ['Capture drivers', 'open', 'Read and scale the picture'],
+  ['Encoder firmware', 'ours', 'Makes H.264 inside the chip'],
+  ['Video control', 'ours', 'Replaces the closed library'],
+  ['Server and page', 'ours', 'Bring the video to your browser'],
+];
+
 export default function Home() {
   return (
     <Layout title="See and control a computer from your browser" description="Gluur is open source software for small KVM-over-IP devices such as the NanoKVM, the Raspberry Pi, and PiKVM, including the video stack.">
       <header className="hero-gluur"><div>
         <div>
           <h1>Your computer, from any browser</h1>
-          <p>Gluur is open source software for small devices that plug into a computer. You see its screen and use its keyboard, mouse, and power button, even in the BIOS or after a crash.</p>
+          <p>Gluur is open source software for small devices that plug into a computer. You see its screen and use its keyboard, mouse, and power button, even in the BIOS or after a crash. The video stack is open too, wherever that is possible.</p>
           <Link className="button button--dark" to="/docs/">Read how it works</Link>
           <Link className="button button--line" to="/docs/hardware/">Find your device</Link>
         </div>
         <Eyes />
       </div></header>
+      <section className="open-video"><div>
+        <h2>Open source, down to the video encoder</h2>
+        <p className="open-video__lead">The original system of the NanoKVM comes with a closed video library and closed encoder firmware. We wrote our own for both. Where a part is still closed, we say so.</p>
+        <ol className="path" aria-label="The way of the picture on a NanoKVM">
+          {path.map(([name, state, text]) => <li key={name} className={`path__${state}`}><strong>{name}</strong><span className="path__state">{states[state]}</span><span>{text}</span></li>)}
+        </ol>
+        <p className="open-video__note">This is the path of the picture on the NanoKVM Cube and PCIe. The server, with the video control and the page, is not public yet.</p>
+        <Link className="button button--primary" to="/docs/project/open-video/">See what is open on each device</Link>
+      </div></section>
       <main className="front">
         <section className="split">
           <div>
@@ -32,9 +50,6 @@ export default function Home() {
           </div>
           <img src={useBaseUrl('/img/live.png')} alt="The Gluur page in a browser, with the screen of a simulated computer and buttons for keys, power, disk, full screen, and settings" width="1280" height="800" />
         </section>
-        <h2>Open source, down to the video encoder</h2>
-        <p>On devices such as the NanoKVM, important parts that capture and encode the picture originally come only as finished files without source. Gluur replaces them with open ones wherever that is possible. For the NanoKVM, we wrote the firmware of the H.264 encoder and the code that controls it ourselves.</p>
-        <p><Link className="plain-link" to="/docs/project/open-video/">See what is open, and what is still closed</Link>.</p>
         <h2>Supported hardware</h2>
         <Boards />
       </main>

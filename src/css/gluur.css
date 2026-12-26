@@ -138,6 +138,20 @@ kbd { background: var(--raised); border: 1px solid var(--rule); box-shadow: none
 .hero-gluur .button--line:hover { background: var(--ink); color: #fff; }
 .hero-gluur :focus-visible { outline-color: var(--ink); }
 .hero-gluur svg { width: 100%; max-width: 420px; justify-self: center; }
+/* The open video stack: a dark band with the way of the picture. */
+.open-video { background: var(--ink); color: #f1f2f4; border-bottom: 1px solid #353a44; }
+.open-video > div { max-width: var(--ifm-container-width-xl); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem; }
+.open-video h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.1; letter-spacing: -.015em; color: #fff; }
+.open-video__lead { font-size: 1.125rem; max-width: 62ch; }
+.open-video__note { color: #a9afbb; font-size: .9375rem; }
+.path { list-style: none; margin: 2rem 0 1.25rem; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+.path li { background: #22252c; border-top: 4px solid var(--yellow); padding: .875rem 1rem 1rem; font-size: .9375rem; }
+.path li > * { display: block; }
+.path strong { color: #fff; font-size: 1.0625rem; }
+.path__state { color: var(--yellow); font-weight: 600; margin: .125rem 0 .5rem; }
+.path .path__open { border-top-color: #f1f2f4; } .path__open .path__state { color: #f1f2f4; }
+.path .path__closed { border-top: 4px dashed #8a909c; } .path__closed .path__state { color: #a9afbb; }
+@media (max-width: 56rem) { .path { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
 .front { max-width: var(--ifm-container-width-xl); margin: 0 auto; padding: 3.5rem 1.5rem; }
 .front h2 { font-size: 1.75rem; }
 .front .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2.5rem; align-items: center; margin-bottom: 4rem; }
