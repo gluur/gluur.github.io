@@ -30,7 +30,7 @@ export const devices = {
       cubeSide(190, 236) + at([['usbC', 260, 256], ['rj45', 260, 318]]) + rect(230, 270, 60, 11, 2, C.ink2) + name(260, 400, 'Network side'),
     small: [14, 26, 330, 166],
     links: [['power', 276, 64, 52], ['hdmi', 285, 92, 118], ['usb', 276, 122, 184], ['pins', 276, 256, 270], ['net', 284, 318, 344]],
-    over: { pins: ['pins', 'ATX adapter board', 'KVM-B, by USB-C cable'] , power: ['power', 'Power supply', '5 V, only if needed'] },
+    over: { pins: ['pins', 'ATX adapter board', 'KVM-B, USB-C cable'] , power: ['power', 'Power supply', '5 V, only if needed'] },
   },
   'nanokvm-pcie': {
     title: 'NanoKVM PCIe', h: 400,
