@@ -24,7 +24,7 @@ export const boards = [
     power: ['untested', 'With the ATX adapter board'], screen: ['untested', '128 × 64 pixels'], wifi: ['absent', ''], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'There are no signed updates yet'] } },
   { slug: 'nanokvm-pcie', name: 'NanoKVM PCIe', text: 'Card for inside a computer, by Sipeed', stage: 'Video works', state: 'tested', can: {
     video: ['tested', '1920 × 1080 only'], input: ['untested', 'Works on the Cube, which has the same chip'], drive: ['untested', 'Works on the Cube, which has the same chip'],
-    power: ['untested', 'Straight to the front panel pins'], screen: ['untested', '64 × 32 pixels'], wifi: ['missing', 'Optional part of the card. The image loads no driver for it yet'], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'There are no signed updates yet'] } },
+    power: ['untested', 'Straight to the front panel pins'], screen: ['untested', '64 × 32 pixels'], wifi: ['untested', 'Optional part of the card'], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'There are no signed updates yet'] } },
   { slug: 'raspberry-pi-4', name: 'Raspberry Pi 4', text: 'With an HDMI HAT or a USB capture stick', stage: 'Only the encoder was tested', state: 'untested', can: {
     video: ['untested', 'The encoder and the page work with test pictures. No HAT or capture stick was tried'], input: ['untested', usbPi], drive: ['untested', usbPi],
     power: ['untested', 'With your own wiring'], screen: ['untested', 'Optional, with your own wiring'], ...pi } },

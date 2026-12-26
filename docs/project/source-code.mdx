@@ -8,12 +8,14 @@ Gluur has several repositories, because its parts have different licenses and ve
 | Repository | Contents | License | Public |
 |---|---|---|---|
 | `server` | The server, its video control, and the page in the browser, in Rust | BSD-3-Clause, with some MIT parts | Not yet |
-| `image` | Puts all parts together into an SD card image | GPL-3.0 | Not yet |
+| [`image`](https://github.com/gluur/image) | Puts all parts together into an SD card image, and holds the firmware files that images need | GPL-3.0; firmware keeps its own | Yes |
 | [`linux-sg2002`](https://github.com/gluur/linux-sg2002) | Linux 5.10, video drivers, and our H.264 encoder firmware for the NanoKVM boards | GPL-2.0-only for our parts, MIT for the encoder firmware | Yes |
 | [`boot-sg2002`](https://github.com/gluur/boot-sg2002) | The first boot files for the NanoKVM boards | BSD-3-Clause for our scripts | Yes |
 | [`gluur.github.io`](https://github.com/gluur/gluur.github.io) | This documentation | BSD-3-Clause | Yes |
 
 Parts by others keep their own licenses. Each repository lists them.
+
+For a new chip or board, [Adding a platform](https://github.com/gluur/image/blob/main/PLATFORMS.md) says which repository gets what, and in which order.
 
 ## Versions
 
