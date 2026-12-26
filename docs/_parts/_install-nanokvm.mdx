@@ -1,0 +1,51 @@
+import NotPublic from './_not-public.mdx';
+
+<NotPublic />
+
+:::caution
+
+The image has not been started on a real board yet. For the first start, disconnect the cable for the power and reset buttons, and keep the original SD card.
+
+:::
+
+### Before starting
+
+You need:
+
+- a microSD card of 4 GB or more. For installation images of operating systems, use 16 GB or more
+- a computer with a card reader
+- a network cable to a router that gives out addresses
+
+Everything on the card is erased.
+
+### Steps
+
+1. Check the image. `VERSION` is the version that you downloaded:
+
+   ```bash
+   shasum -a 256 -c gluur-sg2002-VERSION.img.sha256
+   ```
+
+   The output ends with `OK`.
+
+2. Find the name of the card. On macOS, use `diskutil list external`. On Linux, use `lsblk`. Compare the size to be sure that it is the card.
+
+3. Write the image. On macOS, replace `N` with the number of the card:
+
+   ```bash
+   diskutil unmountDisk /dev/diskN
+   sudo dd if=gluur-sg2002-VERSION.img of=/dev/rdiskN bs=4m
+   diskutil eject /dev/diskN
+   ```
+
+   On Linux, replace `sdX` with the name of the card:
+
+   ```bash
+   sudo dd if=gluur-sg2002-VERSION.img of=/dev/sdX bs=4M conv=fsync
+   ```
+
+4. Take the original card out of the device, and put the new one in.
+
+5. Connect the cables as in the drawing. Do not hold a button of the device while the power comes on.
+
+6. Wait about three minutes, then continue with [Setting up a device](/docs/getting-started/setting-up/).

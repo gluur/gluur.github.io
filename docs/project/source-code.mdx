@@ -1,0 +1,35 @@
+---
+title: Source code and licenses
+description: Where the parts of Gluur are, and under which licenses.
+---
+
+Gluur has several repositories, because its parts have different licenses and versions.
+
+| Repository | Contents | License | Public |
+|---|---|---|---|
+| `server` | The server and the page in the browser, in Rust | BSD-3-Clause, with some MIT parts | Not yet |
+| `image` | Puts all parts together into an SD card image | GPL-3.0 | Not yet |
+| [`linux-sg2002`](https://github.com/gluur/linux-sg2002) | Linux 5.10, drivers, and firmware for the NanoKVM boards | GPL-2.0-only for our parts, MIT for the encoder firmware | Yes |
+| [`boot-sg2002`](https://github.com/gluur/boot-sg2002) | The first boot files for the NanoKVM boards | BSD-3-Clause for our scripts | Yes |
+| [`gluur.github.io`](https://github.com/gluur/gluur.github.io) | This documentation | BSD-3-Clause | Yes |
+
+Parts by others keep their own licenses. Each repository lists them.
+
+## Versions
+
+All repositories use [semantic versions](https://semver.org/), as Git tags such as `v0.1.0`. A version with a suffix, such as `v0.1.0-dev.5`, comes before the release.
+
+Images are named `gluur-DEVICE-VERSION.img`. `DEVICE` is one device or a family of devices, such as `sg2002` for all boards with that chip.
+
+## Changing the documentation
+
+Each page has a link **Edit this page** at the end. To see your changes on your own computer:
+
+```bash
+git clone https://github.com/gluur/gluur.github.io.git
+cd gluur.github.io
+npm ci
+npm start
+```
+
+The page opens at `http://localhost:3000`.

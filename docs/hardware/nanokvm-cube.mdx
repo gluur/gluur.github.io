@@ -1,0 +1,67 @@
+---
+title: NanoKVM Cube
+description: Gluur on the Sipeed NanoKVM Cube, with ports, cables, installation, and limits.
+---
+
+import Install from '../_parts/_install-nanokvm.mdx';
+import Back from '../_parts/_back-nanokvm.mdx';
+import UsbNumber from '../_parts/_usb-number.mdx';
+
+The NanoKVM Cube is a small box by Sipeed that stands beside the computer. Sipeed also calls it NanoKVM Full. It is the device on which most of Gluur was tested.
+
+## At a glance
+
+| Part | Details |
+|---|---|
+| Processor | SG2002, RISC-V |
+| HDMI input | Up to 1920 × 1080 at 60 Hz |
+| Network | 100 Mbit/s, cable only |
+| Power | 5 V over USB-C, about 1 W |
+| Display | 128 × 64 pixels, white |
+| Power and reset buttons | Through an adapter board with a 9-pin connector (KVM-B) |
+| Storage | microSD card |
+| Name in Gluur | `nanokvm-cube` |
+
+## Connecting
+
+<Drawing name="nanokvm-cube" alt="The top, the HDMI side, and the network side of the NanoKVM Cube, with numbered cables. The table below lists them.">Not to scale.</Drawing>
+
+| | Port on the Cube | Goes to |
+|---|---|---|
+| 1 | USB-C above HDMI (AUX) | A 5 V power supply. Only needed if the computer turns its USB ports off when it shuts down |
+| 2 | HDMI | The HDMI output of the computer |
+| 3 | USB-C below HDMI (PC-USB) | A USB port of the computer. It also powers the Cube |
+| 4 | USB-C on the network side (ATX) | The KVM-B adapter board, with a cable from USB-C to USB-A |
+| 5 | Network | Your router or switch |
+
+The adapter board goes on the front panel pins of the mainboard. Turn the computer off and unplug it before you connect that board.
+
+:::caution
+
+Use a normal 5 V USB supply. Sipeed warns that a supply that gives 12 V without asking can damage the Cube.
+
+:::
+
+## What works
+
+<WhatWorks board="nanokvm-cube" />
+
+<UsbNumber />
+
+## Installing
+
+<Install />
+
+## Going back to the original system
+
+<Back />
+
+## Known limits
+
+- Only a picture of 1920 × 1080 works. Set the computer to that size.
+- The Cube has no clock with a battery. Login codes from an app work only after it got the time from the network.
+
+## Sources
+
+- [NanoKVM introduction](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM/introduction.html) and [quick start](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM/quick_start.html), Sipeed
+- [Linux for SG2002 KVM boards](https://github.com/gluur/linux-sg2002), the kernel and drivers of the image

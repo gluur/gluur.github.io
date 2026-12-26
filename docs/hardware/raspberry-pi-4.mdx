@@ -1,0 +1,160 @@
+---
+title: Raspberry Pi 4
+description: Gluur on a Raspberry Pi 4 with an HDMI HAT or capture stick, with wiring for buttons and a display.
+---
+
+import NotPublic from '../_parts/_not-public.mdx';
+import UsbNumber from '../_parts/_usb-number.mdx';
+
+With an HDMI HAT or a USB capture stick, a Raspberry Pi 4 becomes a KVM. You install Gluur as a package on Raspberry Pi OS.
+
+## At a glance
+
+| Part | Details |
+|---|---|
+| Processor | BCM2711, ARM, with an H.264 encoder |
+| HDMI input | HAT with a TC358743 chip: 1920 × 1080 at 30 pictures per second, or 1280 × 720 at 60. A USB capture stick also works |
+| Network | 1 Gbit/s, or Wi-Fi |
+| Power | 5 V. Its USB-C connector is also the only port that can act as a keyboard |
+| Display | Optional, SSD1306 or SH1106 |
+| Power and reset buttons | Optional, on the GPIO header |
+| Storage | microSD card |
+| Name in Gluur | `raspberry-pi` |
+
+## Connecting
+
+<Drawing name="raspberry-pi-4" alt="A Raspberry Pi 4 with an HDMI HAT on its camera connector, and numbered cables. The table below lists them.">Not to scale. The HAT is drawn beside the board to show the flat cable.</Drawing>
+
+| | Port | Goes to |
+|---|---|---|
+| 1 | HDMI on the HAT | The HDMI output of the computer |
+| 2 | Network | Your router or switch |
+| 3 | USB-C on the Raspberry Pi | A USB port of the computer, for the keyboard, mouse, and drive |
+
+The flat cable of the HAT goes to the camera connector, between the second micro-HDMI port and the audio jack. A USB capture stick goes into one of the USB ports and replaces the HAT.
+
+The USB-C connector is also the power input. A USB port of a computer may not give enough power for a Raspberry Pi 4, and it may turn off with the computer. Use a splitter that takes power from a supply and data from the computer.
+
+### Power and reset buttons
+
+:::danger
+
+Never connect a GPIO pin directly to a mainboard. Its front panel can have 5 V, and the pins of the Raspberry Pi take 3.3 V at most. Always use an optocoupler, or a relay that is made for 3.3 V. Do the wiring while both devices are without power.
+
+:::
+
+<Drawing name="raspberry-pi-buttons" alt="Three optocouplers between the front panel of a mainboard and the GPIO header. The table below lists all connections." />
+
+| For | From | Through | To |
+|---|---|---|---|
+| Power button | GPIO 23 (pin 16) | Input of an optocoupler, then 390 Ω | Ground (pin 20). The output goes to the two power button pins |
+| Reset button | GPIO 27 (pin 13) | Input of an optocoupler, then 390 Ω | Ground (pin 14). The output goes to the two reset button pins |
+| Power light | **+** of the light on the mainboard | 390 Ω, then the input of an optocoupler | **−** of the light. The output goes between 3.3 V (pin 1) and GPIO 24 (pin 18), with 4.7 kΩ from GPIO 24 to ground (pin 25) |
+
+The white dot marks the **+** side of the input. The pins are the same as in the [self-built PiKVM](https://docs.pikvm.org/v2/), so you can keep the wiring of one. PiKVM suggests the OMRON G3VM-61A1, whose output works in both directions.
+
+Add the pins that you connected to `GLUUR_OPTIONS` in `/etc/default/gluur`, and restart the service:
+
+```text
+--power-button 23 --reset-button 27 --power-light 24
+```
+
+If a low level presses a button or means that the light is on, add `:low`, for example `23:low`. Use GPIO 9 to 27 for buttons that a high level presses, and GPIO 4 to 8 for buttons with `:low`. Otherwise the button can be down while the Raspberry Pi starts, which can turn the computer off.
+
+### Display and button
+
+<Drawing name="raspberry-pi-display" alt="A small display and a button connected to the GPIO header. The table below lists all connections.">The order of the pins differs between displays. Follow the names printed on yours.</Drawing>
+
+| Display or button | Pin on the header |
+|---|---|
+| VCC | 1 (3.3 V) |
+| SDA | 3 |
+| SCL | 5 |
+| GND | 9 |
+| Button, one side | 11 (GPIO 17) |
+| Button, other side | 14 (ground) |
+
+1. Turn on I2C with `sudo raspi-config`, under **Interface Options**.
+2. Stop the service, and try the display for 10 seconds:
+
+   ```bash
+   sudo systemctl stop gluur
+   sudo gluur test-screen 10 --board raspberry-pi --state /root/gluur-screen --screen ssd1306 --screen-button 17:low
+   ```
+
+   The display shows a frame and text. If the picture is shifted by two pixels, use `sh1106`.
+3. Add `--screen ssd1306 --screen-button 17:low` to `GLUUR_OPTIONS`, and start the service again.
+
+## What works
+
+<WhatWorks board="raspberry-pi-4" />
+
+<UsbNumber />
+
+## Installing
+
+<NotPublic />
+
+### Before starting
+
+You need:
+
+- Raspberry Pi OS with 64 bits
+- the Gluur package, `gluur_VERSION_arm64.deb`
+
+### Steps
+
+1. Install the package:
+
+   ```bash
+   sudo apt install ./gluur_*_arm64.deb
+   ```
+
+2. For an HDMI HAT, add this line to `/boot/firmware/config.txt`. A USB capture stick needs no line.
+
+   ```ini
+   dtoverlay=tc358743
+   ```
+
+3. For the keyboard, mouse, and drive, add this line too, and delete the line `otg_mode=1` if it is there:
+
+   ```ini
+   dtoverlay=dwc2,dr_mode=peripheral
+   ```
+
+4. Restart the Raspberry Pi.
+
+5. Start Gluur:
+
+   ```bash
+   sudo systemctl enable --now gluur
+   ```
+
+6. Open `https://ADDRESS:8443` at once, where `ADDRESS` is the address of the Raspberry Pi. The first visitor becomes the administrator, see [Setting up a device](../getting-started/setting-up.mdx).
+
+To try Gluur without an HDMI input, add `--video-input pattern` to `GLUUR_OPTIONS`. The page then shows a test picture.
+
+## Going back to the original system
+
+1. Remove the package:
+
+   ```bash
+   sudo apt remove gluur
+   ```
+
+   This keeps the users, settings, and images in `/var/lib/gluur`. To delete them too, use `sudo apt purge gluur`.
+
+2. Remove the lines that you added to `/boot/firmware/config.txt`, and restart.
+
+## Known limits
+
+- No HDMI HAT, capture stick, button, or display has been tried on a real Raspberry Pi yet.
+- A HAT gets 30 pictures per second at 1920 × 1080, because the camera connector has only two lanes.
+- Without the encoder of the chip, the processor makes about 5 pictures per second at 1920 × 1080.
+- Gluur needs a system with 64 bits.
+
+## Sources
+
+- [Camera](https://www.raspberrypi.com/documentation/computers/camera_software.html) and [`config.txt`](https://www.raspberrypi.com/documentation/computers/config_txt.html), Raspberry Pi
+- [Self-built PiKVM (V2)](https://docs.pikvm.org/v2/), PiKVM
+- Our own measurements of the encoder on a Raspberry Pi 4

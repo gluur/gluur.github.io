@@ -1,0 +1,62 @@
+---
+title: JetKVM
+description: The state of Gluur on the JetKVM, with its ports and what is still missing.
+---
+
+JetKVM is a small box with a touch screen. Work on it has begun, but there is nothing to install yet, and nothing has run on a real device.
+
+## At a glance
+
+| Part | Details |
+|---|---|
+| Processor | RV1106G3, ARM with one core and 32 bits, with an H.264 encoder |
+| HDMI input | Full-size HDMI, or mini HDMI on the original model |
+| Network | 100 Mbit/s |
+| Power | 5 V over USB-C. One model takes power over Ethernet |
+| Display | Colour, with touch |
+| Power and reset buttons | With the ATX or DC board of JetKVM, on the extension port |
+| Storage | microSD card. The original model has built-in memory |
+| Name in Gluur | None yet |
+
+## Connecting
+
+<Drawing name="jetkvm" alt="The backs of two JetKVM models, with numbered cables at the model with a microSD card. The table below lists them.">Not to scale.</Drawing>
+
+| | Port | Goes to |
+|---|---|---|
+| 1 | Network | Your router or switch |
+| 2 | HDMI | The HDMI output of the computer |
+| 3 | Extension port | The ATX or DC board of JetKVM |
+| 4 | USB-C | A USB port of the computer. It also powers the device |
+
+The original model has the same ports in other places and shapes: mini HDMI at the lower left, USB-C at the lower right, and an RJ-12 extension port above it.
+
+## What works
+
+<WhatWorks board="jetkvm" />
+
+These parts are ready and were tested in an emulator, in a virtual machine, or against a simulated board:
+
+- the server on ARM with 32 bits
+- the messages to the ATX and DC boards
+- a Linux kernel with an open driver for the H.264 encoder, which starts in a virtual machine
+
+## Installing
+
+There is no image or package for the JetKVM yet.
+
+## Going back to the original system
+
+JetKVM documents [how to restore its firmware](https://jetkvm.com/docs) over USB. Gluur does not change the device yet.
+
+## Known limits
+
+- Nobody has run the open encoder driver on the real chip.
+- The server cannot read the HDMI input of this device yet.
+- We have no JetKVM for tests.
+- The [JetKVM Mini](index.mdx#devices-that-do-not-work) is a different device, and Gluur cannot run on it.
+
+## Sources
+
+- [JetKVM](https://jetkvm.com/docs/devices/jetkvm), JetKVM
+- [Source code of JetKVM](https://github.com/jetkvm)

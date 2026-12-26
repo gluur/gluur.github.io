@@ -1,0 +1,29 @@
+---
+title: Using your own certificate
+description: Replace the certificate that a Gluur device made itself, so that browsers trust it.
+---
+
+A new device makes its own certificate, and browsers warn about it. With a certificate for a name of your own, the warning disappears and passkeys work.
+
+You need the permission to change settings.
+
+## Before starting
+
+You need two PEM files: the certificate with the ones above it, and its key without a password. For example, these are `fullchain.pem` and `privkey.pem`. The name in the certificate must lead to the address of the device in your network.
+
+## Installing the certificate
+
+1. Select **Settings**, then **Use your own certificate**.
+2. Choose both files together.
+3. Enter your password, and select **Use this certificate**.
+4. Open the page again with the name from the certificate.
+
+The device does not renew certificates. Install the new one before the old one ends.
+
+## Checking the fingerprint
+
+Before you accept the warning of a new device, you can compare the SHA-256 fingerprint in your browser with the one in its log. In the page, the fingerprint is under **Settings**, then **Certificate**.
+
+## Going back
+
+Select **Go back to the certificate of this device**, enter your password, and select **Go back**.

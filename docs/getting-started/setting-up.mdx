@@ -1,0 +1,56 @@
+---
+title: Setting up a device
+description: Open the page of a new Gluur device and make the first administrator.
+---
+
+import NotPublic from '../_parts/_not-public.mdx';
+
+After the installation, you make the first user in your browser. That user is the administrator.
+
+<NotPublic />
+
+:::danger[The first visitor becomes the administrator]
+
+Until somebody has done the setup, everybody who can open the page can take the device over. Set it up at once, on a network that you trust. If others can reach the device before you, [put the administrator in the settings file](../managing/settings-file.mdx) first.
+
+:::
+
+## Before starting
+
+- Install Gluur as described on [the page of your device](../hardware/index.mdx).
+- Connect your computer or phone to the same network.
+
+## Opening the page
+
+1. Open the address of the device:
+
+   | Installed with | Address |
+   |---|---|
+   | The SD card image | `https://gluur.local` |
+   | The package for Raspberry Pi OS | `https://ADDRESS:8443` |
+
+   A second device in the same network is `gluur-2.local`, a third one `gluur-3.local`.
+
+2. Accept the certificate warning. The device made its certificate itself, so your browser does not know it. To avoid the warning later, [use your own certificate](../managing/certificate.mdx).
+
+   The page shows **Set up this device**.
+
+3. Enter a name and a password of at least 10 characters.
+
+4. Select **Set up**.
+
+   You see the screen of the computer.
+
+## If something is wrong
+
+| What you see | What to do |
+|---|---|
+| `gluur.local` does not open | Look in the device list of your router for a name that starts with `gluur-`, and open `https://` with its address |
+| **Log in** instead of **Set up this device** | You opened another device, or somebody else was faster. In the second case, write the image again |
+| **The settings on the card do not work** | See [Mistakes in the settings file](../managing/settings-file.mdx#mistakes) |
+
+## Next steps
+
+- [Use the screen, keyboard, and mouse](../using/screen-keyboard-mouse.mdx)
+- [Add more users](../managing/users.mdx)
+- [Add a passkey](../managing/login.mdx)

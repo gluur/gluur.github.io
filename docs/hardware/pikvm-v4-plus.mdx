@@ -1,0 +1,71 @@
+---
+title: PiKVM V4 Plus
+description: Gluur on a PiKVM V4 Plus, with ports, cables, installation from a second SD card, the fan, and limits.
+---
+
+import Warning from '../_parts/_pikvm-warning.mdx';
+import Install from '../_parts/_install-pikvm.mdx';
+import UsbNumber from '../_parts/_usb-number.mdx';
+
+PiKVM V4 Plus is the larger box with a Raspberry Pi Compute Module 4. It has a fan, HDMI outputs, and more USB ports. Gluur runs on it from a second SD card.
+
+<Warning />
+
+## At a glance
+
+| Part | Details |
+|---|---|
+| Processor | Raspberry Pi Compute Module 4, with an H.264 encoder |
+| HDMI input | 1920 × 1080 at 30 pictures per second with Gluur, or 1280 × 720 at 60 |
+| Network | 1 Gbit/s |
+| Power | 12 V, 2 A |
+| Display | 128 × 64 pixels, without a button |
+| Power and reset buttons | ATX port, with an adapter board |
+| Storage | microSD card, on the front |
+| Name in Gluur | `pikvm-v4-plus` |
+
+## Connecting
+
+<Drawing name="pikvm-v4-plus" alt="The rear and the front of the PiKVM V4 Plus, with numbered cables. The table below lists them.">Not to scale. The upper port on the front looks like a network port, but it is a serial console.</Drawing>
+
+| | Port | Goes to |
+|---|---|---|
+| 1 | IN, on the rear | The HDMI output of the computer |
+| 2 | OTG | A USB port of the computer |
+| 3 | ATX | The ATX adapter board in the computer, with a network cable |
+| 4 | 12V, on the front | The power supply |
+| 5 | Lower network port on the front | Your router or switch |
+
+Turn the computer off and unplug it before you connect the ATX adapter board. PiKVM advises against a USB hub between the device and the computer.
+
+## What works
+
+<WhatWorks board="pikvm-v4-plus" />
+
+<UsbNumber />
+
+## Installing
+
+:::danger[The fan]
+
+Gluur does not control the fan. The settings in step 5 turn it to full speed. Without them it may stand still, and the device can become too hot.
+
+:::
+
+<Install board="pikvm-v4-plus" fan />
+
+## Going back to the original system
+
+Turn the device off, and put the PiKVM card in again. Everything is as before, because Gluur ran only from the second card.
+
+## Known limits
+
+- Gluur gets 30 pictures per second at 1920 × 1080. The hardware can receive 1920 × 1200 at 60.
+- Gluur cannot tell a V4 Plus from a V4 Mini. Check the name on the case before you choose the board.
+- The HDMI outputs, the KVM switch, the USB hub, the modem slot, sound, the serial console, and the lights are not supported.
+- PiKVM's data sheet and its configuration name different sizes for the display. Gluur uses 128 × 64, as in the configuration.
+
+## Sources
+
+- [PiKVM V4](https://docs.pikvm.org/v4/) and [V4 Plus data sheet](https://docs.pikvm.org/v4/v4plus_datasheet.pdf), PiKVM
+- [Configuration files of PiKVM](https://github.com/pikvm/kvmd/tree/master/configs)

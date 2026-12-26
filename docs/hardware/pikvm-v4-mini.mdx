@@ -1,0 +1,64 @@
+---
+title: PiKVM V4 Mini
+description: Gluur on a PiKVM V4 Mini, with ports, cables, installation from a second SD card, and limits.
+---
+
+import Warning from '../_parts/_pikvm-warning.mdx';
+import Install from '../_parts/_install-pikvm.mdx';
+import UsbNumber from '../_parts/_usb-number.mdx';
+
+PiKVM V4 Mini is a closed box with a Raspberry Pi Compute Module 4. It has no fan. Gluur runs on it from a second SD card.
+
+<Warning />
+
+## At a glance
+
+| Part | Details |
+|---|---|
+| Processor | Raspberry Pi Compute Module 4, with an H.264 encoder |
+| HDMI input | 1920 × 1080 at 30 pictures per second with Gluur, or 1280 × 720 at 60 |
+| Network | 1 Gbit/s |
+| Power | 5.1 V, 3 A over USB-C |
+| Display | 128 × 32 pixels, without a button |
+| Power and reset buttons | ATX port, with an adapter board |
+| Storage | microSD card, on the front |
+| Name in Gluur | `pikvm-v4-mini` |
+
+## Connecting
+
+<Drawing name="pikvm-v4-mini" alt="The rear and the front of the PiKVM V4 Mini, with numbered cables. The table below lists them.">Not to scale.</Drawing>
+
+| | Port | Goes to |
+|---|---|---|
+| 1 | IN, on the rear | The HDMI output of the computer |
+| 2 | OTG | A USB port of the computer |
+| 3 | ATX | The ATX adapter board in the computer, with a network cable |
+| 4 | 5V, on the front | The power supply |
+| 5 | Network, on the front | Your router or switch |
+
+Turn the computer off and unplug it before you connect the ATX adapter board. PiKVM advises against a USB hub between the device and the computer.
+
+## What works
+
+<WhatWorks board="pikvm-v4-mini" />
+
+<UsbNumber />
+
+## Installing
+
+<Install board="pikvm-v4-mini" />
+
+## Going back to the original system
+
+Turn the device off, and put the PiKVM card in again. Everything is as before, because Gluur ran only from the second card.
+
+## Known limits
+
+- Gluur gets 30 pictures per second at 1920 × 1080. The hardware can receive 1920 × 1200 at 60.
+- Gluur cannot tell a V4 Mini from a V4 Plus. Check the name on the case before you choose the board.
+- Sound, the serial console, the beacon light, and the disk light are not supported.
+
+## Sources
+
+- [PiKVM V4](https://docs.pikvm.org/v4/) and [V4 Mini data sheet](https://docs.pikvm.org/v4/v4mini_datasheet.pdf), PiKVM
+- [Configuration files of PiKVM](https://github.com/pikvm/kvmd/tree/master/configs)

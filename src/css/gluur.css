@@ -1,0 +1,147 @@
+/* The colours of the Gluur page: black #16181d and yellow #ffcf33. Yellow is never text on white, because nobody could read it. */
+:root {
+  --ink: #16181d;
+  --yellow: #ffcf33;
+  --ifm-color-primary: #16181d;
+  --ifm-color-primary-dark: #101216; --ifm-color-primary-darker: #0c0e11; --ifm-color-primary-darkest: #07080a;
+  --ifm-color-primary-light: #2a2e37; --ifm-color-primary-lighter: #3b404b; --ifm-color-primary-lightest: #565c68;
+  --ifm-font-color-base: #16181d;
+  --ifm-color-content-secondary: #565c68;
+  --ifm-background-color: #ffffff;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-link-color: #16181d;
+  --ifm-link-hover-color: #16181d;
+  --ifm-toc-border-color: #dcdfe4;
+  --ifm-table-border-color: #dcdfe4;
+  --ifm-table-stripe-background: transparent;
+  --ifm-code-background: #f1f2f4;
+  --ifm-menu-color: #3b404b;
+  --ifm-menu-color-active: #16181d;
+  --ifm-menu-color-background-active: #f1f2f4;
+  --ifm-menu-color-background-hover: #f1f2f4;
+  --ifm-font-family-base: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --ifm-heading-font-weight: 650;
+  --ifm-h1-font-size: 2.25rem;
+  --ifm-global-radius: 6px;
+  --ifm-navbar-height: 3.75rem;
+  --ifm-navbar-background-color: var(--ink);
+  --ifm-navbar-link-color: #f1f2f4;
+  --ifm-navbar-link-hover-color: var(--yellow);
+  --ifm-navbar-shadow: none;
+  --ifm-footer-background-color: var(--ink);
+  --ifm-footer-color: #c9cdd6;
+  --ifm-footer-link-color: #f1f2f4;
+  --ifm-footer-link-hover-color: var(--yellow);
+  --ifm-footer-title-color: #ffffff;
+  --raised: #f1f2f4;
+  --rule: #dcdfe4;
+  --good: #1f7a52; --unsure: #8a5a00; --none: #565c68;
+}
+html[data-theme='dark'] {
+  --ifm-table-stripe-background: transparent;
+  --ifm-color-primary: #ffcf33;
+  --ifm-color-primary-dark: #ffc60f; --ifm-color-primary-darker: #ffc103; --ifm-color-primary-darkest: #d09d00;
+  --ifm-color-primary-light: #ffd857; --ifm-color-primary-lighter: #ffdd69; --ifm-color-primary-lightest: #ffea9f;
+  --ifm-font-color-base: #f1f2f4;
+  --ifm-color-content-secondary: #a9afbb;
+  --ifm-background-color: #16181d;
+  --ifm-background-surface-color: #1c1f25;
+  --ifm-link-color: #f1f2f4;
+  --ifm-link-hover-color: #ffffff;
+  --ifm-toc-border-color: #353a44;
+  --ifm-table-border-color: #353a44;
+  --ifm-code-background: #22252c;
+  --ifm-menu-color: #c9cdd6;
+  --ifm-menu-color-active: #ffffff;
+  --ifm-menu-color-background-active: #22252c;
+  --ifm-menu-color-background-hover: #22252c;
+  --ifm-navbar-background-color: #101216;
+  --ifm-footer-background-color: #101216;
+  --raised: #22252c;
+  --rule: #353a44;
+  --good: #6fd6a5; --unsure: #ffcf33; --none: #a9afbb;
+}
+
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ink); }
+
+/* The bar at the top, as in the page of a device. */
+.navbar { border-bottom: 2px solid var(--yellow); }
+.navbar__toggle, .navbar .clean-btn, .navbar__link svg { color: #f1f2f4; }
+.navbar__link { font-weight: 500; }
+.navbar__link--active { color: #ffffff; box-shadow: inset 0 -3px var(--yellow); }
+.navbar-sidebar { --ifm-navbar-link-color: var(--ifm-font-color-base); }
+.navbar-sidebar__brand { background: var(--ink); }
+.navbar__search input { background-color: #2a2e37; color: #f1f2f4; border-radius: 6px; }
+.navbar__search input::placeholder { color: #c9cdd6; }
+
+/* Links in text have a yellow line, so they need no colour of their own. */
+.markdown a:not(.button, .card, .hash-link), .footer__link-item:hover, .plain-link {
+  text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+.markdown a:not(.button, .card, .hash-link):hover, .plain-link:hover { background: var(--yellow); color: var(--ink); text-decoration: none; }
+
+.menu__link--active:not(.menu__link--sublist) { box-shadow: inset 3px 0 var(--yellow); font-weight: 600; }
+.table-of-contents__link--active { color: var(--ifm-font-color-base); font-weight: 600; border-left: 3px solid var(--yellow); padding-left: .5rem; margin-left: calc(-.5rem - 3px); }
+.pagination-nav__link:hover { border-color: var(--yellow); }
+
+.button--primary { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.button--primary:hover, .button--primary:active { background: #ffdd69; border-color: #ffdd69; color: var(--ink); }
+
+/* Notes and warnings: one shape, and a colour at the edge. */
+.alert { --ifm-alert-background-color: var(--raised); --ifm-alert-foreground-color: var(--ifm-font-color-base); --ifm-alert-shadow: none; border-left-width: 4px; border-radius: 0; }
+[class*='admonitionHeading'] { text-transform: none; font-size: 1rem; }
+.alert--secondary, .alert--info, .alert--success { --ifm-alert-border-color: #8a909c; }
+.alert--warning { --ifm-alert-border-color: var(--yellow); }
+.alert--danger { --ifm-alert-border-color: #d0473d; }
+
+table { display: table; width: 100%; font-size: .9375rem; }
+table thead { --ifm-table-head-background: transparent; }
+table thead tr { border-bottom: 2px solid var(--ifm-font-color-base); }
+table th, table td { border-width: 0 0 1px; vertical-align: top; }
+table th { text-align: left; }
+.markdown { --ifm-h2-vertical-rhythm-top: 2.75; }
+.markdown img { border-radius: 8px; }
+.drawing { margin: 1.5rem 0; }
+.drawing img { display: block; width: 100%; max-width: 760px; }
+.drawing figcaption { color: var(--ifm-color-content-secondary); font-size: .875rem; margin-top: .5rem; }
+kbd { background: var(--raised); border: 1px solid var(--rule); box-shadow: none; color: inherit; }
+@media (max-width: 40rem) { .markdown table { display: block; overflow-x: auto; } }
+
+/* How far a feature is. The word says it; the dot only helps. */
+.state { white-space: nowrap; font-weight: 600; }
+.state::before { content: ''; display: inline-block; width: .625rem; height: .625rem; margin-right: .5rem; border-radius: 50%; border: 2px solid currentColor; vertical-align: -1px; }
+.state--tested { color: var(--good); } .state--tested::before { background: currentColor; }
+.state--untested, .state--planned { color: var(--unsure); }
+.state--untested::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.state--missing, .state--absent { color: var(--none); }
+
+.boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: 1.25rem; margin: 1.5rem 0 2rem; }
+.board { display: block; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; color: inherit; background: var(--ifm-background-surface-color); }
+.markdown a.board.card { text-decoration: none; }
+.board:hover { border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow); color: inherit; text-decoration: none; }
+.board img { display: block; width: 100%; height: auto; border-radius: 0; }
+.board > span { display: block; padding: 0 1rem; }
+.board .state { font-size: .875rem; white-space: normal; }
+.board .board__name { font-weight: 650; font-size: 1.0625rem; padding-top: .75rem; }
+.board .board__text { color: var(--ifm-color-content-secondary); font-size: .875rem; padding-bottom: .875rem; }
+
+/* First page */
+.hero-gluur { background: var(--yellow); color: var(--ink); }
+.hero-gluur > div { max-width: var(--ifm-container-width-xl); margin: 0 auto; padding: clamp(2.5rem, 7vw, 5.5rem) 1.5rem; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 2.5rem; align-items: center; }
+.hero-gluur h1 { font-size: clamp(2.25rem, 5.2vw, 3.75rem); line-height: 1.05; letter-spacing: -.02em; max-width: 13ch; }
+.hero-gluur p { font-size: 1.1875rem; max-width: 46ch; }
+.hero-gluur .button { --ifm-button-size-multiplier: 1.15; border: 2px solid var(--ink); }
+.hero-gluur .button + .button { margin-left: .75rem; }
+.hero-gluur .button--dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.hero-gluur .button--dark:hover { background: #2a2e37; }
+.hero-gluur .button--line { background: transparent; color: var(--ink); border-color: var(--ink); }
+.hero-gluur .button--line:hover { background: var(--ink); color: #fff; }
+.hero-gluur :focus-visible { outline-color: var(--ink); }
+.hero-gluur svg { width: 100%; max-width: 420px; justify-self: center; }
+.front { max-width: var(--ifm-container-width-xl); margin: 0 auto; padding: 3.5rem 1.5rem; }
+.front h2 { font-size: 1.75rem; }
+.front .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2.5rem; align-items: center; margin-bottom: 4rem; }
+.front .split img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
+.front li { margin-bottom: .5rem; }
+@media (max-width: 56rem) { .hero-gluur > div, .front .split { grid-template-columns: minmax(0, 1fr); } .hero-gluur svg { max-width: 240px; justify-self: start; grid-row: 1; } }
+@media (max-width: 30rem) { .hero-gluur .button { display: block; } .hero-gluur .button + .button { margin: .75rem 0 0; } }

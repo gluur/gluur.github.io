@@ -1,0 +1,46 @@
+import CodeBlock from '@theme/CodeBlock';
+import NotPublic from './_not-public.mdx';
+
+<NotPublic />
+
+### Before starting
+
+You need:
+
+- a second SD card. The card of PiKVM stays as it is
+- [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
+- the Gluur package, `gluur_VERSION_arm64.deb`
+
+### Steps
+
+1. Turn the device off, take the PiKVM card out, and keep it.
+
+2. Write **Raspberry Pi OS Lite (64-bit)** to the second card with Raspberry Pi Imager. Set the user, the network, and SSH there.
+
+3. Start the device with the second card, and log in with SSH.
+
+4. Copy the package to the device, and install it:
+
+   ```bash
+   sudo apt install ./gluur_*_arm64.deb
+   ```
+
+5. Add the settings for your model:
+
+   <CodeBlock language="bash">{`cat /usr/share/doc/gluur/config-${props.board}.txt | sudo tee -a /boot/firmware/config.txt`}</CodeBlock>
+
+6. Open `/boot/firmware/config.txt`, and delete the line `otg_mode=1` if it is there.
+
+7. In `/etc/default/gluur`, replace `raspberry-pi` with the name of your board. The line is then:
+
+   <CodeBlock language="ini">{`GLUUR_OPTIONS="--board ${props.board} --listen [::]:8443"`}</CodeBlock>
+
+8. Restart the device{props.fan ? ', and look whether the fan turns. If it does not, turn the device off' : ''}.
+
+9. Start Gluur:
+
+   ```bash
+   sudo systemctl enable --now gluur
+   ```
+
+10. Open `https://ADDRESS:8443` at once, where `ADDRESS` is the address of the device. The first visitor becomes the administrator, see [Setting up a device](/docs/getting-started/setting-up/).

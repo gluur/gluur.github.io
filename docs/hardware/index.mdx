@@ -1,0 +1,37 @@
+---
+title: Supported hardware
+description: The devices that Gluur runs on, and how far each one is.
+---
+
+import {boards, features, words} from '@site/src/data/boards.mjs';
+
+Gluur is written for several small devices. They differ in how much has been tried, so check the page of a device before you buy one for Gluur.
+
+<Boards />
+
+## What the states mean
+
+| State | Meaning |
+|---|---|
+| <State is="tested" /> | We used it on this device |
+| <State is="untested" /> | It is built, but was only tried with simulated parts or on another device |
+| <State is="planned" /> | Work has begun, and there is nothing to install yet |
+| <State is="missing" /> | Gluur cannot do it on this device |
+| <State is="absent" /> | The device does not have this part |
+
+## Comparing the devices
+
+<table>
+  <thead><tr><th scope="col">Device</th>{['video', 'input', 'power', 'screen'].map((f) => <th scope="col" key={f}>{features[f]}</th>)}</tr></thead>
+  <tbody>{boards.map((b) => <tr key={b.slug}><td><a href={`/docs/hardware/${b.slug}/`}>{b.name}</a></td>{['video', 'input', 'power', 'screen'].map((f) => <td key={f}><State is={b.can[f][0]} /></td>)}</tr>)}</tbody>
+</table>
+
+The virtual drive has the same state as the keyboard and mouse on every device.
+
+## Devices that do not work
+
+- **JetKVM Mini:** it has a microcontroller instead of a chip that runs Linux, so the Gluur server cannot run on it.
+- **NanoKVM Lite:** nobody has tried it. It has no display and no connection for the power buttons.
+- **Raspberry Pi 5:** its camera connector needs settings that Gluur does not make, so an HDMI HAT does not work.
+
+Another Linux device with an HDMI input may be possible. See [Adding a device](../project/adding-a-device.mdx).

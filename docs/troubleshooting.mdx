@@ -1,0 +1,50 @@
+---
+title: Troubleshooting
+description: Problems with the page, picture, keyboard, drive, and login of a Gluur device, and what to do.
+---
+
+## The page does not open
+
+| Problem | What to do |
+|---|---|
+| `gluur.local` is not found | Look in the device list of your router for `gluur-`, and open `https://` with its address |
+| The browser warns about the certificate | This is normal for a new device. See [Using your own certificate](managing/certificate.mdx) |
+| Nothing answers | Check the power and the network cable. A first start takes about three minutes. Use `https://`, not `http://` |
+
+## There is no picture
+
+| Problem | What to do |
+|---|---|
+| The page says that there is no signal | Check the HDMI cable, and wake the computer with a key |
+| The picture is black on a NanoKVM | Set the computer to 1920 × 1080. Other sizes do not work there |
+| The picture stands still for seconds | Choose **Slow network** under **Settings**, then **Video** |
+
+## The keyboard, mouse, or drive does not work
+
+1. Check that you have control. If the page shows **Take control**, somebody else has it.
+2. Check that the USB cable carries data. Some cables only charge.
+3. Check that a USB number is set, because Gluur has none of its own yet. The log says so when it is missing.
+4. On a Raspberry Pi or PiKVM, check that `/boot/firmware/config.txt` has `dtoverlay=dwc2,dr_mode=peripheral` and no line `otg_mode=1`.
+
+If the wrong letters appear, see [If typed text is wrong](using/screen-keyboard-mouse.mdx#if-typed-text-is-wrong).
+
+## You cannot log in
+
+| Problem | What to do |
+|---|---|
+| The page asks for a code, and you lost your phone | Use a recovery code, or ask an administrator to turn off the codes |
+| The page says that the clock is wrong | Wait until the device got the time from the network, or use a passkey or recovery code |
+| You must wait after wrong tries | Wait up to 5 minutes. The delay counts for your address only |
+| No administrator can log in | See [Getting back in](managing/settings-file.mdx#getting-back-in) |
+
+## Reading the log
+
+On a Raspberry Pi or PiKVM:
+
+```bash
+journalctl -u gluur
+```
+
+With the SD card image, put the card in a computer and open the folder `log` on the volume `boot`. It has one file for each start. If there is no file, the device stopped before the system ran.
+
+The log never has passwords, keys, or typed text.

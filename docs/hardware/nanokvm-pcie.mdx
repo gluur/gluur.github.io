@@ -1,0 +1,65 @@
+---
+title: NanoKVM PCIe
+description: Gluur on the Sipeed NanoKVM PCIe card, with ports, cables, installation, and limits.
+---
+
+import Install from '../_parts/_install-nanokvm.mdx';
+import Back from '../_parts/_back-nanokvm.mdx';
+import UsbNumber from '../_parts/_usb-number.mdx';
+
+The NanoKVM PCIe is a card by Sipeed that goes into the computer. It takes only power from the PCIe slot, so the picture and the keyboard still need cables.
+
+## At a glance
+
+| Part | Details |
+|---|---|
+| Processor | SG2002, RISC-V |
+| HDMI input | Up to 1920 × 1080 at 60 Hz |
+| Network | 100 Mbit/s. Wi-Fi and power over Ethernet (PoE) are optional parts |
+| Power | PCIe slot, USB-C, or PoE |
+| Display | 64 × 32 pixels, white |
+| Power and reset buttons | 9-pin connector on the card |
+| Storage | microSD card |
+| Name in Gluur | `nanokvm-pcie` |
+
+## Connecting
+
+<Drawing name="nanokvm-pcie" alt="The bracket and the card of the NanoKVM PCIe, with numbered cables. The table below lists them.">Not to scale. On some cards the two USB-C ports are swapped, so follow the words printed on the bracket.</Drawing>
+
+| | Port on the card | Goes to |
+|---|---|---|
+| 1 | HDMI | The HDMI output of the computer |
+| 2 | Network | Your router or switch |
+| 3 | USB-C, marked USB-HID | A USB port of the computer |
+| 4 | USB-C, marked PWR-IN | A 5 V power supply. Only needed if the slot loses its power when the computer shuts down |
+| 5 | 9-pin connector on the card | The front panel pins of the mainboard |
+
+Turn the computer off and unplug it before you put the card in. The second 9-pin connector takes the cables of the case, so the buttons on the case keep working.
+
+## What works
+
+<WhatWorks board="nanokvm-pcie" />
+
+<UsbNumber />
+
+## Installing
+
+<Install />
+
+The card restarts once by itself during the first start.
+
+## Going back to the original system
+
+<Back />
+
+## Known limits
+
+- Only a picture of 1920 × 1080 works. Set the computer to that size.
+- The image loads no Wi-Fi driver yet, so the card needs a network cable.
+- We have not checked which part of the display's memory this card shows. The picture on the display may be cut off.
+- The card has no clock with a battery. Login codes from an app work only after it got the time from the network.
+
+## Sources
+
+- [NanoKVM PCIe introduction](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_PCIe/introduction.html) and [quick start](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_PCIe/quick_start.html), Sipeed
+- [Linux for SG2002 KVM boards](https://github.com/gluur/linux-sg2002), the kernel and drivers of the image

@@ -1,0 +1,50 @@
+---
+slug: /
+title: About Gluur
+description: What Gluur is, how it works, and what you need.
+---
+
+Gluur lets you see and control a computer from a browser, even when its operating system does not run. It is the software for a small device that you plug into that computer.
+
+Such a device is called a KVM over IP: keyboard, video, and mouse over the network.
+
+:::warning
+
+Gluur is in development and not ready for daily use. See [what works today](project/status.mdx).
+
+:::
+
+## How it works
+
+The device sits between the computer and your network:
+
+- An HDMI cable brings the picture from the computer to the device. The device turns it into H.264 video for your browser.
+- A USB cable goes the other way. The computer sees a keyboard, a mouse, and a USB drive.
+- Optionally, two wires press the power and reset buttons, and one pair reads the power light.
+
+Nothing is installed on the computer. That is why it works in the BIOS, in a boot menu, during an installation, and after a crash.
+
+![The Gluur page in a browser, with the screen of a simulated computer and buttons for keys, power, disk, full screen, and settings](/img/live.png)
+
+## What you need
+
+- [A supported device](hardware/index.mdx)
+- A computer with an HDMI output and a USB port
+- A network that connects the device with your browser
+- A current browser with JavaScript
+
+## Security
+
+Whoever controls the device controls the computer. These parts protect it:
+
+- The page uses HTTPS only.
+- Each user has a password and permissions. Passkeys and login codes are optional.
+- Each part of the server runs as a separate process with only the rights that it needs.
+- The device does not contact any service on the internet for you to log in or watch.
+
+Do not make the page reachable from the internet. To use it from outside, connect to your network with a VPN.
+
+## Next steps
+
+- [Find your device](hardware/index.mdx)
+- [Set up a device](getting-started/setting-up.mdx)

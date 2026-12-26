@@ -1,0 +1,55 @@
+---
+title: Connecting an AI agent
+description: Let a program such as Claude see and use a computer through Gluur, with a token that you control.
+---
+
+An AI agent can see the screen and use the keyboard, mouse, power button, and virtual drive. It connects through the Model Context Protocol (MCP). This is off until you turn it on.
+
+## Before you turn it on
+
+An agent works on a real computer, and nothing it does can be undone. Consider these points:
+
+- An agent may do what the user may do who made its token, except manage users. To allow it less, make a user for it.
+- It gets control only if nobody else has it. You can take the control back at any moment.
+- Text on the screen can mislead an agent. Do not leave it alone with a computer that matters.
+
+## Turning it on
+
+You need the permission to change settings.
+
+1. Select **Settings**, then **Let programs in** under **AI agents**.
+2. Enter your password, and select **Turn on**.
+
+## Making a token
+
+1. Under **AI agents**, select **Make a token**.
+2. Enter a name for it, and choose when it ends.
+3. Enter your password, and select **Make the token**.
+4. Copy the token. You cannot see it again.
+
+Whoever has the token can use the computer, so keep it secret.
+
+## Connecting a program
+
+For Claude Code, run the command that the page shows. For other programs, use the address `https://ADDRESS/mcp` and send the token in the header `Authorization: Bearer TOKEN`.
+
+The program must trust the certificate of the device. That is easiest with [your own certificate](certificate.mdx).
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `status` | Says whether the computer is on, who controls it, and what is in the drive |
+| `screenshot` | Takes a picture of the screen or a part of it |
+| `type_text`, `press_keys` | Types text or presses keys |
+| `click`, `move_mouse`, `drag`, `scroll` | Uses the mouse |
+| `take_control`, `release_control` | Takes the control, or gives it back |
+| `press_power` | Presses the power or reset button |
+| `list_images`, `insert_image`, `eject_image` | Uses the virtual drive |
+| `set_video_quality` | Changes the video quality for everybody |
+
+An agent sees only the tools that its user may use.
+
+## Turning it off
+
+Select **Let no programs in**. All agents lose their connection at once. To stop only one, remove its token.

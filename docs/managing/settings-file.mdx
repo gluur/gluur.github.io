@@ -1,0 +1,94 @@
+---
+title: Using the settings file on the SD card
+description: Reference for gluur.toml, which sets up a Gluur device before its first start or gets you back in.
+---
+
+The file `gluur.toml` on the SD card can set up a device before its first start. You do not need it: without it, you do the setup in your browser.
+
+This works with the SD card image. For the Raspberry Pi package, see [the end of this page](#raspberry-pi-and-pikvm).
+
+## Using the file
+
+1. Put the SD card in a computer. A volume named `GLUUR` appears.
+2. Copy `gluur.toml.example` to `gluur.toml` on that volume.
+3. Remove the `#` in front of the lines that you need, and fill them in.
+4. Put the card back in the device, and start it.
+
+The device reads the file, removes it from the card, and writes the result to `result.txt`.
+
+:::caution
+
+Until the device has started, everybody who has the card can read the passwords in the file.
+
+:::
+
+## Settings
+
+This example has all settings. Leave out what you do not need.
+
+```toml
+[admin]
+name = "admin"
+password = "at least 10 characters"
+
+[device]
+hostname = "kvm-1"
+
+[network]
+mode = "fixed"               # or "automatic"
+address = "192.0.2.10/24"
+gateway = "192.0.2.1"        # optional
+dns = ["192.0.2.1"]          # optional
+
+[wifi]
+country = "NL"
+name = "my network"
+password = "password of the network"
+
+[screen]
+off_after = 5                # 1, 5, 15, 60, or "never"
+
+[ssh]
+enabled = true
+```
+
+| Part | What it does |
+|---|---|
+| `[admin]` | Makes this user an administrator. If the user exists, the password is replaced, and the user's passkeys, login codes, and tokens are removed |
+| `[device]` | Sets the name in the network. The page is then at `https://HOSTNAME.local` |
+| `[network]` | Sets the address of the cable connection |
+| `[wifi]` | Connects to a wireless network, on devices that support it |
+| `[screen]` | Sets after how many minutes the display turns off |
+| `[ssh]` | Turns SSH on. It accepts only keys |
+
+## Other files
+
+You can put these beside `gluur.toml`:
+
+| File | Contents |
+|---|---|
+| `authorized_keys` | Public keys that may log in with SSH |
+| `tls.crt`, `tls.key` | Your own certificate and its key, as PEM files |
+
+## Mistakes
+
+If there is a mistake in any file, the device changes nothing. `result.txt` names the file and the line.
+
+If the device has no administrator yet, a mistake in `gluur.toml` also closes the setup in the browser. The same happens with a wrong name, such as `gluur.toml.txt`. Windows can hide the end of a name. Correct or remove the file, and start the device again.
+
+## Getting back in
+
+If nobody can log in as an administrator, use the file with only an `[admin]` part. The other users stay.
+
+## Raspberry Pi and PiKVM
+
+There is no `GLUUR` volume there. Before the first start, make the first administrator with these commands:
+
+```bash
+sudo install -d -m 700 /root/gluur /root/gluur-system
+sudo cp /usr/share/doc/gluur/gluur.toml.example /root/gluur/gluur.toml
+sudoedit /root/gluur/gluur.toml
+sudo gluur import-config --from /root/gluur --state /var/lib/gluur --system-out /root/gluur-system
+```
+
+Fill in only the part `[admin]`. The package does not use the network, SSH, and hostname parts.

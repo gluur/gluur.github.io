@@ -1,0 +1,38 @@
+---
+title: Adding a device
+description: What a device needs to run Gluur, and what a new board in the server consists of.
+---
+
+Gluur can run on more devices than the ones listed here. This page helps you to judge whether yours fits.
+
+## What the device needs
+
+- Linux, on a processor with 64 bits. ARM with 32 bits is in development.
+- An HDMI input that Linux can read, for example through Video for Linux (V4L2)
+- An H.264 encoder in the chip. A processor alone is slow: a Raspberry Pi 4 makes about 5 pictures per second that way
+- A USB port that can act as a device. Many USB ports can only be a host
+- About 256 MB of memory. This is what the smallest supported boards have
+
+## What a board consists of
+
+In the server, everything that depends on the device is behind one interface. The page, users, network, and updates are the same everywhere.
+
+| Part | What it gives | Without it |
+|---|---|---|
+| Video | The signal, and H.264 pictures | Required |
+| Buttons | Power, reset, and the power light | The page has no power button |
+| Display | A small screen and its button | Nothing is shown on the device |
+| Encryption | A chip that encrypts the video | The processor does it |
+
+The USB keyboard, mouse, and drive need no code for a device.
+
+A device with a V4L2 input and buttons on GPIO pins, like the Raspberry Pi, can use the code that is there.
+
+## Adding its documentation
+
+Each device has its own page under **Supported hardware**, and all of them have the same sections. To add one:
+
+1. Add the device to `src/data/boards.mjs`.
+2. Copy a page in `docs/hardware`, and fill in every section. If you do not know something, say so.
+3. Add its ports to `drawings/devices.mjs`, and run `npm run drawings`.
+4. Run `npm run build`. It stops if a section is missing.

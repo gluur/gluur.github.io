@@ -1,0 +1,37 @@
+---
+title: Status
+description: What works in Gluur today, what was tested, and what you can download.
+---
+
+Gluur is in development and not ready for daily use. This page was last checked on 26 December 2026.
+
+## What you can download
+
+| Part | Available |
+|---|---|
+| Kernel, drivers, and firmware for NanoKVM boards | Yes, in [gluur/linux-sg2002](https://github.com/gluur/linux-sg2002/releases). Not started on a board yet |
+| Boot files for NanoKVM boards | As source, in [gluur/boot-sg2002](https://github.com/gluur/boot-sg2002). Not started on a board yet |
+| Server | Not public yet |
+| SD card image for NanoKVM boards | Not public yet |
+| Package for the Raspberry Pi and PiKVM | Not public yet |
+
+## What was tested
+
+| Part | On a device | With simulated parts |
+|---|---|---|
+| Video, 1920 × 1080 | Yes, on the NanoKVM Cube and PCIe | Yes |
+| Video on the Raspberry Pi 4 | Only the encoder and the page | Yes |
+| Keyboard, mouse, and virtual drive | Yes, on the NanoKVM Cube | Yes |
+| Power and reset buttons | No | Yes |
+| Screen on the device | No | Yes |
+| Network settings and Wi-Fi | No | Yes |
+| Updates | No | Yes, with test keys |
+| Passkeys | No | Yes, with a simulated security key |
+
+Each [device page](../hardware/index.mdx) has this for one device.
+
+## What is missing before a first release
+
+- A USB vendor and product number of our own. Without one, the keyboard, mouse, and drive stay off.
+- A first start of the image on a real board.
+- A test of the power and reset buttons on a real computer.

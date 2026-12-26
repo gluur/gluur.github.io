@@ -1,0 +1,71 @@
+---
+title: PiKVM V3
+description: Gluur on a PiKVM V3, with ports, cables, installation from a second SD card, and limits.
+---
+
+import Warning from '../_parts/_pikvm-warning.mdx';
+import Install from '../_parts/_install-pikvm.mdx';
+import UsbNumber from '../_parts/_usb-number.mdx';
+
+PiKVM V3 is a HAT for the Raspberry Pi 4. It also exists as a ready-made box. Gluur runs on it from a second SD card.
+
+<Warning />
+
+## At a glance
+
+| Part | Details |
+|---|---|
+| Processor | Raspberry Pi 4, with an H.264 encoder |
+| HDMI input | 1920 × 1080 at 30 pictures per second with Gluur, or 1280 × 720 at 60 |
+| Network | 1 Gbit/s |
+| Power | 5.1 V, 3 A over USB-C |
+| Display | 128 × 32 pixels, without a button |
+| Power and reset buttons | ATX port, with an adapter board |
+| Storage | microSD card, at the bottom of the rear |
+| Name in Gluur | `pikvm-v3` |
+
+## Connecting
+
+<Drawing name="pikvm-v3" alt="The rear and the front of the PiKVM V3, with numbered cables. The table below lists them.">Not to scale. The upper port on the front looks like a network port, but it is a serial console.</Drawing>
+
+| | Port | Goes to |
+|---|---|---|
+| 1 | USB, on the rear | A USB port of the computer |
+| 2 | VIDEO IN | The HDMI output of the computer |
+| 3 | ATX | The ATX adapter board in the computer, with a network cable |
+| 4 | PWR, on the front | The power supply |
+| 5 | Lower network port on the front | Your router or switch |
+
+Turn the computer off and unplug it before you connect the ATX adapter board. PiKVM advises against a USB hub between the device and the computer.
+
+## What works
+
+<WhatWorks board="pikvm-v3" />
+
+<UsbNumber />
+
+## Installing
+
+:::danger[The fan]
+
+Gluur does not control the fan. The settings in step 5 turn it to full speed. Without them it may stand still, and the device can become too hot.
+
+:::
+
+<Install board="pikvm-v3" fan />
+
+## Going back to the original system
+
+Turn the device off, and put the PiKVM card in again. Everything is as before, because Gluur ran only from the second card.
+
+## Known limits
+
+- Gluur gets 30 pictures per second at 1920 × 1080. PiKVM gives 50 as the most that the hardware can receive.
+- Gluur supports only 64-bit systems.
+- Sound, the serial console, and the disk light are not supported.
+- If the Raspberry Pi is not a model 4, the server does not touch the pins and says so in the log.
+
+## Sources
+
+- [PiKVM V3](https://docs.pikvm.org/v3/), [GPIO](https://docs.pikvm.org/gpio/), and [EDID](https://docs.pikvm.org/edid/), PiKVM
+- [Configuration files of PiKVM](https://github.com/pikvm/kvmd/tree/master/configs)
