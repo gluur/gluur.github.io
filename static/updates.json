@@ -1,4 +1,46 @@
 {
   "format": 1,
-  "releases": []
+  "releases": [
+    {
+      "kind": "system",
+      "version": "0.1.0-rc.2",
+      "server": "0.1.0-rc.2",
+      "boards": [
+        "nanokvm-cube",
+        "nanokvm-pcie"
+      ],
+      "date": "2026-12-28",
+      "file": {
+        "name": "gluur-nanokvm-0.1.0-rc.2.update",
+        "size": 27889988,
+        "sha256": "3e76b284bb947b70b85dfc596b1e5fc8dc466510e5873b581a6495f3bff37c40"
+      },
+      "notes": [
+        "WebRTC uses a port of its own, UDP 8443, so that it works in Chrome.",
+        "root always gets the password of the first administrator for SSH.",
+        "A virtual CD that the computer has locked can be taken out with force.",
+        "Tested on a NanoKVM PCIe."
+      ]
+    },
+    {
+      "kind": "system",
+      "version": "0.1.0-rc.2",
+      "server": "0.1.0-rc.2",
+      "boards": [
+        "nanokvm-lite"
+      ],
+      "date": "2026-12-28",
+      "file": {
+        "name": "gluur-nanokvm-lite-0.1.0-rc.2.update",
+        "size": 27889972,
+        "sha256": "f236c5bcb4e33da245dab10ab7bdf75c9837aabe58840da59b4ab14a83539d3d"
+      },
+      "notes": [
+        "WebRTC uses a port of its own, UDP 8443, so that it works in Chrome.",
+        "root always gets the password of the first administrator for SSH.",
+        "A virtual CD that the computer has locked can be taken out with force.",
+        "Tested on a NanoKVM PCIe."
+      ]
+    }
+  ]
 }
