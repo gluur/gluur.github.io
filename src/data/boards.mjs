@@ -28,8 +28,8 @@ export const boards = [
     video: ['tested', '1920 × 1080 only. Tested on the Cube'], input: ['tested', 'Needs a USB number, see below. Tested on the Cube'], drive: ['tested', 'CD and disk images, read only. Tested on the Cube'],
     power: ['absent', ''], screen: ['absent', ''], wifi: ['absent', ''], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'There are no signed updates yet'] } },
   { slug: 'nanokvm-pcie', name: 'NanoKVM PCIe', text: 'Card for inside a computer, by Sipeed', stage: 'supported', can: {
-    video: ['tested', '1920 × 1080 only'], input: ['untested', 'Works on the Cube, which has the same chip'], drive: ['untested', 'Works on the Cube, which has the same chip'],
-    power: ['untested', 'Straight to the front panel pins'], screen: ['untested', '64 × 32 pixels'], wifi: ['untested', 'Optional part of the card'], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'There are no signed updates yet'] } },
+    video: ['tested', '1920 × 1080 only'], input: ['tested', 'Needs a USB number, see below'], drive: ['tested', 'CD and disk images, read only'],
+    power: ['untested', 'Straight to the front panel pins'], screen: ['tested', '64 × 32 pixels, with its button'], wifi: ['untested', 'Optional part of the card'], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'There are no signed updates yet'] } },
   { slug: 'raspberry-pi-4', name: 'Raspberry Pi 4', text: 'With an HDMI HAT or a USB capture stick', stage: 'development', can: {
     video: ['untested', 'The encoder and the page work with test pictures. No HAT or capture stick was tried'], input: ['untested', usbPi], drive: ['untested', usbPi],
     power: ['untested', 'With your own wiring'], screen: ['untested', 'Optional, with your own wiring'], ...pi } },

@@ -11,9 +11,9 @@ The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and P
 
 | Part | Available |
 |---|---|
-| Kernel, drivers, and firmware for NanoKVM boards | Yes, in [`gluur/linux-sg2002`](https://github.com/gluur/linux-sg2002/releases). Not started on a board yet |
-| Boot files for NanoKVM boards | As source, in [`gluur/boot-sg2002`](https://github.com/gluur/boot-sg2002). Not started on a board yet |
-| System for NanoKVM boards | As source, in [`gluur/alpine`](https://github.com/gluur/alpine). Not started on a board yet |
+| Kernel, drivers, and firmware for NanoKVM boards | Yes, in [`gluur/linux-sg2002`](https://github.com/gluur/linux-sg2002/releases). Tried on a NanoKVM PCIe |
+| Boot files for NanoKVM boards | As source, in [`gluur/boot-sg2002`](https://github.com/gluur/boot-sg2002). Tried on a NanoKVM PCIe |
+| System for NanoKVM boards | As source, in [`gluur/alpine`](https://github.com/gluur/alpine). Tried on a NanoKVM PCIe |
 | Server, `gluur/server` | Not public yet |
 | SD card image for NanoKVM boards | The builder and all firmware, in [`gluur/gluur`](https://github.com/gluur/gluur). No ready-made image yet |
 | Package for the Raspberry Pi and PiKVM | Not public yet |
@@ -24,11 +24,14 @@ The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and P
 |---|---|---|
 | Video, 1920 × 1080 | Yes, on the NanoKVM Cube and PCIe | Yes |
 | Video on the Raspberry Pi 4 | Only the encoder and the page | Yes |
-| Keyboard, mouse, and virtual drive | Yes, on the NanoKVM Cube | Yes |
+| Keyboard, mouse, and virtual drive | Yes, on the NanoKVM Cube and PCIe | Yes |
 | Power and reset buttons | No | Yes |
-| Screen on the device | No | Yes |
+| Screen on the device | Yes, on the NanoKVM PCIe | Yes |
 | Network settings and Wi-Fi | No | Yes |
-| Updates | No | Yes, with test keys |
+| SD card image: start, restart, and loss of power | Yes, on the NanoKVM PCIe | Yes |
+| SSH | Yes, on the NanoKVM PCIe | Yes |
+| AI agents | Yes, on the NanoKVM PCIe | Yes |
+| Updates | No. The first test image could not install one, and the fix is not tested on a device yet | Yes, with test keys |
 | Passkeys | No | Yes, with a simulated security key |
 
 Each [device page](../hardware/index.mdx) has this for one device.
@@ -36,5 +39,6 @@ Each [device page](../hardware/index.mdx) has this for one device.
 ## What is missing before a first release
 
 - A USB vendor and product number of our own. Without one, the keyboard, mouse, and drive stay off.
-- A first start of the image on a real board.
+- Updates that work on a real board.
+- WebRTC in the own network. The first test image used a slower way.
 - A test of the power and reset buttons on a real computer.
