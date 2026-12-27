@@ -37,7 +37,9 @@ export const devices = {
   'nanokvm-lite': {
     title: 'NanoKVM Lite', h: 330,
     look: bareSide(60, 40) + at([['hdmi', 130, 68], ['usbC', 130, 104]]) + name(130, 152, 'HDMI side') + bareSide(60, 186) + at([['rj45', 130, 226]]) + name(130, 298, 'Network side'),
-    small: [44, 28, 172, 280],
+    // Side by side, because the small picture is wide
+    smallLook: bareSide(20, 40) + at([['hdmi', 90, 68], ['usbC', 90, 104]]) + name(90, 152, 'HDMI side') + bareSide(190, 40) + at([['rj45', 260, 84]]) + name(260, 152, 'Network side'),
+    small: [10, 28, 330, 134],
     links: [['hdmi', 155, 68, 62], ['usb', 146, 104, 150], ['net', 154, 226, 248]],
   },
   'nanokvm-pcie': {
