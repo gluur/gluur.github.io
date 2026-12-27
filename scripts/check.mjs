@@ -32,5 +32,22 @@ for (const f of readdirSync('docs', { recursive: true }).filter((n) => n.endsWit
     if (/\b(10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+)\b/.test(line)) wrong.push(`docs/${f}: a private address: ${line.trim()}`);
   });
 }
+// The list of updates. Devices read it, so it must keep its form: see `notes/system-updates.md` of the server.
+const updates = readFileSync('static/updates.json', 'utf8');
+const { format, releases } = JSON.parse(updates);
+if (format !== 1 || !Array.isArray(releases) || releases.length > 200 || updates.length > 65536) wrong.push('updates.json: not format 1, or too long');
+const VERSION = /^(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$/;
+const seen = new Set();
+for (const r of releases ?? []) {
+  const bad = (what) => wrong.push(`updates.json: ${r.version}: ${what}`);
+  if (!VERSION.test(r.version)) bad('not a version');
+  if (seen.has(r.version)) bad('is there twice');
+  seen.add(r.version);
+  if (!['system', 'server'].includes(r.kind)) bad('unknown kind');
+  if (r.kind === 'system' && !VERSION.test(r.server)) bad('a system needs the version of its server');
+  if (!r.boards?.length || !r.boards.every((b) => boards.some((x) => x.slug === b))) bad('unknown device');
+  if (!/^\d{4}-\d\d-\d\d$/.test(r.date)) bad('no date');
+  if (!/^[\w.+-]+\.update$/.test(r.file?.name) || !(r.file.size > 0) || !/^[0-9a-f]{64}$/.test(r.file.sha256)) bad('the file needs a name, a size and a SHA-256');
+}
 if (wrong.length) { console.error(wrong.join('\n')); process.exit(1); }
 console.log(`${boards.length} device pages have the same sections, and the text follows the rules.`);
