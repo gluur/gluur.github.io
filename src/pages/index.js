@@ -51,7 +51,9 @@ export default function Home() {
           <img src={useBaseUrl('/img/live.png')} alt="The Gluur page in a browser, with the screen of a simulated computer and buttons for keys, power, disk, full screen, and settings" width="1280" height="800" />
         </section>
         <h2>Supported hardware</h2>
-        <Boards />
+        <Boards stage="supported" />
+        <h2>In development</h2>
+        <Boards stage="development" />
       </main>
     </Layout>
   );

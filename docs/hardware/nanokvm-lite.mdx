@@ -1,0 +1,71 @@
+---
+title: NanoKVM Lite
+description: Gluur on the Sipeed NanoKVM Lite, with ports, cables, installation, and limits.
+---
+
+import Install from '../_parts/_install-nanokvm.mdx';
+import Back from '../_parts/_back-nanokvm.mdx';
+import UsbNumber from '../_parts/_usb-number.mdx';
+
+The NanoKVM Lite is the bare board that is also inside the [NanoKVM Cube](nanokvm-cube.mdx). It has no case, no display, and no connection for the power and reset buttons. It uses the same image as the Cube. We have no Lite, so nothing was tried on one yet.
+
+## At a glance
+
+| Part | Details |
+|---|---|
+| Processor | SG2002, RISC-V |
+| HDMI input | Up to 1920 × 1080 at 60 Hz |
+| Video software | Open source on the main chip, with our own encoder firmware. [Details](../project/open-video.mdx#nanokvm-cube-and-pcie) |
+| Network | 100 Mbit/s, cable only |
+| Power | 5 V from the USB port of the computer, about 1 W |
+| Display | None |
+| Power and reset buttons | None |
+| Storage | microSD card, not included |
+| Name in Gluur | `nanokvm-cube`, because the board is the same |
+
+## Connecting
+
+<Drawing name="nanokvm-lite" alt="The HDMI side and the network side of the NanoKVM Lite, with numbered cables. The table below lists them.">Not to scale. The places of the ports can differ on your board.</Drawing>
+
+| | Port on the Lite | Goes to |
+|---|---|---|
+| 1 | HDMI | The HDMI output of the computer |
+| 2 | USB-C | A USB port of the computer. It also powers the Lite |
+| 3 | Network | Your router or switch |
+
+Put the board on something that does not conduct electricity.
+
+:::caution[Caution]
+
+Use a normal 5 V USB port. Sipeed warns that a supply that gives 12 V without asking can damage the device.
+
+:::
+
+## What works
+
+<WhatWorks board="nanokvm-lite" />
+
+<UsbNumber />
+
+## Installing
+
+The Lite comes without a card, so you need no copy of an original one.
+
+<Install />
+
+## Going back to the original system
+
+<Back />
+
+## Known limits
+
+- Only a picture of 1920 × 1080 works. Set the computer to that size.
+- The page also shows the buttons for power and reset, but they do nothing on this device.
+- If the computer turns its USB ports off when it shuts down, the Lite turns off too.
+- Without a display, find the address with `gluur.local` or in the list of devices of your router.
+- The Lite has no clock with a battery. Login codes from an app work only after it got the time from the network.
+
+## Sources
+
+- [NanoKVM introduction](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM/introduction.html) and [quick start](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM/quick_start.html), Sipeed
+- [Linux for SG2002 KVM boards](https://github.com/gluur/linux-sg2002), the kernel and drivers of the image

@@ -2,6 +2,8 @@
 // tested: used on this device. untested: the code is there, but was only tried with simulated parts or on another device.
 // missing: Gluur cannot do it on this device. planned: work has begun. absent: the device does not have the part.
 export const words = { tested: 'Works', untested: 'Not tested', missing: 'Not supported', planned: 'In development', absent: 'Not present' };
+// The stage of a whole device. supported: our images are made for it. development: we work on it, and there is nothing to install yet.
+export const stages = { supported: ['Supported', 'tested'], development: ['In development', 'planned'] };
 export const features = { video: 'Video', input: 'Keyboard and mouse', drive: 'Virtual drive', power: 'Power and reset buttons', screen: 'Screen on the device', wifi: 'Wi-Fi', network: 'Network settings in the page', updates: 'Updates in the page' };
 
 const usbPi = 'Never tried on a real USB port. Needs a USB number, see below.';
@@ -19,19 +21,22 @@ const pikvm = (screen) => ({
 });
 
 export const boards = [
-  { slug: 'nanokvm-cube', name: 'NanoKVM Cube', text: 'Small cube for the desk, by Sipeed', stage: 'Video, keyboard, mouse, and drive work', state: 'tested', can: {
+  { slug: 'nanokvm-cube', name: 'NanoKVM Cube', text: 'Small cube for the desk, by Sipeed', stage: 'supported', can: {
     video: ['tested', '1920 × 1080 only'], input: ['tested', 'Needs a USB number, see below'], drive: ['tested', 'CD and disk images, read only'],
     power: ['untested', 'With the ATX adapter board'], screen: ['untested', '128 × 64 pixels'], wifi: ['absent', ''], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'There are no signed updates yet'] } },
-  { slug: 'nanokvm-pcie', name: 'NanoKVM PCIe', text: 'Card for inside a computer, by Sipeed', stage: 'Video works', state: 'tested', can: {
+  { slug: 'nanokvm-lite', name: 'NanoKVM Lite', text: 'The bare board of the Cube, by Sipeed', stage: 'supported', can: {
+    video: ['untested', 'Works on the Cube, which has the same main board. 1920 × 1080 only'], input: ['untested', 'Works on the Cube. Needs a USB number, see below'], drive: ['untested', 'Works on the Cube. CD and disk images, read only'],
+    power: ['absent', ''], screen: ['absent', ''], wifi: ['absent', ''], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'There are no signed updates yet'] } },
+  { slug: 'nanokvm-pcie', name: 'NanoKVM PCIe', text: 'Card for inside a computer, by Sipeed', stage: 'supported', can: {
     video: ['tested', '1920 × 1080 only'], input: ['untested', 'Works on the Cube, which has the same chip'], drive: ['untested', 'Works on the Cube, which has the same chip'],
     power: ['untested', 'Straight to the front panel pins'], screen: ['untested', '64 × 32 pixels'], wifi: ['untested', 'Optional part of the card'], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'There are no signed updates yet'] } },
-  { slug: 'raspberry-pi-4', name: 'Raspberry Pi 4', text: 'With an HDMI HAT or a USB capture stick', stage: 'Only the encoder was tested', state: 'untested', can: {
+  { slug: 'raspberry-pi-4', name: 'Raspberry Pi 4', text: 'With an HDMI HAT or a USB capture stick', stage: 'development', can: {
     video: ['untested', 'The encoder and the page work with test pictures. No HAT or capture stick was tried'], input: ['untested', usbPi], drive: ['untested', usbPi],
     power: ['untested', 'With your own wiring'], screen: ['untested', 'Optional, with your own wiring'], ...pi } },
-  { slug: 'pikvm-v3', name: 'PiKVM V3', text: 'HAT for the Raspberry Pi 4, or ready-made', stage: 'Never tried on the device', state: 'untested', can: pikvm('128 × 32') },
-  { slug: 'pikvm-v4-mini', name: 'PiKVM V4 Mini', text: 'Closed box without a fan', stage: 'Never tried on the device', state: 'untested', can: pikvm('128 × 32') },
-  { slug: 'pikvm-v4-plus', name: 'PiKVM V4 Plus', text: 'The larger V4, with a fan', stage: 'Never tried on the device', state: 'untested', can: pikvm('128 × 64') },
-  { slug: 'jetkvm', name: 'JetKVM', text: 'Small box with a touch screen', stage: 'In development', state: 'planned', can: {
+  { slug: 'pikvm-v3', name: 'PiKVM V3', text: 'HAT for the Raspberry Pi 4, or ready-made', stage: 'development', can: pikvm('128 × 32') },
+  { slug: 'pikvm-v4-mini', name: 'PiKVM V4 Mini', text: 'Closed box without a fan', stage: 'development', can: pikvm('128 × 32') },
+  { slug: 'pikvm-v4-plus', name: 'PiKVM V4 Plus', text: 'The larger V4, with a fan', stage: 'development', can: pikvm('128 × 64') },
+  { slug: 'jetkvm', name: 'JetKVM', text: 'Small box with a touch screen', stage: 'development', can: {
     video: ['planned', 'The kernel driver for the encoder has not run on this device'], input: ['planned', ''], drive: ['planned', ''], power: ['planned', 'With the ATX or DC board of JetKVM'],
     screen: ['missing', ''], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
 ];

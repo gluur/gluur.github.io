@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { boards, features, words } from '@site/src/data/boards.mjs';
+import { boards, features, stages, words } from '@site/src/data/boards.mjs';
 
 export const State = ({ is, children }) => <span className={`state state--${is}`}>{children ?? words[is]}</span>;
 
@@ -15,15 +15,17 @@ export function WhatWorks({ board }) {
   );
 }
 
-function Card({ slug, name, text, state, stage }) {
+function Card({ slug, name, text, stage }) {
   return (
     <Link className="board card" to={`/docs/hardware/${slug}/`}>
       <img src={useBaseUrl(`/img/hardware/${slug}-small.svg`)} alt="" width="360" height="220" loading="lazy" />
-      <span className="board__name">{name}</span><span>{<State is={state}>{stage}</State>}</span><span className="board__text">{text}</span>
+      <span className="board__name">{name}</span><span>{<State is={stages[stage][1]}>{stages[stage][0]}</State>}</span><span className="board__text">{text}</span>
     </Link>
   );
 }
-export const Boards = () => <div className="boards">{boards.map((b) => <Card key={b.slug} {...b} />)}</div>;
+// All devices of one stage, or of both, with the supported ones first.
+export const Boards = ({ stage }) => <div className="boards">{boards.filter((b) => !stage || b.stage === stage).map((b) => <Card key={b.slug} {...b} />)}</div>;
+export const Stage = ({ board }) => { const [name, look] = stages[boards.find((b) => b.slug === board).stage]; return <State is={look}>{name}</State>; };
 
 export function Drawing({ name, alt, children }) {
   return <figure className="drawing"><img src={useBaseUrl(`/img/hardware/${name}.svg`)} alt={alt} />{children && <figcaption>{children}</figcaption>}</figure>;

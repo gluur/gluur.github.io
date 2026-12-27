@@ -6,6 +6,8 @@ const pcEnd = { hdmi: ['hdmi', 'Computer', 'HDMI output'], usb: ['usb', 'Compute
 const board = (x, y, w, h, r = 8, fill = C.ink) => rect(x, y, w, h, r, fill, `stroke="${C.ink3}" stroke-width="1.500"`);
 
 function cubeSide(x, y) { return path(`M${x} ${y + 6}L${x + 16} ${y}H${x + 124}L${x + 140} ${y + 6}V${y + 124}H${x}Z`, C.white, `stroke="${C.line}" stroke-width="1.500"`) + rect(x - 2, y + 124, 144, 14, 3, C.ink); }
+// Two boards on top of each other, without a case
+function bareSide(x, y) { return rect(x + 14, y + 8, 6, 72, 1, C.gold) + rect(x + 120, y + 8, 6, 72, 1, C.gold) + board(x, y, 140, 9, 2) + board(x, y + 80, 140, 9, 2); }
 function cubeTop(x, y) {
   return rect(x, y, 128, 140, 10, C.white, `stroke="${C.line}" stroke-width="1.500"`) + board(x + 5, y + 5, 118, 130, 7) + screw(x + 17, y + 17) + screw(x + 111, y + 17) + screw(x + 17, y + 123) + screw(x + 111, y + 123) +
     rect(x + 32, y + 12, 12, 19, 6, C.metal) + rect(x + 84, y + 12, 12, 19, 6, C.metal) + tag(x + 38, y + 44, 'POWER') + tag(x + 90, y + 44, 'RESET') +
@@ -31,6 +33,12 @@ export const devices = {
     small: [14, 26, 330, 166],
     links: [['power', 276, 64, 52], ['hdmi', 285, 92, 118], ['usb', 276, 122, 184], ['pins', 276, 256, 270], ['net', 284, 318, 344]],
     over: { pins: ['pins', 'ATX adapter board', 'KVM-B, USB-C cable'] , power: ['power', 'Power supply', '5 V, only if needed'] },
+  },
+  'nanokvm-lite': {
+    title: 'NanoKVM Lite', h: 330,
+    look: bareSide(60, 40) + at([['hdmi', 130, 68], ['usbC', 130, 104]]) + name(130, 152, 'HDMI side') + bareSide(60, 186) + at([['rj45', 130, 226]]) + name(130, 298, 'Network side'),
+    small: [44, 28, 172, 280],
+    links: [['hdmi', 155, 68, 62], ['usb', 146, 104, 150], ['net', 154, 226, 248]],
   },
   'nanokvm-pcie': {
     title: 'NanoKVM PCIe', h: 400,

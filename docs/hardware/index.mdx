@@ -1,15 +1,25 @@
 ---
 title: Supported hardware
-description: The devices that Gluur runs on, and how far each one is.
+description: The devices that Gluur supports, the ones in development, and how far each one is.
 ---
 
 import {boards, features, words} from '@site/src/data/boards.mjs';
 
-Gluur is written for several small devices. They differ in how much has been tried, so check the page of a device before you buy one for Gluur.
+Gluur supports the three NanoKVM devices with the chip SG2002. We are working on the others.
 
-<Boards />
+## Supported
 
-## What the states mean
+<Boards stage="supported" />
+
+Our SD card image is made for these devices, and we fix what does not work on them. The image is not published yet, and not every part has been tried on each device. The page of a device shows this.
+
+## In development
+
+<Boards stage="development" />
+
+There is nothing to install for these devices yet, and most of them were never tried with Gluur. Do not buy one for Gluur now.
+
+## What the states of a part mean
 
 | State | Meaning |
 |---|---|
@@ -22,8 +32,8 @@ Gluur is written for several small devices. They differ in how much has been tri
 ## Comparing the devices
 
 <table>
-  <thead><tr><th scope="col">Device</th>{['video', 'input', 'power', 'screen'].map((f) => <th scope="col" key={f}>{features[f]}</th>)}</tr></thead>
-  <tbody>{boards.map((b) => <tr key={b.slug}><td><a href={`/docs/hardware/${b.slug}/`}>{b.name}</a></td>{['video', 'input', 'power', 'screen'].map((f) => <td key={f}><State is={b.can[f][0]} /></td>)}</tr>)}</tbody>
+  <thead><tr><th scope="col">Device</th><th scope="col">Stage</th>{['video', 'input', 'power', 'screen'].map((f) => <th scope="col" key={f}>{features[f]}</th>)}</tr></thead>
+  <tbody>{boards.map((b) => <tr key={b.slug}><td><a href={`/docs/hardware/${b.slug}/`}>{b.name}</a></td><td><Stage board={b.slug} /></td>{['video', 'input', 'power', 'screen'].map((f) => <td key={f}><State is={b.can[f][0]} /></td>)}</tr>)}</tbody>
 </table>
 
 The virtual drive has the same state as the keyboard and mouse on every device.
@@ -31,7 +41,6 @@ The virtual drive has the same state as the keyboard and mouse on every device.
 ## Devices that do not work
 
 - **JetKVM Mini:** it has a microcontroller instead of a chip that runs Linux, so the Gluur server cannot run on it.
-- **NanoKVM Lite:** nobody has tried it. It has no display and no connection for the power buttons.
 - **Raspberry Pi 5:** its camera connector needs settings that Gluur does not make, so an HDMI HAT does not work.
 
 Another Linux device with an HDMI input may be possible. See [Adding a device](../project/adding-a-device.mdx).
