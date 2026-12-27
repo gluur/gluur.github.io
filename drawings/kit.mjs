@@ -39,9 +39,9 @@ export const port = {
 };
 export const screw = (x, y) => circle(x, y, 5, C.metal, `stroke="${C.metalDark}"`) + `<path d="M${x - 2.500} ${y}H${x + 2.500}M${x} ${y - 2.500}V${y + 2.500}" stroke="${C.ink3}" stroke-width="1.200"/>`;
 
-// The peeking u's of the logo, for displays.
+// The face of the logo, for displays: u's that look up and aside, with eyebrows.
 export const eyes = (x, y, s, fill = C.white) => group(x, y,
-  `<g transform="scale(${s})"><path d="M-36-16V4a16 16 0 0 0 32 0V-16M4-16V4a16 16 0 0 0 32 0V-16" fill="none" stroke="${fill}" stroke-width="7" stroke-linecap="round"/>${circle(-18, -7, 6, fill)}${circle(22, -7, 6, fill)}</g>`);
+  `<g transform="scale(${s}) translate(0 5)" fill="none" stroke="${fill}" stroke-linecap="round"><path d="M-36-12V4a14 14 0 0 0 28 0V-12M8-12V4a14 14 0 0 0 28 0V-12" stroke-width="6.500"/><path d="M-31-26Q-23-32-15-26.500M31-26Q23-32 15-26.500" stroke-width="4.500"/>${circle(-20, -4, 6, fill, 'stroke="none"')}${circle(24, -4, 6, fill, 'stroke="none"')}</g>`);
 export const display = (x, y, w, h, lines) => rect(x, y, w, h, 3, '#050709', `stroke="${C.ink3}" stroke-width="1.500"`) + lines(x + w / 2, y + h / 2);
 
 // A cable: outline, colour and a light edge, as if it were round.

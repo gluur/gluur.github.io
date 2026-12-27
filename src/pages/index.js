@@ -2,7 +2,7 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import Eyes from '@site/src/components/Eyes';
+import Wall from '@site/src/components/Wall';
 import { Boards } from '@site/src/components/boards';
 
 const states = { closed: 'Still closed', open: 'Open, with our fixes', ours: 'Open, written by us' };
@@ -17,15 +17,15 @@ const path = [
 export default function Home() {
   return (
     <Layout title="See and control a computer from your browser" description="Gluur is open source software for small KVM-over-IP devices such as the NanoKVM, the Raspberry Pi, and PiKVM, including the video stack.">
-      <header className="hero-gluur"><div>
-        <div>
+      <header className="hero-gluur">
+        <Wall />
+        <div className="hero-gluur__text">
           <h1>Your computer, from any browser</h1>
           <p>Gluur is open source software for small devices that plug into a computer. You see its screen and use its keyboard, mouse, and power button, even in the BIOS or after a crash. The video stack is open too, wherever that is possible.</p>
-          <Link className="button button--dark" to="/docs/">Read how it works</Link>
+          <Link className="button button--yellow" to="/docs/">Read how it works</Link>
           <Link className="button button--line" to="/docs/hardware/">Find your device</Link>
         </div>
-        <Eyes />
-      </div></header>
+      </header>
       <section className="open-video"><div>
         <h2>Open source, down to the video encoder</h2>
         <p className="open-video__lead">The original system of the NanoKVM comes with a closed video library and closed encoder firmware. We wrote our own for both. Where a part is still closed, we say so.</p>

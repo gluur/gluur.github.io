@@ -5,7 +5,7 @@ import { themes } from 'prism-react-renderer';
 export default {
   title: 'Gluur',
   tagline: 'See and control a computer from your browser',
-  favicon: 'img/icon.svg',
+  favicon: 'img/icon-small.svg',
   url: 'https://gluur.github.io',
   baseUrl: '/',
   organizationName: 'gluur',

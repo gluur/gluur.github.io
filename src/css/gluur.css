@@ -126,18 +126,37 @@ kbd { background: var(--raised); border: 1px solid var(--rule); box-shadow: none
 .board .board__text { color: var(--ifm-color-content-secondary); font-size: .875rem; padding-bottom: .875rem; }
 
 /* First page */
-.hero-gluur { background: var(--yellow); color: var(--ink); }
-.hero-gluur > div { max-width: var(--ifm-container-width-xl); margin: 0 auto; padding: clamp(2.5rem, 7vw, 5.5rem) 1.5rem; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 2.5rem; align-items: center; }
-.hero-gluur h1 { font-size: clamp(2.25rem, 5.2vw, 3.75rem); line-height: 1.05; letter-spacing: -.02em; max-width: 13ch; }
-.hero-gluur p { font-size: 1.1875rem; max-width: 46ch; }
-.hero-gluur .button { --ifm-button-size-multiplier: 1.15; border: 2px solid var(--ink); }
+/* The yellow head peeks over the wall. The text stands on the wall. */
+.hero-gluur { background: var(--ink); color: #fff; border-bottom: 1px solid #353a44; }
+.hero-gluur__text { max-width: 52rem; margin: 0 auto; padding: clamp(2.75rem, 6vw, 4.5rem) 1.5rem clamp(2.5rem, 6vw, 4.5rem); text-align: center; }
+.hero-gluur h1 { color: #fff; font-size: clamp(2.25rem, 5.2vw, 3.75rem); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.hero-gluur p { font-size: 1.1875rem; max-width: 60ch; margin: 0 auto 1.75rem; color: #d9dce2; text-wrap: pretty; }
+.hero-gluur .button { --ifm-button-size-multiplier: 1.15; border: 2px solid var(--yellow); }
 .hero-gluur .button + .button { margin-left: .75rem; }
-.hero-gluur .button--dark { background: var(--ink); color: #fff; border-color: var(--ink); }
-.hero-gluur .button--dark:hover { background: #2a2e37; }
-.hero-gluur .button--line { background: transparent; color: var(--ink); border-color: var(--ink); }
-.hero-gluur .button--line:hover { background: var(--ink); color: #fff; }
-.hero-gluur :focus-visible { outline-color: var(--ink); }
-.hero-gluur svg { width: 100%; max-width: 420px; justify-self: center; }
+.hero-gluur .button--yellow { background: var(--yellow); color: var(--ink); }
+.hero-gluur .button--yellow:hover { background: #ffdd69; border-color: #ffdd69; color: var(--ink); }
+.hero-gluur .button--line { background: transparent; color: #fff; border-color: #8a909c; }
+.hero-gluur .button--line:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.hero-gluur :focus-visible { outline-color: var(--yellow); }
+@media (max-width: 30rem) { .hero-gluur .button { display: block; } .hero-gluur .button + .button { margin: .75rem 0 0; } }
+
+/* --sky is the height above the wall, --head the width of the head. The hands follow the head. */
+.wall { --sky: clamp(9rem, 24vw, 19rem); --head: min(calc(var(--sky) * 1.34), 46vw); position: relative; height: calc(var(--sky) + clamp(.5rem, 1.3vw, 1.125rem)); background: linear-gradient(90deg, #444954 0 20%, #767c89 0 40%, #a9afbb 0 60%, #d9dce2 0 80%, #fff 0); }
+.wall::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--sky); background: linear-gradient(90deg, #ffcf33 0 16.667%, #ff8a3d 0 33.333%, #f0506e 0 50%, #7a5cff 0 66.667%, #2f7df6 0 83.333%, #19b8a6 0); }
+.wall svg { display: block; position: absolute; left: 50%; height: auto; }
+.wall__head { top: var(--sky); width: var(--head); transform: translate(-50%, -100%); }
+.wall__hand { top: var(--sky); width: calc(var(--head) * .48); overflow: visible; }
+.wall__hand--left { transform: translate(calc(-50% - var(--head) * .791), -40%); }
+.wall__hand--right { transform: translate(calc(-50% + var(--head) * .791), -40%); }
+/* Without a mouse it looks around by itself, 8 s for all parts together. */
+.wall__pupils { animation: wall-look 8s ease-in-out infinite; } .wall__lid { animation: wall-blink 8s ease-in-out infinite; }
+.wall__brow--left { animation: wall-brow-left 8s ease-in-out infinite; } .wall__brow--right { animation: wall-brow-right 8s ease-in-out infinite; }
+@keyframes wall-look { 0%, 9%, 65%, 100% { transform: none; } 12.5%, 26% { transform: translate(11px, -2px); } 30.5%, 45% { transform: translate(-11px, -2px); } 49.5%, 61% { transform: translate(0, -13px); } }
+@keyframes wall-blink { 0%, 69%, 73.5%, 100% { transform: translateY(0); } 70.5%, 72% { transform: translateY(132px); } }
+@keyframes wall-brow-left { 0%, 26%, 65%, 69%, 73.5%, 80%, 87%, 100% { transform: none; } 30.5%, 45% { transform: translateY(-10px); } 49.5%, 61% { transform: translateY(-15px); } 70.5%, 72% { transform: translateY(9px); } 77%, 83% { transform: translateY(-14px); } }
+@keyframes wall-brow-right { 0%, 9%, 30.5%, 45%, 65%, 69%, 73.5%, 80%, 87%, 100% { transform: none; } 12.5%, 26% { transform: translateY(-10px); } 49.5%, 61% { transform: translateY(-15px); } 70.5%, 72% { transform: translateY(9px); } 77%, 83% { transform: translateY(-14px); } }
+.wall--follow :is(.wall__pupils, .wall__lid, .wall__brow) { animation: none; transition: transform .12s ease-out; }
+@media (prefers-reduced-motion: reduce) { .wall__pupils, .wall__lid, .wall__brow { animation: none; } .wall__pupils { transform: translate(7px, -7px); } }
 /* The open video stack: a dark band with the way of the picture. */
 .open-video { background: var(--ink); color: #f1f2f4; border-bottom: 1px solid #353a44; }
 .open-video > div { max-width: var(--ifm-container-width-xl); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem; }
@@ -157,5 +176,4 @@ kbd { background: var(--raised); border: 1px solid var(--rule); box-shadow: none
 .front .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2.5rem; align-items: center; margin-bottom: 4rem; }
 .front .split img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
 .front li { margin-bottom: .5rem; }
-@media (max-width: 56rem) { .hero-gluur > div, .front .split { grid-template-columns: minmax(0, 1fr); } .hero-gluur svg { max-width: 240px; justify-self: start; grid-row: 1; } }
-@media (max-width: 30rem) { .hero-gluur .button { display: block; } .hero-gluur .button + .button { margin: .75rem 0 0; } }
+@media (max-width: 56rem) { .front .split { grid-template-columns: minmax(0, 1fr); } }
