@@ -3,7 +3,7 @@ title: Status
 description: What works in Gluur today, what was tested, and what you can download.
 ---
 
-Gluur is in development and not ready for daily use. This page was last checked on 27 December 2026.
+Gluur is in development and not ready for daily use. This page was last checked on 28 December 2026.
 
 The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and PCIe. The Lite has the same base hardware as the Cube, so the tests on the Cube count for it too. The others are in development.
 
@@ -16,7 +16,7 @@ The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and P
 | System for NanoKVM boards | As source, in [`gluur/alpine`](https://github.com/gluur/alpine). Tried on a NanoKVM PCIe |
 | Server, [`gluur/server`](https://github.com/gluur/server) | Public, in development |
 | SD card image for NanoKVM boards | The builder and all firmware, in [`gluur/gluur`](https://github.com/gluur/gluur). No ready-made image yet |
-| Package for the Raspberry Pi and PiKVM | Not public yet |
+| Package for the Raspberry Pi and PiKVM | Yes, in [`gluur/server`](https://github.com/gluur/server/releases) |
 
 ## What was tested
 
@@ -31,14 +31,14 @@ The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and P
 | SD card image: start, restart, and loss of power | Yes, on the NanoKVM PCIe | Yes |
 | SSH | Yes, on the NanoKVM PCIe | Yes |
 | AI agents | Yes, on the NanoKVM PCIe | Yes |
-| Updates | No. The first test image could not install one, and the fix is not tested on a device yet | Yes, with test keys |
+| Updates | A new version runs on the NanoKVM PCIe after an installation by hand. The way over the page is not tested on a device yet | Yes, with test keys |
 | Passkeys | No | Yes, with a simulated security key |
 
 Each [device page](../hardware/index.mdx) has this for one device.
 
 ## What is missing before a first release
 
-- A USB vendor and product number of our own. Without one, the keyboard, mouse, and drive stay off.
-- Updates that work on a real board.
+- A USB vendor and product number of our own. Test versions use a number that many devices share.
+- A test of the update over the page on a real board.
 - WebRTC in the own network. The first test image used a slower way.
 - A test of the power and reset buttons on a real computer.
