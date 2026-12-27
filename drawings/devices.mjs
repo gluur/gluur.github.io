@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { C, rect, circle, path, text, group, port, screw, eyes, display, name, tag } from './kit.mjs';
 
 // Each device: size, body, places of the ports, and where its cables go. Port positions follow the public pictures and drawings of the makers.
@@ -13,6 +14,16 @@ function cubeTop(x, y) {
     rect(x + 32, y + 12, 12, 19, 6, C.metal) + rect(x + 84, y + 12, 12, 19, 6, C.metal) + tag(x + 38, y + 44, 'POWER') + tag(x + 90, y + 44, 'RESET') +
     display(x + 22, y + 52, 84, 44, (cx, cy) => eyes(cx, cy, .62)) + circle(x + 44, y + 116, 4, '#5b8cff') + circle(x + 84, y + 116, 4, '#59c98f') + tag(x + 44, y + 109, '5V') + tag(x + 84, y + 109, 'PWR');
 }
+// The logo in colour, from the file that the site uses itself
+const logo = readFileSync(new URL('../static/img/icon.svg', import.meta.url), 'utf8').trim().replace(/<title>.*?<\/title>/, '');
+const logoAt = (x, y, size) => logo.replace('<svg ', `<svg x="${x}" y="${y}" width="${size}" height="${size}" `);
+function jetkvmFront(x, y) {
+  return group(x, y, path('M24 0H176L182 16H18Z', C.line) + path('M44 11H156C172 11 180 17 185 29L197 62C200 90 200 112 197 142C193 180 176 197 146 197H54C24 197 7 180 3 142C0 112 0 90 3 62L15 29C20 17 28 11 44 11Z', C.ink3) +
+    path('M46 38H154C180 38 195 54 196 80C197 104 197 122 194 144C190 178 174 193 146 193H54C26 193 10 178 6 144C3 122 3 104 4 80C5 54 20 38 46 38Z', C.ink) +
+    rect(22, 50, 156, 132, 24, '#050709', `stroke="${C.ink3}" stroke-width="1.500"`) + logoAt(56, 72, 88));
+}
+const jetkvmBack = (y, sd) => path(`M60 ${y + 30}C66 ${y + 4} 78 ${y} 96 ${y}H232C250 ${y} 262 ${y + 4} 268 ${y + 30}Z`, C.ink3) + path(`M40 ${y + 26}H288V${y + 112}C288 ${y + 138} 268 ${y + 146} 250 ${y + 146}H78C60 ${y + 146} 40 ${y + 138} 40 ${y + 112}Z`, C.ink, `stroke="${C.ink3}" stroke-width="2"`) +
+  (sd ? at([['rj45', 100, y + 62], ['hdmi', 218, y + 66], ['usbC', 100, y + 116], ['jst5', 218, y + 116]]) : at([['rj45', 100, y + 62], ['rj12', 222, y + 62], ['miniHdmi', 100, y + 114], ['usbC', 222, y + 114]]));
 const rpi = (x, y) => {
   const pins = Array.from({ length: 40 }, (_, i) => rect(x + 30 + Math.floor(i / 2) * 9.500, y + 9 + (i % 2 ? 0 : 9), 4, 4, 0, C.gold)).join('');
   return board(x, y, 310, 204, 12, '#1f6b4c') + rect(x + 25, y + 5, 194, 21, 2, C.ink) + pins + [[13, 13], [232, 13], [13, 191], [232, 191]].map(([a, b]) => circle(x + a, y + b, 6, C.paper, `stroke="${C.gold}" stroke-width="3"`)).join('') +
@@ -72,9 +83,11 @@ export const devices = {
   'pikvm-v4-plus': { title: 'PiKVM V4 Plus', plus: true },
   jetkvm: {
     title: 'JetKVM', h: 400,
-    look: [[30, 'Model with a microSD card', true], [214, 'Original model', false]].map(([y, label, sd]) => path(`M60 ${y + 30}C66 ${y + 4} 78 ${y} 96 ${y}H232C250 ${y} 262 ${y + 4} 268 ${y + 30}Z`, C.ink3) + path(`M40 ${y + 26}H288V${y + 112}C288 ${y + 138} 268 ${y + 146} 250 ${y + 146}H78C60 ${y + 146} 40 ${y + 138} 40 ${y + 112}Z`, C.ink, `stroke="${C.ink3}" stroke-width="2"`) +
-      (sd ? at([['rj45', 100, y + 62], ['hdmi', 218, y + 66], ['usbC', 100, y + 116], ['jst5', 218, y + 116]]) : at([['rj45', 100, y + 62], ['rj12', 222, y + 62], ['miniHdmi', 100, y + 114], ['usbC', 222, y + 114]])) + name(164, y + 166, label)).join(''),
-    small: [30, 22, 268, 160],
+    // The front stands left of the backs, so the picture is wider
+    left: 220,
+    look: jetkvmFront(-196, 88) + name(-96, 312, 'Front') + jetkvmBack(30, true) + name(164, 196, 'Back, microSD model') + jetkvmBack(214, false) + name(164, 380, 'Back, original model'),
+    smallLook: jetkvmFront(-188, 12) + jetkvmBack(38, true),
+    small: [-190, 6, 482, 210],
     links: [['net', 124, 92, 60, 'M112 96C150 40 300 44 452 60'], ['hdmi', 243, 96, 132], ['pins', 237, 146, 204], ['usb', 116, 146, 276, 'M116 146C146 172 230 176 290 184S400 276 452 276']],
     over: { pins: ['pins', 'ATX or DC board', 'Sold by JetKVM'] },
   },

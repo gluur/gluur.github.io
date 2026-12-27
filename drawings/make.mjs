@@ -9,6 +9,7 @@ mkdirSync(out, { recursive: true });
 const X = 452;
 for (const [key, d] of Object.entries(devices)) {
   let cables = '', cards = '', words = [];
+  const left = d.left ?? 0;
   d.links.forEach(([kind, x, y, ty, d0], i) => {
     const [icon, a, b] = d.over?.[kind] ?? ends[kind];
     const color = { usbC: C.usb, pins: C.atx }[kind] ?? C[kind];
@@ -16,7 +17,7 @@ for (const [key, d] of Object.entries(devices)) {
     cards += target(X + 12, ty, icon, a, b) + badge(X + 6, ty, i + 1);
     words.push(`${i + 1}: ${a}, ${b}`);
   });
-  writeFileSync(new URL(`${key}.svg`, out), drawing({ w: 700, h: d.h, title: `Connecting the ${d.title}`, desc: `The ports of the device, with a cable to each of these: ${words.join('; ')}. Not to scale.`, body: d.look + cables + cards }));
+  writeFileSync(new URL(`${key}.svg`, out), drawing({ w: 700 + left, h: d.h, title: `Connecting the ${d.title}`, desc: `The ${left ? 'front and the ' : ''}ports of the device, with a cable to each of these: ${words.join('; ')}. Not to scale.`, body: left ? group(left, 0, d.look + cables + cards) : d.look + cables + cards }));
   const [x, y, w, h] = d.small, W = 360, H = 220, s = Math.min((W - 40) / w, (H - 30) / h);
   writeFileSync(new URL(`${key}-small.svg`, out), drawing({ w: W, h: H, title: d.title, desc: `Drawing of the ${d.title}. Not to scale.`,
     body: `<svg x="${(W - w * s) / 2}" y="${(H - h * s) / 2}" width="${w * s}" height="${h * s}" viewBox="${x} ${y} ${w} ${h}">${d.smallLook ?? d.look}</svg>` }));
