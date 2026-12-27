@@ -41,8 +41,10 @@ const seen = new Set();
 for (const r of releases ?? []) {
   const bad = (what) => wrong.push(`updates.json: ${r.version}: ${what}`);
   if (!VERSION.test(r.version)) bad('not a version');
-  if (seen.has(r.version)) bad('is there twice');
-  seen.add(r.version);
+  for (const what of [r.file?.name, ...(r.boards ?? []).map((b) => `${r.kind} ${r.version} ${b}`)]) {
+    if (seen.has(what)) bad(`${what} is there twice`);
+    seen.add(what);
+  }
   if (!['system', 'server'].includes(r.kind)) bad('unknown kind');
   if (r.kind === 'system' && !VERSION.test(r.server)) bad('a system needs the version of its server');
   if (!r.boards?.length || !r.boards.every((b) => boards.some((x) => x.slug === b))) bad('unknown device');
