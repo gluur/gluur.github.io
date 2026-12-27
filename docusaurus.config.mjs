@@ -24,7 +24,7 @@ export default {
   ],
   themes: [['@easyops-cn/docusaurus-search-local', { hashed: true, indexBlog: false, highlightSearchTermsOnTargetPage: true, explicitSearchResultPath: true }]],
   themeConfig: {
-    colorMode: { respectPrefersColorScheme: true },
+    colorMode: { defaultMode: 'dark', respectPrefersColorScheme: false },
     navbar: {
       logo: { alt: 'Gluur', src: 'img/wordmark-white.svg', width: 85, height: 36 },
       items: [
