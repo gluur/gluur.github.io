@@ -24,7 +24,7 @@ Until the device has started, everybody who has the card can read the passwords 
 
 ## Settings
 
-This example has all settings. Leave out what you do not need.
+This example has all settings. Leave out what you do not need, and with 0.1.0-rc.2 also the part `[time]`.
 
 ```toml
 [admin]
@@ -50,6 +50,10 @@ off_after = 5                # 1, 5, 15, 60, or "never"
 
 [ssh]
 enabled = true
+
+[time]
+automatic = true
+servers = ["pool.ntp.org"]   # up to 4
 ```
 
 | Part | What it does |
@@ -59,7 +63,8 @@ enabled = true
 | `[network]` | Sets the address of the cable connection |
 | `[wifi]` | Connects to a wireless network, on devices that support it |
 | `[screen]` | Sets after how many minutes the display turns off |
-| `[ssh]` | Turns SSH on. It accepts only keys |
+| `[ssh]` | Turns SSH on. See [Logging in with SSH](ssh.mdx) |
+| `[time]` | Sets whether time servers set the clock, and which ones, from 0.1.0-rc.3 on. See [Setting the clock](clock.mdx) |
 
 ## Other files
 

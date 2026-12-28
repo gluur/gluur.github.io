@@ -3,9 +3,13 @@ title: Managing users
 description: Add users to a Gluur device and choose what each of them may do.
 ---
 
+import NewMenu from '../_parts/_new-menu.mdx';
+
 Each person can have their own name, password, and permissions. A device can have up to 32 users.
 
 You need the permission to manage users.
+
+<NewMenu />
 
 ## Permissions
 
@@ -18,20 +22,20 @@ You need the permission to manage users.
 
 ## Adding a user
 
-1. Select **Settings**, then **Add a user** under **Users**.
+1. Select **Settings**, then **Users**, then **New user**.
 2. Enter a name and a password.
 3. Under **May do**, choose the permissions.
 4. Enter your own password, and select **Save**.
 
 ## Changing or removing a user
 
-1. Select **Settings**, and choose the user under **Users**.
+1. Select **Settings**, then **Users**. At the user, select **Change**.
 2. Change what you need. To stop somebody from logging in, turn off **May log in**.
 3. Enter your own password, and select **Save**.
 
 Changes work at once. A user with a new password is logged out everywhere, and their passkeys and tokens are removed.
 
-If somebody lost the phone with their login codes, turn off **Needs a code from an app** for them.
+If somebody lost the phone with their login codes, turn off **Two-factor authentication** for them.
 
 ## Rules
 

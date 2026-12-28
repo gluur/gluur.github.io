@@ -1,0 +1,33 @@
+---
+title: Setting the clock
+description: See the clock of a Gluur device, and choose the time servers that set it.
+---
+
+Most devices have no clock with a battery, so they get the time from the network after each start. Certificates and login codes from an app need the right time.
+
+This needs 0.1.0-rc.3 or later. Older versions ask time servers too, but have no settings for it.
+
+You need the permission to change settings. The page shows the clock on every device. You can change who sets it only if Gluur was installed with the SD card image. Raspberry Pi OS sets the clock itself.
+
+## Checking the clock
+
+Select **Settings**, then **Time**. The page shows the time in the time zone of your browser, and says when a time server last answered.
+
+If the clocks of the device and your computer are more than 30 seconds apart, the page warns you. Login codes from an app may not work then. The page cannot tell which of the two is wrong.
+
+## Choosing time servers
+
+The device asks `pool.ntp.org`. If your network has a time server of its own, use that:
+
+1. Under **Time servers**, enter one name or address on each line, at most 4.
+2. Select **Save**.
+
+   The page says whether a server answered. This can take a moment.
+
+**Use the default servers** fills in the first choice again. To stop the device from asking any server, turn off **Set the clock automatically**.
+
+:::note[Note]
+
+The time from a server is not protected against changes on the way. Use servers that you trust.
+
+:::

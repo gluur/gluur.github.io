@@ -3,11 +3,15 @@ title: Securing your login
 description: Change your password, add a passkey, and turn on login codes from an app.
 ---
 
-You manage your own login under **Settings**. Nobody else can see your passkeys or codes.
+import NewMenu from '../_parts/_new-menu.mdx';
+
+You manage your own login under **Settings**, then **Your account**. Nobody else can see your passkeys or codes.
+
+<NewMenu />
 
 ## Changing your password
 
-1. Select **Settings**, then **Change password**.
+1. Select **Change password**.
 2. Enter your current password, and a new one with at least 10 characters.
 3. Select **Change password**.
 
@@ -19,15 +23,15 @@ With a passkey, you log in with your fingerprint, face, or PIN. The password kee
 
 Browsers allow passkeys only on an address with a name and a certificate that they trust. So first [use your own certificate](certificate.mdx).
 
-1. Select **Settings**, then **Add a passkey**.
-2. Enter a name for the passkey and your password.
+1. Select **New passkey**.
+2. Enter a title for the passkey and your password, and select **Add passkey**.
 3. Follow the steps of your browser.
 
 ## Turning on login codes
 
 An authenticator app on your phone shows a new code every 30 seconds. After you turn this on, a login needs your password and a code.
 
-1. Select **Settings**, then **Ask for a code when I log in**.
+1. At **Two-factor authentication**, select **Turn on**.
 2. Enter your password, and select **Continue**.
 3. Scan the picture with your app, and enter the code that it shows.
 4. Select **Turn on**.
@@ -37,6 +41,6 @@ Each recovery code works once, in place of a code from the app. A login with a p
 
 :::note[Note]
 
-Most devices have no clock with a battery. After a start, codes from an app work only when the device got the time from the network. Passkeys and recovery codes always work.
+Most devices have no clock with a battery. After a start, codes from an app work only when the device got the [time](clock.mdx) from the network. Passkeys and recovery codes always work.
 
 :::

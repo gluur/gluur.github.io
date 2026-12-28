@@ -1,0 +1,44 @@
+---
+title: Logging in with SSH
+description: Turn SSH on for a Gluur device, add your keys, and know whose password root has.
+---
+
+import NewMenu from '../_parts/_new-menu.mdx';
+
+With SSH you get a command line on the device itself, not on the computer that it controls. You do not need it for normal use.
+
+Only administrators can change this, and only if Gluur was installed with the SD card image. Raspberry Pi OS has its own SSH settings.
+
+:::caution[Caution]
+
+SSH asks for no login code and no passkey, and `root` can change everything on the device. Leave it off when you do not need it.
+
+:::
+
+<NewMenu />
+
+## Turning SSH on
+
+1. Select **Settings**, then **Device**.
+2. Under **SSH**, select **Turn SSH on**.
+3. Enter your password, and select **Turn on**.
+
+The page shows the command for your terminal, such as `ssh root@gluur.local`. **Turn SSH off** also ends open connections.
+
+## The password of root
+
+`root` has the password of the first administrator. When that user gets a new password, `root` gets it too.
+
+If the first administrator is deleted, disabled, or no longer an administrator, `root` has no password. Another administrator can take that place with **Use my password for root**.
+
+## Adding a key
+
+With a key you log in without a password. From 0.1.0-rc.3 on, you can add keys in the page. In 0.1.0-rc.2, use the file `authorized_keys` beside [the settings file](settings-file.mdx#other-files).
+
+1. Under **SSH keys**, select **New SSH key**.
+2. Paste the public key, or choose the file that ends in `.pub`. A title is optional.
+3. Enter your password, and select **Add SSH key**.
+
+Never enter a private key. The page refuses it, and does not send it to the device.
+
+Adding a key does not turn SSH on. Delete every key that you do not know.
