@@ -2,7 +2,7 @@
 // tested: used on this device, or on one with the same base hardware (the Lite and the Cube). untested: the code is there, but was only tried with simulated parts or on another device.
 // missing: Gluur cannot do it on this device. planned: work has begun. absent: the device does not have the part.
 export const words = { tested: 'Works', untested: 'Not tested', missing: 'Not supported', planned: 'In development', absent: 'Not present' };
-// The stage of a whole device. supported: our images are made for it. development: we work on it, and there is nothing to install yet.
+// The stage of a whole device. supported: our images are made for it. development: we work on it. At most there is a package to try.
 export const stages = { supported: ['Supported', 'tested'], development: ['In development', 'planned'] };
 export const features = { video: 'Video', input: 'Keyboard and mouse', drive: 'Virtual drive', power: 'Power and reset buttons', screen: 'Screen on the device', wifi: 'Wi-Fi', network: 'Network settings in the page', updates: 'Updates in the page' };
 
@@ -23,13 +23,13 @@ const pikvm = (screen) => ({
 export const boards = [
   { slug: 'nanokvm-cube', name: 'NanoKVM Cube', text: 'Small cube for the desk, by Sipeed', stage: 'supported', can: {
     video: ['tested', '1920 × 1080 only'], input: ['tested', 'Needs a USB number, see below'], drive: ['tested', 'CD and disk images, read only'],
-    power: ['untested', 'With the ATX adapter board'], screen: ['untested', '128 × 64 pixels'], wifi: ['absent', ''], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'Only test versions so far, never tried over the page on a device'] } },
+    power: ['untested', 'With the ATX adapter board'], screen: ['untested', '128 × 64 pixels'], wifi: ['absent', ''], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'Test versions so far. Works on the NanoKVM PCIe'] } },
   { slug: 'nanokvm-lite', name: 'NanoKVM Lite', text: 'The Cube without case and display, by Sipeed', stage: 'supported', can: {
     video: ['tested', '1920 × 1080 only. Tested on the Cube'], input: ['tested', 'Needs a USB number, see below. Tested on the Cube'], drive: ['tested', 'CD and disk images, read only. Tested on the Cube'],
-    power: ['absent', ''], screen: ['absent', ''], wifi: ['absent', ''], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'Only test versions so far, never tried over the page on a device'] } },
+    power: ['absent', ''], screen: ['absent', ''], wifi: ['absent', ''], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'Test versions so far. Works on the NanoKVM PCIe'] } },
   { slug: 'nanokvm-pcie', name: 'NanoKVM PCIe', text: 'Card for inside a computer, by Sipeed', stage: 'supported', can: {
     video: ['tested', '1920 × 1080 only'], input: ['tested', 'Needs a USB number, see below'], drive: ['tested', 'CD and disk images, read only'],
-    power: ['untested', 'Straight to the front panel pins'], screen: ['tested', '64 × 32 pixels, with its button'], wifi: ['untested', 'Optional part of the card'], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'Only test versions so far, never tried over the page on a device'] } },
+    power: ['untested', 'Straight to the front panel pins'], screen: ['tested', '64 × 32 pixels, with its button'], wifi: ['untested', 'Optional part of the card'], network: ['untested', 'Tried in a virtual machine'], updates: ['tested', 'Test versions so far'] } },
   { slug: 'raspberry-pi-4', name: 'Raspberry Pi 4', text: 'With an HDMI HAT or a USB capture stick', stage: 'development', can: {
     video: ['untested', 'The encoder and the page work with test pictures. No HAT or capture stick was tried'], input: ['untested', usbPi], drive: ['untested', usbPi],
     power: ['untested', 'With your own wiring'], screen: ['untested', 'Optional, with your own wiring'], ...pi } },
