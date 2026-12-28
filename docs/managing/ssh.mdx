@@ -19,9 +19,9 @@ SSH asks for no login code and no passkey, and `root` can change everything on t
 
 :::warning[A deleted key can still work in 0.1.0-rc.4 and older]
 
-Changes to the SSH keys in the page do not take effect at once. A new key works after a restart of the device. A deleted key works until the restart, and the last key that you delete works even after it. The next version corrects this.
+Changes to the SSH keys in the page do not take effect at once. A new key works after a restart of the device. A deleted key works until the restart, and the last key that you delete works even after it. To correct this, [install 0.1.0-rc.5 or later](updates.mdx#installing-an-update).
 
-To shut out a deleted key now, select **Turn SSH off**. That works at once. If you want to use SSH again after that:
+If you cannot update now, select **Turn SSH off**. That works at once. If you want to use SSH again after that:
 
 1. Turn SSH on, log in, and run this command. It deletes the old list of keys, and the restart makes a new one from the keys in the page:
 
@@ -57,4 +57,8 @@ With a key you log in without a password. From 0.1.0-rc.3 on, you can add keys i
 
 Never enter a private key. The page refuses it, and does not send it to the device.
 
-Adding a key does not turn SSH on. Delete every key that you do not know.
+The key works at once if SSH is on. Adding a key does not turn SSH on.
+
+## Deleting a key
+
+Delete every key that you do not know. From 0.1.0-rc.5 on, a deleted key cannot log in again from that moment. A connection that is already open stays: to end it, select **Turn SSH off**.

@@ -3,6 +3,47 @@
   "releases": [
     {
       "kind": "system",
+      "version": "0.1.0-rc.5",
+      "server": "0.1.0-rc.5",
+      "boards": [
+        "nanokvm-cube",
+        "nanokvm-pcie"
+      ],
+      "date": "2026-12-29",
+      "file": {
+        "name": "gluur-nanokvm-0.1.0-rc.5.update",
+        "size": 29846844,
+        "sha256": "7a0eed95312788cafb7b69d347471175463fec11401cc6e31dd00fe158456e1c"
+      },
+      "notes": [
+        "Security: an SSH key that you deleted still worked in 0.1.0-rc.3 and 0.1.0-rc.4. This version corrects that.",
+        "A new SSH key works at once. Keys that you added by hand to the old list on the device go away: add them in the page.",
+        "A new password also removes your passkeys and tokens, unless you switch that off. Only administrators change the certificate.",
+        "One computer with many silent connections can no longer keep others out of the page."
+      ]
+    },
+    {
+      "kind": "system",
+      "version": "0.1.0-rc.5",
+      "server": "0.1.0-rc.5",
+      "boards": [
+        "nanokvm-lite"
+      ],
+      "date": "2026-12-29",
+      "file": {
+        "name": "gluur-nanokvm-lite-0.1.0-rc.5.update",
+        "size": 29846828,
+        "sha256": "b994b65723c24ed8c6155f7a62a9d54b1ae92e021e5bf486828cf30eed66c841"
+      },
+      "notes": [
+        "Security: an SSH key that you deleted still worked in 0.1.0-rc.3 and 0.1.0-rc.4. This version corrects that.",
+        "A new SSH key works at once. Keys that you added by hand to the old list on the device go away: add them in the page.",
+        "A new password also removes your passkeys and tokens, unless you switch that off. Only administrators change the certificate.",
+        "One computer with many silent connections can no longer keep others out of the page."
+      ]
+    },
+    {
+      "kind": "system",
       "version": "0.1.0-rc.4",
       "server": "0.1.0-rc.4",
       "boards": [
