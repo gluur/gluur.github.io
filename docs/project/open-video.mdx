@@ -41,6 +41,10 @@ For the video, there is an open way around it: the processor can encode instead 
 
 The original systems use a closed encoder driver and closed video libraries. We chose a Linux kernel with an open driver for the encoder, written by another project. It has not run on a real device yet.
 
+## GL.iNet Comet PoE
+
+This device has a Rockchip RV1126B-P. Its H.264 encoder can be used through a driver and a library by Rockchip that are both open. We build [the kernel](https://github.com/gluur/linux-rv1126) from Rockchip's source. The original boot loader stays, and we found no public source of it. Nothing has run on a real device yet.
+
 ## What is still closed
 
 | Part | Devices | Why |
