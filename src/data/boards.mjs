@@ -38,5 +38,8 @@ export const boards = [
   { slug: 'pikvm-v4-plus', name: 'PiKVM V4 Plus', text: 'The larger V4, with a fan', stage: 'development', can: pikvm('128 × 64') },
   { slug: 'jetkvm', name: 'JetKVM', text: 'Small box with a touch screen', stage: 'development', can: {
     video: ['planned', 'The kernel driver for the encoder has not run on this device'], input: ['planned', ''], drive: ['planned', ''], power: ['planned', 'With the ATX or DC board of JetKVM'],
-    screen: ['missing', ''], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
+    screen: ['planned', '300 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
+  { slug: 'picokvm', name: 'Luckfox PicoKVM', text: 'Small metal box with a touch screen', stage: 'development', can: {
+    video: ['planned', 'The kernel driver for the encoder has not run on this device'], input: ['planned', ''], drive: ['planned', ''], power: ['missing', 'Needs an extra board, which Gluur does not know yet'],
+    screen: ['planned', '240 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
 ];

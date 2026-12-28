@@ -24,6 +24,13 @@ function jetkvmFront(x, y) {
 }
 const jetkvmBack = (y, sd) => path(`M60 ${y + 30}C66 ${y + 4} 78 ${y} 96 ${y}H232C250 ${y} 262 ${y + 4} 268 ${y + 30}Z`, C.ink3) + path(`M40 ${y + 26}H288V${y + 112}C288 ${y + 138} 268 ${y + 146} 250 ${y + 146}H78C60 ${y + 146} 40 ${y + 138} 40 ${y + 112}Z`, C.ink, `stroke="${C.ink3}" stroke-width="2"`) +
   (sd ? at([['rj45', 100, y + 62], ['hdmi', 218, y + 66], ['usbC', 100, y + 116], ['jst5', 218, y + 116]]) : at([['rj45', 100, y + 62], ['rj12', 222, y + 62], ['miniHdmi', 100, y + 114], ['usbC', 222, y + 114]]));
+function picokvmFront(x, y) {
+  return rect(x + 166, y + 32, 6, 14, 2, C.ink3) + rect(x + 166, y + 62, 6, 14, 2, C.ink3) + rect(x, y, 168, 168, 30, C.ink2, `stroke="${C.ink3}" stroke-width="1.500"`) + rect(x + 14, y + 14, 140, 140, 18, C.ink) +
+    rect(x + 36, y + 36, 96, 96, 3, '#050709', `stroke="${C.ink3}" stroke-width="1.500"`) + logoAt(x + 48, y + 48, 72);
+}
+const picokvmSide = (x, y) => path(`M${x} ${y + 8}L${x + 8} ${y}H${x + 212}L${x + 220} ${y + 8}V${y + 126}C${x + 220} ${y + 134} ${x + 216} ${y + 138} ${x + 208} ${y + 138}H${x + 12}C${x + 4} ${y + 138} ${x} ${y + 134} ${x} ${y + 126}Z`, C.ink2, `stroke="${C.ink}" stroke-width="2"`);
+const picokvmPorts = (x, y) => picokvmSide(x, y) + at([['hdmi', x + 70, y + 40]]) + rect(x + 41, y + 74, 58, 15, 2, '#e9e3d3', `stroke="${C.metalDark}"`) + Array.from({ length: 10 }, (_, i) => rect(x + 47 + i * 5, y + 79, 2, 5, 0, C.gold)).join('') +
+  at([['usbC', x + 70, y + 114], ['rj45', x + 158, y + 68]]) + tag(x + 70, y + 22, 'HDMI IN') + tag(x + 70, y + 68, 'PIN OUT') + tag(x + 38, y + 117, 'USB') + tag(x + 158, y + 34, 'ETH');
 const rpi = (x, y) => {
   const pins = Array.from({ length: 40 }, (_, i) => rect(x + 30 + Math.floor(i / 2) * 9.500, y + 9 + (i % 2 ? 0 : 9), 4, 4, 0, C.gold)).join('');
   return board(x, y, 310, 204, 12, '#1f6b4c') + rect(x + 25, y + 5, 194, 21, 2, C.ink) + pins + [[13, 13], [232, 13], [13, 191], [232, 191]].map(([a, b]) => circle(x + a, y + b, 6, C.paper, `stroke="${C.gold}" stroke-width="3"`)).join('') +
@@ -90,6 +97,15 @@ export const devices = {
     small: [-190, 6, 482, 210],
     links: [['net', 124, 92, 60, 'M112 96C150 40 300 44 452 60'], ['hdmi', 243, 96, 132], ['pins', 237, 146, 204], ['usb', 116, 146, 276, 'M116 146C146 172 230 176 290 184S400 276 452 276']],
     over: { pins: ['pins', 'ATX or DC board', 'Sold by JetKVM'] },
+  },
+  picokvm: {
+    title: 'Luckfox PicoKVM', h: 400,
+    left: 220,
+    look: picokvmFront(-190, 100) + name(-106, 312, 'Front') + picokvmPorts(50, 24) + name(108, 184, 'Side with the ports') +
+      picokvmSide(50, 210) + circle(180, 256, 9, C.ink) + circle(222, 256, 9, C.ink) + tag(176, 238, 'RESET') + tag(222, 238, 'BOOT') + group(200, 322, port.sd()) + tag(160, 325, 'SD') + name(120, 372, 'Side with the card slot'),
+    smallLook: picokvmFront(-190, 16) + picokvmPorts(20, 31),
+    small: [-200, 6, 450, 188],
+    links: [['hdmi', 145, 64, 60, 'M145 64C168 28 230 26 290 36S390 60 452 60'], ['net', 232, 92, 132], ['usb', 136, 138, 204, 'M136 138C180 178 300 204 452 204']],
   },
 };
 for (const key of ['pikvm-v4-mini', 'pikvm-v4-plus']) {

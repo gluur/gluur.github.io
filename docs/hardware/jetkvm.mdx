@@ -11,7 +11,7 @@ JetKVM is a small box with a touch screen. Work on it has begun, but there is no
 |---|---|
 | Processor | RV1106G3, ARM with one core and 32 bits, with an H.264 encoder |
 | HDMI input | Full-size HDMI, or mini HDMI on the original model |
-| Video software | Open drivers, which have not run on this device yet. [Details](../project/open-video.mdx#jetkvm) |
+| Video software | Open drivers, which have not run on this device yet. [Details](../project/open-video.mdx#jetkvm-and-picokvm) |
 | Network | 100 Mbit/s |
 | Power | 5 V over USB-C. One model takes power over Ethernet |
 | Display | Colour, with touch |
@@ -54,7 +54,7 @@ JetKVM documents [how to restore its firmware](https://jetkvm.com/docs) over USB
 
 - Nobody has run the open encoder driver on the real chip.
 - Reading the HDMI input was only tested against a simulated device.
-- We have no JetKVM for tests.
+- We have no JetKVM for tests. The first tests are on a [PicoKVM](picokvm.mdx), which has the same chip.
 - The [JetKVM Mini](index.mdx#devices-that-do-not-work) is a different device, and Gluur cannot run on it.
 
 ## Sources
