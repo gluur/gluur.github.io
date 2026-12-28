@@ -10,14 +10,14 @@ Gluur has several repositories, because its parts have different licenses and ve
 | [`gluur/gluur`](https://github.com/gluur/gluur) | The start page of the project: images for the devices, the program that builds them, the firmware files, and the kernels and boot loaders below | BSD-3-Clause; GPL-2.0-only for kernel patches and drivers, GPL-2.0-or-later for U-Boot patches; firmware by others keeps its own | Yes |
 | [`gluur/server`](https://github.com/gluur/server) | The server, its video control, and the page in the browser, in Rust | BSD-3-Clause | Yes |
 | [`gluur/alpine`](https://github.com/gluur/alpine) | System for the NanoKVM, based on Alpine Linux | BSD-3-Clause; some scripts GPL-3.0-only | Yes |
-| [`gluur/linux-sg200x`](https://github.com/gluur/linux-sg200x) | Linux 5.10 in the branch `linux-5.10`, video drivers, and our H.264 encoder firmware for the NanoKVM boards | GPL-2.0-only for drivers and kernel patches, BSD-3-Clause for our scripts and the encoder firmware | Yes |
+| [`gluur/linux-sg200x`](https://github.com/gluur/linux-sg200x) | Linux 5.10, video drivers, and our H.264 encoder firmware for the NanoKVM boards, up to version 0.1.0-rc.3 | GPL-2.0-only for drivers and kernel patches, BSD-3-Clause for our scripts and the encoder firmware | Yes |
 | [`gluur/gluur.github.io`](https://github.com/gluur/gluur.github.io) | This documentation | BSD-3-Clause | Yes |
 
 The kernels and boot loaders are in `gluur/gluur`, with one build and one set of tests for all chips:
 
 | Folder | Devices | Kernel | Boot loader |
 |---|---|---|---|
-| [`soc/sg200x`](https://github.com/gluur/gluur/tree/main/soc/sg200x) | NanoKVM Cube, Lite, and PCIe | Linux 7.3, in development. The images use Linux 5.10 from `gluur/linux-sg200x` | [`fip.bin`](https://github.com/gluur/gluur/tree/main/soc/sg200x/boot) |
+| [`soc/sg200x`](https://github.com/gluur/gluur/tree/main/soc/sg200x) | NanoKVM Cube, Lite, and PCIe | Linux 7.3, since version 0.1.0-rc.4 | [`fip.bin`](https://github.com/gluur/gluur/tree/main/soc/sg200x/boot) |
 | [`soc/rv1106`](https://github.com/gluur/gluur/tree/main/soc/rv1106) | JetKVM and PicoKVM | Linux 7.3 | [First stage and U-Boot](https://github.com/gluur/gluur/tree/main/soc/rv1106/boot) |
 | [`soc/rv1126`](https://github.com/gluur/gluur/tree/main/soc/rv1126) | GL.iNet Comet PoE | Linux 6.1 by Rockchip, with our device tree | The one on the device |
 

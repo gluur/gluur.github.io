@@ -5,7 +5,7 @@ description: Install a signed Gluur update, and go back to the version before.
 
 import NewMenu from '../_parts/_new-menu.mdx';
 
-An update is one signed file that you install in the page. The device installs nothing by itself, and accepts only files that the project signed.
+One button gets a new version from GitHub and installs it. The device installs nothing by itself, and accepts only files that the project signed.
 
 You need the permission to install updates.
 
@@ -25,11 +25,31 @@ With **Look for updates every day**, the device looks by itself and the page sho
 
 ## Installing an update
 
-1. Under **Updates**, select **Download the file** at the new version. You can also select **Install from a file** and use a file that you have.
-2. Choose the file, and enter your password.
-3. Select **Install**.
+These steps need 0.1.0-rc.4 or later on the device. An older version needs [the file](#installing-from-a-file).
 
-   The picture stops. With an update of the whole system the device restarts, which takes about a minute. The computer keeps running.
+1. Under **Updates**, select the button **Install** with the number of the new version.
+
+   The page shows the download. Then the device checks the file and restarts, which takes about a minute. The picture stops, and the computer keeps running.
+2. Log in again.
+
+   The page says that the new version is installed and works.
+
+If something goes wrong, the page says what, and the button becomes **Try again**.
+
+### Installing from a file
+
+Use this for a device without a connection to GitHub, or with a version before 0.1.0-rc.4.
+
+1. Download the file for your device from the page [Updates](/updates/).
+2. Under **Updates**, select **Install from a file**.
+3. Choose the file, and enter your password.
+4. Select **Install**.
+
+### After the update to 0.1.0-rc.4
+
+Your browser shows its warning about the certificate again, because the device makes a new one with a stronger key. This happens once. A program that has a copy of the old certificate, such as an [AI agent](ai-agents.mdx), needs the new one. A certificate that you gave the device yourself stays.
+
+### If the new version does not work
 
 From 0.1.0-rc.3 on, the new version stays when its server has started and can read your settings and users. If that does not work within 3 minutes, the old version comes back by itself. In 0.1.0-rc.2 and older, somebody must also log in within 10 minutes.
 

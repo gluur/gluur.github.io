@@ -11,7 +11,7 @@ The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and P
 
 | Part | Available |
 |---|---|
-| Kernel, drivers, and firmware for NanoKVM boards | Yes, in [`gluur/linux-sg200x`](https://github.com/gluur/linux-sg200x/releases). Tried on a NanoKVM PCIe |
+| Kernel, drivers, and firmware for NanoKVM boards | Linux 7.3 in the [update files](/updates/), and as source in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/sg200x). Tested on a NanoKVM PCIe |
 | Boot files for NanoKVM boards | As source, in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/sg200x/boot). Tried on a NanoKVM PCIe. The test image still uses the original boot file |
 | Kernel for the GL.iNet Comet PoE | As source, in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/rv1126). Tested in an emulator. There is nothing to install yet |
 | System for NanoKVM boards | As source, in [`gluur/alpine`](https://github.com/gluur/alpine). Tried on a NanoKVM PCIe |
@@ -33,7 +33,9 @@ The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and P
 | SSH | Yes, on the NanoKVM PCIe | Yes |
 | Clock settings in the page | No | Yes |
 | AI agents | Yes, on the NanoKVM PCIe | Yes |
-| Updates | A new version runs on the NanoKVM PCIe after an installation by hand. The way over the page is not tested on a device yet | Yes, with test keys |
+| Updates from a file, in the page | Yes, on the NanoKVM PCIe | Yes |
+| Updates with one button | No | Yes, with the public file from GitHub |
+| Restart when the system hangs | Yes, on the NanoKVM PCIe | Yes |
 | Passkeys | No | Yes, with a simulated security key |
 
 Each [device page](../hardware/index.mdx) has this for one device.
@@ -41,6 +43,6 @@ Each [device page](../hardware/index.mdx) has this for one device.
 ## What is missing before a first release
 
 - A USB vendor and product number of our own. Test versions use a number that many devices share.
-- A test of the update over the page on a real board.
-- WebRTC in the own network. The first test image used a slower way.
+- A test of the update with one button on a real board.
+- A test of Linux 7.3 on a NanoKVM Cube and Lite.
 - A test of the power and reset buttons on a real computer.

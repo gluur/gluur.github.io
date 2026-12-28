@@ -3,6 +3,49 @@
   "releases": [
     {
       "kind": "system",
+      "version": "0.1.0-rc.4",
+      "server": "0.1.0-rc.4",
+      "boards": [
+        "nanokvm-cube",
+        "nanokvm-pcie"
+      ],
+      "date": "2026-12-28",
+      "file": {
+        "name": "gluur-nanokvm-0.1.0-rc.4.update",
+        "size": 29797692,
+        "sha256": "82abbf4d5e422668ba6fb14ad8f0d5c8d0f9e055e29a2403b112a34d03bfde48"
+      },
+      "notes": [
+        "Linux 7.3 in place of 5.10. If the system hangs, the device restarts by itself.",
+        "From this version on, one button gets and installs an update. No file, no password.",
+        "HTTPS is protected against quantum computers in browsers that support it. A certificate that the device made is new once, so your browser warns once.",
+        "The wired network address stays the same, also if a video driver does not start.",
+        "Tested on a NanoKVM PCIe."
+      ]
+    },
+    {
+      "kind": "system",
+      "version": "0.1.0-rc.4",
+      "server": "0.1.0-rc.4",
+      "boards": [
+        "nanokvm-lite"
+      ],
+      "date": "2026-12-28",
+      "file": {
+        "name": "gluur-nanokvm-lite-0.1.0-rc.4.update",
+        "size": 29797676,
+        "sha256": "ee1ed816b5161eeab0b0274e7155943fe281752981f044b36237b9fd3607186a"
+      },
+      "notes": [
+        "Linux 7.3 in place of 5.10. If the system hangs, the device restarts by itself.",
+        "From this version on, one button gets and installs an update. No file, no password.",
+        "HTTPS is protected against quantum computers in browsers that support it. A certificate that the device made is new once, so your browser warns once.",
+        "The wired network address stays the same, also if a video driver does not start.",
+        "Tested on a NanoKVM PCIe."
+      ]
+    },
+    {
+      "kind": "system",
       "version": "0.1.0-rc.3",
       "server": "0.1.0-rc.3",
       "boards": [
