@@ -17,6 +17,22 @@ SSH asks for no login code and no passkey, and `root` can change everything on t
 
 <NewMenu />
 
+:::warning[A deleted key can still work in 0.1.0-rc.4 and older]
+
+Changes to the SSH keys in the page do not take effect at once. A new key works after a restart of the device. A deleted key works until the restart, and the last key that you delete works even after it. The next version corrects this.
+
+To shut out a deleted key now, select **Turn SSH off**. That works at once. If you want to use SSH again after that:
+
+1. Turn SSH on, log in, and run this command. It deletes the old list of keys, and the restart makes a new one from the keys in the page:
+
+   ```bash
+   rm -f /var/lib/gluur/ssh/authorized_keys && sync && reboot
+   ```
+
+2. Wait about a minute, and log in again.
+
+:::
+
 ## Turning SSH on
 
 1. Select **Settings**, then **Device**.
