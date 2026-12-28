@@ -3,6 +3,49 @@
   "releases": [
     {
       "kind": "system",
+      "version": "0.1.0-rc.3",
+      "server": "0.1.0-rc.3",
+      "boards": [
+        "nanokvm-cube",
+        "nanokvm-pcie"
+      ],
+      "date": "2026-12-28",
+      "file": {
+        "name": "gluur-nanokvm-0.1.0-rc.3.update",
+        "size": 28004676,
+        "sha256": "57a067836b76c18781cd08a7f68ed8e6cfa1618f1e2ee3bf983983ed0104bf78"
+      },
+      "notes": [
+        "An update stays when the new version has started without a fault. Nobody has to log in for that.",
+        "Settings > Time: the device takes the time from time servers, also your own.",
+        "The settings have a menu, and administrators can add SSH keys in the page.",
+        "The page tells you about a new version.",
+        "Tested on a NanoKVM PCIe."
+      ]
+    },
+    {
+      "kind": "system",
+      "version": "0.1.0-rc.3",
+      "server": "0.1.0-rc.3",
+      "boards": [
+        "nanokvm-lite"
+      ],
+      "date": "2026-12-28",
+      "file": {
+        "name": "gluur-nanokvm-lite-0.1.0-rc.3.update",
+        "size": 28004660,
+        "sha256": "fddd6a76d8880126b637e6194760631faee448df69628a6510f62d8cdf2e00af"
+      },
+      "notes": [
+        "An update stays when the new version has started without a fault. Nobody has to log in for that.",
+        "Settings > Time: the device takes the time from time servers, also your own.",
+        "The settings have a menu, and administrators can add SSH keys in the page.",
+        "The page tells you about a new version.",
+        "Tested on a NanoKVM PCIe."
+      ]
+    },
+    {
+      "kind": "system",
       "version": "0.1.0-rc.2",
       "server": "0.1.0-rc.2",
       "boards": [
