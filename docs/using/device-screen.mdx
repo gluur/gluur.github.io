@@ -24,6 +24,27 @@ If the display is dark, the first press turns it on. Each further press shows th
 
 A PiKVM has no button for the display. There it turns on when the device starts, when its address changes, and when somebody takes control.
 
+## Touch screens with colour
+
+:::note
+This part is for the [JetKVM](../hardware/jetkvm.mdx) and the [PicoKVM](../hardware/picokvm.mdx), which are in development. It was only tried in the simulator and in a virtual machine.
+:::
+
+The screen shows a large face. It is dark with closed eyes when nobody watches, and yellow with open eyes when somebody does. During the setup it also shows a QR code with the address, so you can open the page with a phone.
+
+- Touch a dark screen to turn it on. That does nothing else.
+- Touch it again to see the details, such as the address and the size of the picture.
+- After a minute without a touch, the screen becomes darker. Later it turns off.
+
+### Power and reset on the screen
+
+You can add a page with buttons for power and reset of the computer. It is off at first, because anybody at the device can then use it without logging in.
+
+1. Select **Settings**.
+2. Under **Screen on the device**, turn on **Power buttons on the screen**.
+
+A finger must stay on a button for 2 seconds, so a short touch does nothing. If you hold **Power** for 8 seconds in total, the computer is forced off and can lose unsaved work.
+
 ## Changing when it turns off
 
 1. Select **Settings**.
