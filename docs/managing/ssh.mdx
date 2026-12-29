@@ -47,11 +47,11 @@ From 0.1.0-rc.6 on, a NanoKVM also has a login on its serial port UART1. Use it 
 
 Connect a USB serial adapter for 3.3 V, and set your terminal to 115200 baud:
 
-| Adapter | NanoKVM |
-|---|---|
-| RXD | TX |
-| TXD | RX |
-| GND | GND |
+| Adapter | NanoKVM Cube and PCIe | NanoKVM Lite |
+|---|---|---|
+| RXD | TX of UART1 | A19 |
+| TXD | RX of UART1 | A18 |
+| GND | GND | GND |
 
 Leave the supply pin of the adapter free. Whoever can reach this port can try passwords there, without a limit.
 
