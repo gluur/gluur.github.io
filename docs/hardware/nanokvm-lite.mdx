@@ -35,6 +35,12 @@ The NanoKVM Lite has the same base hardware as the [NanoKVM Cube](nanokvm-cube.m
 
 Put the board on something that does not conduct electricity.
 
+:::warning[Warning]
+
+Before the first start of a new card, disconnect everything from the pins A15 and A27 of the board. Versions up to 0.1.0-rc.5 look for a display there once. A27 is also the pin for a reset button, so a computer that is wired to it could restart. We found this in the source code, not on a device. The next version no longer does it.
+
+:::
+
 :::caution[Caution]
 
 Use a normal 5 V USB port. Sipeed warns that a supply that gives 12 V without asking can damage the device.
