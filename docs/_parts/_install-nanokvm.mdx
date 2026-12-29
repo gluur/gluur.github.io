@@ -1,12 +1,19 @@
+import CodeBlock from '@theme/CodeBlock';
 import NotPublic from './_not-public.mdx';
+
+export const Only = ({when, children}) => (when ? children : null);
 
 <NotPublic />
 
+<Only when={!props.lite}>
+
 :::caution[Caution]
 
-For the first start, disconnect the cable for the power and reset buttons, because they were not tried on a computer. Keep the original SD card, so that you can go back.
+For the first start, disconnect the cable for the power and reset buttons. These buttons were not tried yet. Keep the original SD card, so that you can go back.
 
 :::
+
+</Only>
 
 ### Before starting
 
@@ -20,14 +27,17 @@ Everything on the card is erased.
 
 ### Steps
 
-1. Download the image for your device, the list of checksums, and its signature from [Releases](https://github.com/gluur/gluur/releases):
+1. Download these files from [Releases](https://github.com/gluur/gluur/releases), all of the same version, into one folder:
 
-   | Device | Image |
+   | File | Contents |
    |---|---|
-   | NanoKVM Cube and PCIe | `gluur-nanokvm-VERSION.img` |
-   | NanoKVM Lite | `gluur-nanokvm-lite-VERSION.img` |
+   | <code>{props.lite ? 'gluur-nanokvm-lite-VERSION.img' : 'gluur-nanokvm-VERSION.img'}</code> | The image, about 340 MB |
+   | `gluur-VERSION.sha256` | The list of checksums |
+   | `gluur-VERSION.sha256.sig` | The signature of the list |
 
-   Put [`release.pub.pem`](https://github.com/gluur/gluur/blob/main/keys/release.pub.pem) in the same folder. Then check the files:
+   Here and in the commands below, put the number of the version in the place of `VERSION`, such as `0.1.0-rc.6`.
+
+2. Check the files. Open [`release.pub.pem`](https://github.com/gluur/gluur/blob/main/keys/release.pub.pem), select **Download raw file**, and put it in the same folder. On macOS and Linux, open a terminal in that folder:
 
    ```bash
    openssl dgst -sha384 -verify release.pub.pem -signature gluur-VERSION.sha256.sig gluur-VERSION.sha256
@@ -36,24 +46,28 @@ Everything on the card is erased.
 
    The first command says `Verified OK`, and the second one `OK` behind the name of the image. If not, do not use the image.
 
-2. Find the name of the card. On macOS, use `diskutil list external`. On Linux, use `lsblk`. Compare the size to be sure that it is the card.
+   On Windows, run this in PowerShell. The result must be the same as the number beside the name of the image in `gluur-VERSION.sha256`. Capital and small letters make no difference:
 
-3. Write the image. On a Lite, use its own file name. On macOS, replace `N` with the number of the card:
+   <CodeBlock language="powershell">{`Get-FileHash ${props.lite ? 'gluur-nanokvm-lite-VERSION.img' : 'gluur-nanokvm-VERSION.img'}`}</CodeBlock>
 
-   ```bash
-   diskutil unmountDisk /dev/diskN
-   sudo dd if=gluur-nanokvm-VERSION.img of=/dev/rdiskN bs=4m
-   diskutil eject /dev/diskN
-   ```
+   Windows itself has no `openssl` for the signature. [Git for Windows](https://git-scm.com/downloads/win) brings it: run the first command above in Git Bash.
 
-   On Linux, replace `sdX` with the name of the card:
+3. Write the image to the card.
 
-   ```bash
-   sudo dd if=gluur-nanokvm-VERSION.img of=/dev/sdX bs=4M conv=fsync
-   ```
+   **On Windows**, use [Raspberry Pi Imager](https://www.raspberrypi.com/software/), which also works on macOS and Linux. In the list of operating systems, select **Use custom**, and choose the image. Then choose the card. If it asks for settings of the system, skip them.
 
-4. Take the original card out of the device, and put the new one in.
+   **On macOS**, find the number of the card with `diskutil list external`, and compare the size to be sure. If a card in a built-in reader is not there, use `diskutil list`. Put the number in the place of `N`:
 
-5. Connect the cables as in the drawing. Do not hold a button of the device while the power comes on, because that opens [the SD card as a USB drive](/docs/managing/sd-card/).
+   <CodeBlock language="bash">{`diskutil unmountDisk /dev/diskN\nsudo dd if=${props.lite ? 'gluur-nanokvm-lite-VERSION.img' : 'gluur-nanokvm-VERSION.img'} of=/dev/rdiskN bs=4m\ndiskutil eject /dev/diskN`}</CodeBlock>
+
+   **On Linux**, find the name of the card with `lsblk`, and compare the size to be sure. If volumes of the card are open, unmount them. Put the name in the place of `sdX`. It can also look like `mmcblk0`:
+
+   <CodeBlock language="bash">{`sudo dd if=${props.lite ? 'gluur-nanokvm-lite-VERSION.img' : 'gluur-nanokvm-VERSION.img'} of=/dev/sdX bs=4M conv=fsync`}</CodeBlock>
+
+   If the computer then offers to format or initialize the card, say no.
+
+4. <>{props.lite ? 'Put the card in the device.' : 'Take the original card out of the device, and put the new one in.'}</>
+
+5. Connect the cables as in the drawing. <Only when={!props.lite}>Do not hold a button of the device while the power comes on, because that opens [the SD card as a USB drive](/docs/managing/sd-card/).</Only>
 
 6. Wait about three minutes, then continue with [Setting up a device](/docs/getting-started/setting-up/).

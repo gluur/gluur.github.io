@@ -1,3 +1,15 @@
+export const Only = ({when, children}) => (when ? children : null);
+
+<Only when={!props.lite}>
+
 Turn the device off, and put the original SD card in again. Gluur changes nothing outside its own card.
 
 If you have no copy of the original card, download the image for your device from [Sipeed's NanoKVM pages](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM/introduction.html).
+
+</Only>
+
+<Only when={props.lite}>
+
+Download the image for the Lite from [Sipeed's NanoKVM pages](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM/introduction.html), and write it to a card. Turn the device off, and put that card in. Gluur changes nothing outside its own card.
+
+</Only>

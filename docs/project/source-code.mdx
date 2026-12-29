@@ -5,13 +5,13 @@ description: Where the parts of Gluur are, and under which licenses.
 
 Gluur has several repositories, because its parts have different licenses and versions. Together they hold the source of everything that we wrote, including the [video stack](open-video.mdx).
 
-| Repository | Contents | License | Public |
-|---|---|---|---|
-| [`gluur/gluur`](https://github.com/gluur/gluur) | The start page of the project: images for the devices, the program that builds them, the firmware files, and the kernels and boot loaders below | BSD-3-Clause; GPL-2.0-only for kernel patches and drivers, GPL-2.0-or-later for U-Boot patches; firmware by others keeps its own | Yes |
-| [`gluur/server`](https://github.com/gluur/server) | The server, its video control, and the page in the browser, in Rust | BSD-3-Clause | Yes |
-| [`gluur/alpine`](https://github.com/gluur/alpine) | System for the NanoKVM, based on Alpine Linux | BSD-3-Clause; some scripts GPL-3.0-only | Yes |
-| [`gluur/linux-sg200x`](https://github.com/gluur/linux-sg200x) | Linux 5.10, video drivers, and our H.264 encoder firmware for the NanoKVM boards, up to version 0.1.0-rc.3. Nothing changes there any more | GPL-2.0-only for drivers and kernel patches, BSD-3-Clause for our scripts and the encoder firmware | Yes, archived |
-| [`gluur/gluur.github.io`](https://github.com/gluur/gluur.github.io) | This documentation | BSD-3-Clause | Yes |
+| Repository | Contents | License |
+|---|---|---|
+| [`gluur/gluur`](https://github.com/gluur/gluur) | The start page of the project: images for the devices, the program that builds them, the firmware files, and the kernels and boot loaders below | BSD-3-Clause; GPL-2.0-only for kernel patches and drivers, GPL-2.0-or-later for U-Boot patches; firmware by others keeps its own |
+| [`gluur/server`](https://github.com/gluur/server) | The server, its video control, and the page in the browser, in Rust | BSD-3-Clause |
+| [`gluur/alpine`](https://github.com/gluur/alpine) | System for the NanoKVM, JetKVM, and PicoKVM, based on Alpine Linux | BSD-3-Clause; some scripts GPL-3.0-only |
+| [`gluur/linux-sg200x`](https://github.com/gluur/linux-sg200x) | Linux 5.10, video drivers, and our H.264 encoder firmware for the NanoKVM boards, for versions up to 0.1.0-rc.3. This repository is archived | GPL-2.0-only for drivers and kernel patches, BSD-3-Clause for our scripts and the encoder firmware |
+| [`gluur/gluur.github.io`](https://github.com/gluur/gluur.github.io) | This documentation | BSD-3-Clause |
 
 The kernels and boot loaders are in `gluur/gluur`, with one build and one set of tests for all chips:
 
@@ -29,7 +29,7 @@ For a new chip or board, [Adding a platform](https://github.com/gluur/gluur/blob
 
 All repositories use [semantic versions](https://semver.org/), as Git tags such as `v0.1.0`. A version with a suffix, such as `v0.1.0-dev.5`, comes before the release.
 
-Images are named `gluur-DEVICE-VERSION.img`. `DEVICE` is the name of the device, such as `nanokvm` for the NanoKVM Cube, Lite, and PCIe.
+Images are named `gluur-DEVICE-VERSION.img`. `DEVICE` is the name of the device, such as `nanokvm` for the NanoKVM Cube and PCIe, and `nanokvm-lite` for the Lite.
 
 ## Changing the documentation
 

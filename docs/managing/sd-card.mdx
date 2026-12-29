@@ -44,10 +44,13 @@ The file counts once: the device removes it before it opens the drive.
 
 Eject the drive on the computer. The device then restarts and runs normally.
 
-If the computer neither reads nor writes for 5 minutes, the drive closes by itself. To change this time, open the file `uEnv.txt` on the volume `boot` and change only the number in this line:
+If the computer neither reads nor writes for 5 minutes, the drive closes by itself. To change this time, [log in with SSH](ssh.mdx) and run these commands, here for 15 minutes:
 
-```
-gluur_idle=5
+```bash
+mount -o remount,rw /boot
+sed -i 's/^gluur_idle=.*/gluur_idle=15/' /boot/uEnv.txt
+sync
+mount -o remount,ro /boot
 ```
 
 | Value | The drive closes |
@@ -57,6 +60,6 @@ gluur_idle=5
 
 :::caution[Caution]
 
-Leave the other lines of `uEnv.txt` as they are. The device needs them to start.
+Do not change `uEnv.txt` with a text editor. It ends with an invisible character that the device needs to start, and some editors remove it.
 
 :::
