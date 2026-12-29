@@ -3,6 +3,47 @@
   "releases": [
     {
       "kind": "system",
+      "version": "0.1.0-rc.6",
+      "server": "0.1.0-rc.6",
+      "boards": [
+        "nanokvm-cube",
+        "nanokvm-pcie"
+      ],
+      "date": "2026-12-29",
+      "file": {
+        "name": "gluur-nanokvm-0.1.0-rc.6.update",
+        "size": 29879612,
+        "sha256": "bba3d630e5487db51bcde6fc6b92753d2fe812abfb84e3a3616bd9a5ad131a67"
+      },
+      "notes": [
+        "You can give the device a name in the page, under Settings, Device. Its address is then https://NAME.local.",
+        "The clock is stored once an hour, so it is nearly right after a power cut, also without a network.",
+        "The small display shows light letters on black, moves its picture, and turns on for more events. The page has a button for it.",
+        "A login on the serial port UART1, for root with the password of the first administrator."
+      ]
+    },
+    {
+      "kind": "system",
+      "version": "0.1.0-rc.6",
+      "server": "0.1.0-rc.6",
+      "boards": [
+        "nanokvm-lite"
+      ],
+      "date": "2026-12-29",
+      "file": {
+        "name": "gluur-nanokvm-lite-0.1.0-rc.6.update",
+        "size": 29879596,
+        "sha256": "aee9b4127095bec93d1fb7897682144111513d9704ad19699faf661a6c4d467c"
+      },
+      "notes": [
+        "You can give the device a name in the page, under Settings, Device. Its address is then https://NAME.local.",
+        "The clock is stored once an hour, so it is nearly right after a power cut, also without a network.",
+        "The small display shows light letters on black, moves its picture, and turns on for more events. The page has a button for it.",
+        "A login on the serial port UART1, for root with the password of the first administrator."
+      ]
+    },
+    {
+      "kind": "system",
       "version": "0.1.0-rc.5",
       "server": "0.1.0-rc.5",
       "boards": [
