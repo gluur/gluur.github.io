@@ -23,7 +23,7 @@ description: Problems with the page, picture, keyboard, drive, and login of a Gl
 
 1. Check that you have control. If the page shows **Take control**, somebody else has it.
 2. Check that the USB cable carries data. Some cables only charge.
-3. Check that a USB number is set, because Gluur has none of its own yet. The log says so when it is missing.
+3. On a Raspberry Pi or PiKVM, check that a USB number is set. The log says so when it is missing. The images for the NanoKVM already have one.
 4. On a Raspberry Pi or PiKVM, check that `/boot/firmware/config.txt` has `dtoverlay=dwc2,dr_mode=peripheral` and no line `otg_mode=1`.
 
 If the wrong letters appear, see [If typed text is wrong](using/screen-keyboard-mouse.mdx#if-typed-text-is-wrong).
