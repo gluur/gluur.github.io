@@ -7,7 +7,7 @@ import Install from '../_parts/_install-nanokvm.mdx';
 import Back from '../_parts/_back-nanokvm.mdx';
 import UsbNumber from '../_parts/_usb-number.mdx';
 
-The NanoKVM Lite has the same base hardware as the [NanoKVM Cube](nanokvm-cube.mdx), and uses the same image. It has no case, no display, and no connection for the power and reset buttons. What works on the Cube should work here too. We tested on a Cube, not on a Lite itself.
+The NanoKVM Lite has the same base hardware as the [NanoKVM Cube](nanokvm-cube.mdx), and an image of its own. It has no case, no display, and no connection for the power and reset buttons. What works on the Cube should work here too. We tested on a Cube, not on a Lite itself.
 
 ## At a glance
 
@@ -21,7 +21,7 @@ The NanoKVM Lite has the same base hardware as the [NanoKVM Cube](nanokvm-cube.m
 | Display | None |
 | Power and reset buttons | None |
 | Storage | microSD card, not included |
-| Name in Gluur | `nanokvm-cube`, because the base hardware is the same |
+| Name in Gluur | `nanokvm-lite` |
 
 ## Connecting
 
@@ -37,7 +37,7 @@ Put the board on something that does not conduct electricity.
 
 :::warning[Warning]
 
-Before the first start of a new card, disconnect everything from the pins A15 and A27 of the board. Versions up to 0.1.0-rc.5 look for a display there once. A27 is also the pin for a reset button, so a computer that is wired to it could restart. We found this in the source code, not on a device. The next version no longer does it.
+With 0.1.0-rc.5 or older, disconnect everything from the pins A15 and A27 of the board before the first start of a new card. Those versions look for a display there once. A27 is also the pin for a reset button, so a computer that is wired to it could restart. We found this in the source code, not on a device. Newer versions do not use these pins for that.
 
 :::
 
@@ -66,9 +66,8 @@ The Lite comes without a card, so you need no copy of an original one.
 ## Known limits
 
 - Only a picture of 1920 × 1080 works. Set the computer to that size.
-- The page also shows the buttons for power and reset, but they do nothing on this device.
 - If the computer turns its USB ports off when it shuts down, the Lite turns off too.
-- Without a display, find the address with `gluur.local` or in the list of devices of your router.
+- Without a display, find the device at `gluur.local` or in the list of devices of your router.
 - The Lite has no clock with a battery. Login codes from an app work only after it got the time from the network.
 
 ## Sources

@@ -3,7 +3,7 @@ title: Status
 description: What works in Gluur today, what was tested, and what you can download.
 ---
 
-Gluur is in development and not ready for daily use. This page was last checked on 28 December 2026.
+Gluur is in development and not ready for daily use. This page was last checked on 29 December 2026.
 
 The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and PCIe. The Lite has the same base hardware as the Cube, so the tests on the Cube count for it too. The others are in development.
 
@@ -11,13 +11,13 @@ The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and P
 
 | Part | Available |
 |---|---|
-| Kernel, drivers, and firmware for NanoKVM boards | Linux 7.3 in the [update files](/updates/), and as source in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/sg200x). Tested on a NanoKVM PCIe |
-| Boot files for NanoKVM boards | As source, in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/sg200x/boot). Tried on a NanoKVM PCIe. The test image still uses the original boot file |
+| Kernel, drivers, and firmware for NanoKVM boards | Linux 7.3 in the [update files](/updates/), and as source in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/sg200x). Tested on a NanoKVM Cube and PCIe |
+| Boot loader for NanoKVM boards | In the SD card images, and as source in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/sg200x/boot). Tested on a NanoKVM Cube and PCIe |
 | Kernel for the GL.iNet Comet PoE | As source, in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/rv1126). Tested in an emulator. There is nothing to install yet |
-| System for NanoKVM boards | As source, in [`gluur/alpine`](https://github.com/gluur/alpine). Tried on a NanoKVM PCIe |
+| System for NanoKVM boards | As source, in [`gluur/alpine`](https://github.com/gluur/alpine). Tested on a NanoKVM Cube and PCIe |
 | Server, [`gluur/server`](https://github.com/gluur/server) | Public, in development |
 | Updates for a NanoKVM that runs Gluur | Yes, as signed [update files](/updates/) |
-| SD card image for a first installation on a NanoKVM | [To build yourself](https://github.com/gluur/gluur/blob/main/BUILDING.md), with all firmware in [`gluur/gluur`](https://github.com/gluur/gluur) |
+| SD card images for a first installation on a NanoKVM | Test versions, in [Releases](https://github.com/gluur/gluur/releases). You can also [build them yourself](https://github.com/gluur/gluur/blob/main/BUILDING.md) |
 | Package for the Raspberry Pi and PiKVM | Yes, in [`gluur/server`](https://github.com/gluur/server/releases) |
 
 ## What was tested
@@ -28,10 +28,12 @@ The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and P
 | Video on the Raspberry Pi 4 | Only the encoder and the page | Yes |
 | Keyboard, mouse, and virtual drive | Yes, on the NanoKVM Cube and PCIe | Yes |
 | Power and reset buttons | No | Yes |
-| Screen on the device | Yes, on the NanoKVM PCIe | Yes |
+| Screen on the device | Yes, on the NanoKVM Cube and PCIe | Yes |
 | Network settings and Wi-Fi | No | Yes |
-| SD card image: start, restart, and loss of power | Yes, on the NanoKVM PCIe | Yes |
-| SSH | Yes, on the NanoKVM PCIe | Yes |
+| SD card image: start, restart, and loss of power | Yes, on the NanoKVM Cube and PCIe | Yes |
+| SD card as a USB drive | Yes, on the NanoKVM Cube and PCIe, with a Mac | Only the choice at the start |
+| Name of the device in the page | Yes, on the NanoKVM Cube | Yes |
+| SSH | Yes, on the NanoKVM Cube and PCIe | Yes |
 | Clock settings in the page | No | Yes |
 | AI agents | Yes, on the NanoKVM PCIe | Yes |
 | Updates from a file, in the page | Yes, on the NanoKVM PCIe | Yes |
@@ -45,5 +47,4 @@ Each [device page](../hardware/index.mdx) has this for one device.
 
 - A USB vendor and product number of our own. Test versions use a number that many devices share.
 - A test of the update with one button on a real board.
-- A test of Linux 7.3 on a NanoKVM Cube and Lite.
 - A test of the power and reset buttons on a real computer.

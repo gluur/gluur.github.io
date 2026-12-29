@@ -1,0 +1,62 @@
+---
+title: Opening the SD card on a computer
+description: Use the SD card inside a NanoKVM as a USB drive, without taking it out.
+---
+
+A NanoKVM can show its own SD card to the computer as a USB drive. You can then change [the settings file](settings-file.mdx) or read the log without taking the card out. While the drive is open, Gluur does not run, so the page does not open and you cannot see the computer.
+
+You need a card that was written with an image from 0.1.0-rc.6 or later. An update does not add this to an older card.
+
+:::danger[Never format the card]
+
+Windows or macOS may offer to format or initialize the parts of the card that they cannot read. **Always say no.** Otherwise the system, your settings, and your images are lost.
+
+:::
+
+## Opening the drive with the button
+
+This works on a NanoKVM Cube and PCIe, with the button that also turns the display on. The Lite has no display, so [use a file](#opening-the-drive-with-a-file) there.
+
+1. Turn the device off. Take away every cable that gives it power.
+2. Connect its USB port to the computer.
+3. Hold the button while the power comes on. The display says **Keep pressing for USB**.
+4. After 3 seconds, it says **Let go of the button**. Let go.
+
+The display says **USB drive: SD card**, and the computer finds the drive. On the smaller display of the PCIe, the texts are shorter. If you let go too early, the device starts normally.
+
+## Opening the drive with a file
+
+[Log in with SSH](ssh.mdx), and run these commands. The last one restarts the device:
+
+```bash
+mount -o remount,rw /boot
+touch /boot/usb-drive
+sync
+mount -o remount,ro /boot
+reboot
+```
+
+With the card in a card reader, make an empty file with the name `usb-drive` on the volume `boot` instead.
+
+The file counts once: the device removes it before it opens the drive.
+
+## Closing the drive
+
+Eject the drive on the computer. The device then restarts and runs normally.
+
+If the computer neither reads nor writes for 5 minutes, the drive closes by itself. To change this time, open the file `uEnv.txt` on the volume `boot` and change only the number in this line:
+
+```
+gluur_idle=5
+```
+
+| Value | The drive closes |
+|---|---|
+| `1`, `5`, `15`, or `60` | After so many minutes without use |
+| `0` | Only when you eject it or take the power away |
+
+:::caution[Caution]
+
+Leave the other lines of `uEnv.txt` as they are. The device needs them to start.
+
+:::

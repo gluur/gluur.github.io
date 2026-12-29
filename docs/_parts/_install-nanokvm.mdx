@@ -4,7 +4,7 @@ import NotPublic from './_not-public.mdx';
 
 :::caution[Caution]
 
-The image was tested on a NanoKVM PCIe. On a NanoKVM Cube, the start, the network, the page, and the display were tested. For the first start, disconnect the cable for the power and reset buttons, and keep the original SD card.
+For the first start, disconnect the cable for the power and reset buttons, because they were not tried on a computer. Keep the original SD card, so that you can go back.
 
 :::
 
@@ -20,17 +20,25 @@ Everything on the card is erased.
 
 ### Steps
 
-1. Check the image. `VERSION` is its version:
+1. Download the image for your device, the list of checksums, and its signature from [Releases](https://github.com/gluur/gluur/releases):
+
+   | Device | Image |
+   |---|---|
+   | NanoKVM Cube and PCIe | `gluur-nanokvm-VERSION.img` |
+   | NanoKVM Lite | `gluur-nanokvm-lite-VERSION.img` |
+
+   Put [`release.pub.pem`](https://github.com/gluur/gluur/blob/main/keys/release.pub.pem) in the same folder. Then check the files:
 
    ```bash
-   shasum -a 256 -c gluur-nanokvm-VERSION.img.sha256
+   openssl dgst -sha384 -verify release.pub.pem -signature gluur-VERSION.sha256.sig gluur-VERSION.sha256
+   shasum -a 256 -c --ignore-missing gluur-VERSION.sha256
    ```
 
-   The output ends with `OK`.
+   The first command says `Verified OK`, and the second one `OK` behind the name of the image. If not, do not use the image.
 
 2. Find the name of the card. On macOS, use `diskutil list external`. On Linux, use `lsblk`. Compare the size to be sure that it is the card.
 
-3. Write the image. On macOS, replace `N` with the number of the card:
+3. Write the image. On a Lite, use its own file name. On macOS, replace `N` with the number of the card:
 
    ```bash
    diskutil unmountDisk /dev/diskN
@@ -46,6 +54,6 @@ Everything on the card is erased.
 
 4. Take the original card out of the device, and put the new one in.
 
-5. Connect the cables as in the drawing. Do not hold a button of the device while the power comes on.
+5. Connect the cables as in the drawing. Do not hold a button of the device while the power comes on, because that opens [the SD card as a USB drive](/docs/managing/sd-card/).
 
 6. Wait about three minutes, then continue with [Setting up a device](/docs/getting-started/setting-up/).

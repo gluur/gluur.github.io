@@ -7,7 +7,7 @@ description: Problems with the page, picture, keyboard, drive, and login of a Gl
 
 | Problem | What to do |
 |---|---|
-| `gluur.local` is not found | Look in the device list of your router for `gluur-`, and open `https://` with its address |
+| `gluur.local` is not found | If the device has [a name of its own](managing/network.mdx#naming-the-device), use that. Otherwise look in the device list of your router for `gluur-`, and open `https://` with its address |
 | The browser warns about the certificate | This is normal for a new device. See [Using your own certificate](managing/certificate.mdx) |
 | Nothing answers | Check the power and the network cable. A first start takes about three minutes. Use `https://` in front of the address |
 
@@ -45,6 +45,6 @@ On a Raspberry Pi or PiKVM:
 journalctl -u gluur
 ```
 
-With the SD card image, put the card in a computer and open the folder `log` on the volume `boot`. It has one file for each start. If there is no file, the device stopped before the system ran.
+With the SD card image, open the folder `log` on the volume `boot`. For that, put the card in a computer, or open it [as a USB drive](managing/sd-card.mdx). It has one file for each start. If there is no file, the device stopped before the system ran.
 
 The log never has passwords, keys, or typed text.

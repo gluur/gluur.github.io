@@ -41,6 +41,20 @@ If you cannot update now, select **Turn SSH off**. That works at once. If you wa
 
 The page shows the command for your terminal, such as `ssh root@gluur.local`. **Turn SSH off** also ends open connections.
 
+## Logging in on the serial port
+
+From 0.1.0-rc.6 on, a NanoKVM also has a login on its serial port UART1. Use it when the network does not work. It is always on, and `root` has the same password as for SSH. Without a password nobody gets in.
+
+Connect a USB serial adapter for 3.3 V, and set your terminal to 115200 baud:
+
+| Adapter | NanoKVM |
+|---|---|
+| RXD | TX |
+| TXD | RX |
+| GND | GND |
+
+Leave the supply pin of the adapter free. Whoever can reach this port can try passwords there, without a limit.
+
 ## The password of root
 
 `root` has the password of the first administrator. When that user gets a new password, `root` gets it too.

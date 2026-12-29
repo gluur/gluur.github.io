@@ -5,7 +5,9 @@ description: See the clock of a Gluur device, and choose the time servers that s
 
 Most devices have no clock with a battery, so they get the time from the network after each start. Certificates and login codes from an app need the right time.
 
-This needs 0.1.0-rc.3 or later. Older versions ask time servers too, but have no settings for it.
+From 0.1.0-rc.6 on, a device with the SD card image stores the time once an hour. After a power cut without a network, its clock is behind by up to an hour, plus the time without power.
+
+The settings on this page need 0.1.0-rc.3 or later. Older versions ask time servers too, but have no settings for it.
 
 You need the permission to change settings. The page shows the clock on every device. You can change who sets it only if Gluur was installed with the SD card image. Raspberry Pi OS sets the clock itself.
 

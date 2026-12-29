@@ -1,6 +1,6 @@
 ---
 title: Changing the network settings
-description: Set a fixed address or connect a Gluur device to Wi-Fi without locking yourself out.
+description: Name a Gluur device, set a fixed address, or connect it to Wi-Fi without locking yourself out.
 ---
 
 import NewMenu from '../_parts/_new-menu.mdx';
@@ -12,6 +12,19 @@ These settings are in the page only if Gluur was installed with the SD card imag
 You need the permission to change settings.
 
 <NewMenu />
+
+## Naming the device
+
+With a name of its own, a device is easier to find, for example at `https://server-room.local`. Only an administrator can change the name. This needs 0.1.0-rc.6 or later.
+
+1. Select **Settings**, then **Device**.
+2. Under **Name of the device**, enter a name of letters, digits, and `-`. The page shows the new address and what stops working.
+3. Enter your Gluur password, and select **Change the name**.
+4. Open the new address, and log in with your password. The browser can warn about the certificate again.
+
+The name counts at once, without a restart. Passkeys for the old address do not work at the new one, so [make new ones](login.mdx). Your router can show the old name until the device restarts.
+
+To go back to `gluur.local`, leave the field empty and select **Change the name**.
 
 ## Setting a fixed address
 

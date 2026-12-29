@@ -18,11 +18,27 @@ Before the setup, the display shows the address to open. After that, there are f
 
 It never shows names of users, passwords, or codes.
 
+On a NanoKVM Cube or PCIe with an image from 0.1.0-rc.6 or later, the display works from the first seconds on:
+
+| Text | Meaning |
+|---|---|
+| **Gluur is starting** | The device starts. This is normal |
+| **Trying the new version** | The first start after an update |
+| **Back to the old version** | The new version did not work, so the old one starts |
+| **No system found** | Nothing on the card starts. Write the image again |
+| **USB drive: SD card** | The computer can use [the SD card as a USB drive](../managing/sd-card.mdx) |
+
+The smaller display of the PCIe has shorter texts.
+
 ## Using the button
 
 If the display is dark, the first press turns it on. Each further press shows the next page. The button never presses a button of the computer.
 
 A PiKVM has no button for the display. There it turns on when the device starts, when its address changes, and when somebody takes control.
+
+## What turns it on
+
+It turns on when somebody logs in, watches, takes control or gives it back, when the computer or its picture comes or goes, when the network changes, and when an update fails. To turn it on from the page, select **Settings**, then **Device**, then **Turn it on now**.
 
 ## Touch screens with colour
 
@@ -50,4 +66,4 @@ A finger must stay on a button for 2 seconds, so a short touch does nothing. If 
 1. Select **Settings**.
 2. Under **Screen on the device**, choose a time after **Turn it off after**.
 
-The normal time is 5 minutes. With **Never**, the picture burns into the display after a long time.
+The normal time is 5 minutes. The picture moves a little every few minutes, so that it burns in less. With **Never**, it still burns into the display after a long time.

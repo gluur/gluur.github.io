@@ -53,6 +53,10 @@ Your browser shows its warning about the certificate again, because the device m
 
 SSH keys that you added by hand to `/var/lib/gluur/ssh/authorized_keys` go away. Add them in the page [before the update](ssh.mdx#adding-a-key). Keys that you added in the page, or in `authorized_keys` on the first partition of the card, stay.
 
+### After the update to 0.1.0-rc.6
+
+An update does not change the boot loader. On a card that was written with an older version, the display stays dark until the system runs, and the card cannot open [as a USB drive](sd-card.mdx). For both, [write the new image](../hardware/index.mdx) to the card. That erases the card, with your settings, users, and images.
+
 ### If the new version does not work
 
 From 0.1.0-rc.3 on, the new version stays when its server has started and can read your settings and users. If that does not work within 3 minutes, the old version comes back by itself. In 0.1.0-rc.2 and older, somebody must also log in within 10 minutes.

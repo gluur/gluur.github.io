@@ -23,7 +23,7 @@ const pikvm = (screen) => ({
 export const boards = [
   { slug: 'nanokvm-cube', name: 'NanoKVM Cube', text: 'Small cube for the desk, by Sipeed', stage: 'supported', can: {
     video: ['tested', '1920 × 1080 only'], input: ['tested', 'Needs a USB number, see below'], drive: ['tested', 'CD and disk images, read only'],
-    power: ['untested', 'With the ATX adapter board'], screen: ['untested', '128 × 64 pixels'], wifi: ['absent', ''], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'Test versions so far. Works on the NanoKVM PCIe'] } },
+    power: ['untested', 'With the ATX adapter board'], screen: ['tested', '128 × 64 pixels'], wifi: ['absent', ''], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'Test versions so far. Works on the NanoKVM PCIe'] } },
   { slug: 'nanokvm-lite', name: 'NanoKVM Lite', text: 'The Cube without case and display, by Sipeed', stage: 'supported', can: {
     video: ['tested', '1920 × 1080 only. Tested on the Cube'], input: ['tested', 'Needs a USB number, see below. Tested on the Cube'], drive: ['tested', 'CD and disk images, read only. Tested on the Cube'],
     power: ['absent', ''], screen: ['absent', ''], wifi: ['absent', ''], network: ['untested', 'Tried in a virtual machine'], updates: ['untested', 'Test versions so far. Works on the NanoKVM PCIe'] } },
