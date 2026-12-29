@@ -6,7 +6,7 @@ export const words = { tested: 'Works', untested: 'Not tested', missing: 'Not su
 export const stages = { supported: ['Supported', 'tested'], development: ['In development', 'planned'] };
 export const features = { video: 'Video', input: 'Keyboard and mouse', drive: 'Virtual drive', power: 'Power and reset buttons', screen: 'Screen on the device', wifi: 'Wi-Fi', network: 'Network settings in the page', updates: 'Updates in the page' };
 
-const usbPi = 'Never tried on a real USB port. Needs a USB number, see below.';
+const usbPi = 'Needs a setting, see below';
 const pi = {
   wifi: ['untested', 'Set it up in Raspberry Pi OS'],
   network: ['missing', 'Use the tools of Raspberry Pi OS'],
