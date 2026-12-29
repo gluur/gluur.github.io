@@ -3,7 +3,7 @@ title: Luckfox PicoKVM
 description: The state of Gluur on the Luckfox PicoKVM, with its ports and what is still missing.
 ---
 
-The PicoKVM is a small metal box with a touch screen, made by Luckfox. Work on it has begun, but there is nothing to install yet, and nothing has run on a real device.
+The PicoKVM is a small metal box with a touch screen, made by Luckfox. Gluur for it is in development and was not tried on a device yet, so there is nothing to download.
 
 It has the same chip as the [JetKVM](jetkvm.mdx), and we will do our first tests for both on a PicoKVM.
 
@@ -13,13 +13,13 @@ It has the same chip as the [JetKVM](jetkvm.mdx), and we will do our first tests
 |---|---|
 | Processor | RV1106G3, ARM with one core and 32 bits, with an H.264 encoder |
 | HDMI input | Full-size HDMI |
-| Video software | Open drivers, which have not run on this device yet. [Details](../project/open-video.mdx#jetkvm-and-picokvm) |
+| Video software | Open drivers, not tried on this device yet. [Details](../project/open-video.mdx#jetkvm-and-picokvm) |
 | Network | 100 Mbit/s |
 | Power | 5 V over USB-C, from the computer |
 | Display | Colour, with touch |
 | Power and reset buttons | Need an extra board, sold by Luckfox as the PicoKVM Ext. Gluur cannot use it yet |
 | Storage | 8 GB of built-in memory (eMMC), and a microSD card slot |
-| Name in Gluur | None yet |
+| Name in Gluur | `picokvm` |
 
 Luckfox sells four models. The Base has no display. The Lite and the Base Lite have no built-in memory and start from a microSD card. We will test the PicoKVM with its display.
 
@@ -41,24 +41,24 @@ PIN OUT has a serial line and other signals with 3.3 V. The buttons BOOT and RES
 
 <WhatWorks board="picokvm" />
 
-These parts are ready and were tested in an emulator or a virtual machine:
+These parts are ready, but were not tried on a device yet:
 
-- the server on ARM with 32 bits
-- a Linux kernel with an open driver for the H.264 encoder, which starts in a virtual machine
+- the server for ARM with 32 bits
+- a boot loader, and a Linux kernel with an open driver for the H.264 encoder
+- an image with the complete system, for the built-in memory or a card
 
 ## Installing
 
-There is no image for normal use yet. For developers there is a [test card](https://github.com/gluur/gluur/blob/main/images/picokvm/README.md), which has never started on a real device.
+There is nothing to download yet. Developers can build a [test card](https://github.com/gluur/gluur/blob/main/images/picokvm-test/README.md) and the [complete system](https://github.com/gluur/gluur/blob/main/images/picokvm/README.md). Both need a serial cable, and a way to put the original software back.
 
 ## Going back to the original system
 
-Luckfox documents [how to install its system again](https://wiki.luckfox.com/Luckfox-PicoKVM/Flash-image) over USB, with the BOOT button. We have not tried it. Gluur does not change the device yet.
+Luckfox documents [how to install its system again](https://wiki.luckfox.com/Luckfox-PicoKVM/Flash-image) over USB, with the BOOT button. We have not tried it yet.
 
 ## Known limits
 
-- Nobody has run the open encoder driver on the real chip.
-- Reading the HDMI input was only tested against a simulated device.
-- We test on the PicoKVM with display. Nobody has tried Gluur on the Base, the Lite, or the Base Lite.
+- The open encoder driver and the HDMI input were not tried on this chip yet.
+- We will test on the PicoKVM with display, not on the Base, the Lite, or the Base Lite.
 
 ## Sources
 
