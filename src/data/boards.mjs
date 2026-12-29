@@ -22,13 +22,13 @@ const pikvm = (screen) => ({
 
 export const boards = [
   { slug: 'nanokvm-cube', name: 'NanoKVM Cube', text: 'Small cube for the desk, by Sipeed', stage: 'supported', can: {
-    video: ['tested', '1920 × 1080 only'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
+    video: ['tested', '1920 × 1080. Other sizes were not tried yet'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
     power: ['untested', 'With the ATX adapter board'], screen: ['tested', '128 × 64 pixels'], wifi: ['absent', ''], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
   { slug: 'nanokvm-lite', name: 'NanoKVM Lite', text: 'The Cube without case and display, by Sipeed', stage: 'supported', can: {
-    video: ['tested', '1920 × 1080 only'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
+    video: ['tested', '1920 × 1080. Other sizes were not tried yet'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
     power: ['absent', ''], screen: ['absent', ''], wifi: ['absent', ''], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
   { slug: 'nanokvm-pcie', name: 'NanoKVM PCIe', text: 'Card for inside a computer, by Sipeed', stage: 'supported', can: {
-    video: ['tested', '1920 × 1080 only'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
+    video: ['tested', '1920 × 1080. Other sizes were not tried yet'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
     power: ['untested', 'Straight to the front panel pins'], screen: ['tested', '64 × 32 pixels, with its button'], wifi: ['untested', 'Optional part of the card'], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
   { slug: 'raspberry-pi-4', name: 'Raspberry Pi 4', text: 'With an HDMI HAT or a USB capture stick', stage: 'development', can: {
     video: ['untested', 'The encoder and the page work with test pictures. No HAT or capture stick was tried'], input: ['untested', usbPi], drive: ['untested', usbPi],
