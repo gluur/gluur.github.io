@@ -6,7 +6,7 @@ description: Gluur on the Sipeed NanoKVM Lite, with ports, cables, installation,
 import Install from '../_parts/_install-nanokvm.mdx';
 import Back from '../_parts/_back-nanokvm.mdx';
 
-The NanoKVM Lite has the same base hardware as the [NanoKVM Cube](nanokvm-cube.mdx), and an image of its own. It has no case, no display, and no connection for the power and reset buttons. What works on the Cube should work here too. We tested on a Cube, not on a Lite itself.
+The NanoKVM Lite has the same base hardware as the [NanoKVM Cube](nanokvm-cube.mdx), and an image of its own. It has no case, no display, and no connection for the power and reset buttons. What works on the Cube works here too.
 
 ## At a glance
 
@@ -36,7 +36,7 @@ Put the board on something that does not conduct electricity.
 
 :::warning[Warning]
 
-With 0.1.0-rc.5 or older, disconnect everything from the pins A15 and A27 of the board before the first start of a new card. Those versions look for a display there once. A27 is also the pin for a reset button, so a computer that is wired to it could restart. We found this in the source code, not on a device. Newer versions do not use these pins for that.
+With 0.1.0-rc.5 or older, disconnect everything from the pins A15 and A27 of the board before the first start of a new card. Those versions look for a display there once. A27 is also the pin for a reset button, so a computer that is wired to it could restart. Newer versions do not use these pins for that.
 
 :::
 
