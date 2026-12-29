@@ -54,7 +54,7 @@ Never connect a GPIO pin directly to a mainboard. Its front panel can have 5 V, 
 
 The white dot marks the **+** side of the input. The pins are the same as in the [self-built PiKVM](https://docs.pikvm.org/v2/), so you can keep the wiring of one. PiKVM suggests the OMRON G3VM-61A1, whose output works in both directions.
 
-Add the pins that you connected to `GLUUR_OPTIONS` in `/etc/default/gluur`, and restart the service:
+This needs a package after 0.1.0-dev.5. Add the pins that you connected to `GLUUR_OPTIONS` in `/etc/default/gluur`, and restart the service:
 
 ```text
 --power-button 23 --reset-button 27 --power-light 24
@@ -74,6 +74,8 @@ If a low level presses a button or means that the light is on, add `:low`, for e
 | GND | 9 |
 | Button, one side | 11 (GPIO 17) |
 | Button, other side | 14 (ground) |
+
+This needs a package after 0.1.0-dev.5.
 
 1. Turn on I2C with `sudo raspi-config`, under **Interface Options**.
 2. Stop the service, and try the display for 10 seconds:
@@ -123,6 +125,8 @@ You need:
    dtoverlay=dwc2,dr_mode=peripheral
    ```
 
+   Also add `--usb-id VENDOR:PRODUCT` to `GLUUR_OPTIONS` in `/etc/default/gluur`, with a USB number that you may use.
+
 4. Restart the Raspberry Pi.
 
 5. Start Gluur:
@@ -151,7 +155,7 @@ To try Gluur without an HDMI input, add `--video-input pattern` to `GLUUR_OPTION
 
 - No HDMI HAT, capture stick, button, or display has been tried on a real Raspberry Pi yet.
 - A HAT gets 30 pictures per second at 1920 × 1080, because the camera connector has only two lanes.
-- Without the encoder of the chip, the processor makes about 5 pictures per second at 1920 × 1080.
+- Without the encoder of the chip, the processor encodes. In 0.1.0-dev.5 that gives about 5 pictures per second at 1920 × 1080. The encoder in the source code is faster: alone it makes 47 to 120, and it was not tried with the whole server on a Raspberry Pi yet.
 - Gluur needs a system with 64 bits.
 
 ## Sources

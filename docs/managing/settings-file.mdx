@@ -24,7 +24,7 @@ Until the device has started, everybody who has the card can read the passwords 
 
 ## Settings
 
-This example has all settings. Leave out what you do not need, and with 0.1.0-rc.2 also the part `[time]`.
+This example has the settings for a NanoKVM. Leave out what you do not need, and with 0.1.0-rc.2 also the part `[time]`.
 
 ```toml
 [admin]
@@ -61,7 +61,7 @@ servers = ["pool.ntp.org"]   # up to 4
 | `[admin]` | Makes this user an administrator. If the user exists, the password is replaced, and the user's passkeys, login codes, and tokens are removed |
 | `[device]` | Sets the name in the network. The page is then at `https://HOSTNAME.local`. You can also [change it in the page](network.mdx#naming-the-device) |
 | `[network]` | Sets the address of the cable connection |
-| `[wifi]` | Connects to a wireless network, on devices that support it |
+| `[wifi]` | Connects to a wireless network, on devices that support it. Add `hidden = true` if the network does not show its name |
 | `[screen]` | Sets after how many minutes the display turns off |
 | `[ssh]` | Turns SSH on. See [Logging in with SSH](ssh.mdx) |
 | `[time]` | Sets whether time servers set the clock, and which ones, from 0.1.0-rc.3 on. See [Setting the clock](clock.mdx) |
