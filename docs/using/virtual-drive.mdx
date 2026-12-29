@@ -5,7 +5,7 @@ description: Upload a CD or disk image and start the computer from it.
 
 The computer sees a CD drive and a USB disk. Put an image into one of them to install a system or to start a rescue disk.
 
-You need the permission to upload images, and the permission to use the virtual drive.
+To upload or delete images, you need the permission for images. To insert or eject one, you need the permission for the virtual drive, and control of the computer.
 
 ## Uploading an image
 
@@ -26,7 +26,7 @@ The images stay on the device. How many fit depends on its SD card.
 
 3. To start from it, restart the computer and open its boot menu. The key for that menu differs for each maker, for example <kbd>F2</kbd>, <kbd>F12</kbd>, or <kbd>Delete</kbd>.
 
-Only one image can be in the drives at a time, and the computer cannot write to it. An image of more than about 2.3 GB can only be used as a disk, unless the device runs our own kernel and that option is on.
+Only one image can be in the drives at a time, and the computer cannot write to it. If an `.iso` file is too large for a CD, the page says so and offers only **As disk**. The limit is about 2.3 GB, unless the option `--large-cd on` of the server is set.
 
 ## Ejecting an image
 
