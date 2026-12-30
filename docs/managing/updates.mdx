@@ -57,6 +57,12 @@ SSH keys that you added by hand to `/var/lib/gluur/ssh/authorized_keys` go away.
 
 An update does not change the boot loader. On a card that was written with an older version, the display stays dark until the system runs, and the card cannot open [as a USB drive](sd-card.mdx). For both, [write the new image](../hardware/index.mdx) to the card. That erases the card, with your settings, users, and images.
 
+### After the update to 0.1.0-rc.7
+
+You do not have to do anything. The boot loader is the same as in 0.1.0-rc.6, so a card that was written with that image does not have to be written again.
+
+The USB port now starts slow, and gets fast when the operating system of the computer asks for it. If the keyboard or mouse does not work after the update, [choose another speed](../using/screen-keyboard-mouse.mdx#choosing-the-speed-of-the-usb-port).
+
 ### If the new version does not work
 
 From 0.1.0-rc.3 on, the new version stays when its server has started and can read your settings and users. If that does not work within 3 minutes, the old version comes back by itself. In 0.1.0-rc.2 and older, somebody must also log in within 10 minutes.

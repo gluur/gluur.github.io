@@ -4,7 +4,6 @@ description: Gluur on a Raspberry Pi 4 with an HDMI HAT or capture stick, with w
 ---
 
 import Package from '../_parts/_package.mdx';
-import UsbNumber from '../_parts/_usb-number.mdx';
 
 With an HDMI HAT or a USB capture stick, a Raspberry Pi 4 becomes a KVM. You install Gluur as a package on Raspberry Pi OS.
 
@@ -92,8 +91,6 @@ This needs a package after 0.1.0-dev.5.
 
 <WhatWorks board="raspberry-pi-4" />
 
-<UsbNumber />
-
 ## Installing
 
 <Package />
@@ -124,8 +121,6 @@ You need:
    ```ini
    dtoverlay=dwc2,dr_mode=peripheral
    ```
-
-   Also add `--usb-id 1d6b:0104` to `GLUUR_OPTIONS` in `/etc/default/gluur`.
 
 4. Restart the Raspberry Pi.
 

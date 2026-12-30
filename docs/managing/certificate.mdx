@@ -7,6 +7,8 @@ import NewMenu from '../_parts/_new-menu.mdx';
 
 A new device makes its own certificate, and browsers warn about it. With a certificate for a name of your own, the warning disappears and passkeys work.
 
+If your network has an ACME server, the device can [get its certificate there](acme.mdx) and renew it.
+
 You need the permission to change settings. From 0.1.0-rc.5 on, only an administrator can change the certificate.
 
 <NewMenu />
@@ -22,7 +24,7 @@ You need two PEM files: the certificate with the ones above it, and its key with
 3. Enter your password, and select **Use this certificate**.
 4. Open the page again with the name from the certificate.
 
-The device does not renew certificates. Install the new one before the old one ends.
+The device does not renew a certificate that you installed. Install the new one before the old one ends.
 
 ## Checking the fingerprint
 

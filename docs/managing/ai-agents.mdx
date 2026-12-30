@@ -37,7 +37,33 @@ Whoever has the token can use the computer, so keep it secret.
 
 For Claude Code, run the command that the page shows. For other programs, use the address `https://ADDRESS/mcp` and send the token in the header `Authorization: Bearer TOKEN`.
 
-The program must trust the certificate of the device. That is easiest with [your own certificate](certificate.mdx).
+The program must trust the certificate of the device. If you [gave the device a certificate](certificate.mdx) from a public certificate authority, you have nothing to do.
+
+### Trusting the certificate of the device
+
+Claude Code does not trust a certificate that the device made itself. From 0.1.0-rc.7 on, the page has the file and the steps:
+
+1. Under **AI agents**, open **Certificate for Claude Code**.
+2. Select **Download the certificate**, and save the file where it can stay.
+3. Compare its fingerprint with the one in the page. This command shows it:
+
+   ```bash
+   openssl x509 -in gluur.pem -noout -fingerprint -sha256
+   ```
+
+4. Put this into `~/.claude/settings.json`, with the whole path of your file. A path that begins with `~` does not work:
+
+   ```json
+   {
+     "env": {
+       "NODE_EXTRA_CA_CERTS": "/home/me/gluur.pem"
+     }
+   }
+   ```
+
+5. Quit Claude Code, and start it again.
+
+The address that the program uses must be a name in the certificate. If the device makes a new certificate, do these steps again. With an [ACME server](acme.mdx), the file is the root certificate of that server, and new certificates need no new steps.
 
 ## Tools
 

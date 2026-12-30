@@ -1,6 +1,6 @@
 ---
 title: Using the screen, keyboard, and mouse
-description: Take control of a computer, send special keys, and choose the video quality.
+description: Take control of a computer, send special keys, paste text, and choose the video quality and USB speed.
 ---
 
 When you log in, you see the screen of the computer. If nobody else controls it, your keyboard and mouse work at once.
@@ -17,6 +17,29 @@ One person controls the computer at a time. Others can watch.
 Your browser or your own system keeps some key combinations, such as <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Delete</kbd>. To send them, select **Keys** and choose the combination. **Hold for the next key** keeps a key such as <kbd>Alt</kbd> down until you press another one.
 
 On a phone or tablet, select **Keyboard** to show the keyboard of your device.
+
+## Using the keyboard on the screen
+
+From 0.1.0-rc.7 on, the page has a keyboard with all keys, for those that your own does not have.
+
+1. Select **Keys**, then **Show keyboard**.
+2. In the list on the keyboard, choose the keyboard layout of the computer.
+
+You can move the keyboard by its title. <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, <kbd>Alt</kbd>, <kbd>AltGr</kbd>, and <kbd>Win</kbd> stay down until you press another key. Press them again to let go.
+
+## Pasting text
+
+From 0.1.0-rc.7 on, the device can type a text for you, up to 10,000 characters at a time. Each new line is the <kbd>Enter</kbd> key, so a command runs at once.
+
+1. Select **Keys**, then **Paste text**.
+2. Under **Keyboard layout of the computer**, choose the layout that is set on the computer: US, UK, German, French, Spanish, or Belgian.
+3. Put the text into the field.
+
+   If the layout has no key for a character, the page shows that character. Remove it, or choose **Remove them from the text**.
+
+4. Select **Type it**. To end it early, select **Stop** or press a key.
+
+Caps Lock is switched off while the text is typed, and on again afterwards. If the computer does not say whether Caps Lock is on, the page asks you to switch it off yourself.
 
 ## Capturing the mouse
 
@@ -37,8 +60,39 @@ The choice is the same for everybody who watches. To change it, you need control
 
    The picture stops for a moment.
 
+## Screen sizes
+
+The picture follows the computer when it changes the size of its screen. With 0.1.0-rc.7, that takes about 10 seconds on a NanoKVM. Older versions need up to two minutes.
+
+These sizes work on a NanoKVM:
+
+| Shape | Sizes |
+|---|---|
+| Wide | 1920 × 1080, 1680 × 1050, 1600 × 900, 1440 × 900, 1360 × 768, 1280 × 800, 1280 × 720 |
+| Less wide | 1440 × 1080, 1400 × 1050, 1280 × 1024, 1280 × 960, 1152 × 864, 1024 × 768, 800 × 600, 640 × 480 |
+| Text and old video modes | 720 × 576, 720 × 480, 720 × 400 |
+
+1366 × 768 does not work. The page then says so and recommends 1920 × 1080. The keyboard and mouse still work, so you can change the size on the computer.
+
+## Choosing the speed of the USB port
+
+Some computers do not work with a fast keyboard in the BIOS: they beep, or lose the keyboard. So from 0.1.0-rc.7 on, the USB port of a NanoKVM starts slow, and gets fast when the operating system of the computer asks for it. If that does not fit your computer, choose another speed. You need the permission to change settings.
+
+1. Select **Settings**, then **Device**.
+2. Under **Speed of the USB port**, choose one:
+
+   | Choice | Use it when |
+   |---|---|
+   | **Automatic** | Normally |
+   | **Fast** | The computer starts from the virtual drive, and loading takes too long |
+   | **Compatible** | The computer beeps, or loses the keyboard or mouse. The virtual drive then reads about 1 MB per second |
+
+3. Select **Change the speed**.
+
+The keyboard, mouse, and virtual drive drop out for a moment. Do not change the speed while the computer reads from the virtual drive.
+
 ## If typed text is wrong
 
-The computer believes that it has a keyboard with another layout. Set the keyboard of the computer to US English, or type fewer special characters.
+The computer believes that it has a keyboard with another layout. When you [paste text](#pasting-text), choose that layout in the page. For your own typing, set the keyboard of the computer to US English.
 
-The keyboard of a phone can only send characters that a US keyboard has. Others, such as é or €, are left out. On a computer, you cannot paste text of your own into the page: <kbd>Ctrl</kbd>+<kbd>V</kbd> pastes what the controlled computer has copied.
+The keyboard of a phone can only send characters that a US keyboard has. Others, such as é or €, are left out. Use **Paste text** for them. <kbd>Ctrl</kbd>+<kbd>V</kbd> pastes what the controlled computer has copied, and not your own text.

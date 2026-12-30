@@ -6,7 +6,7 @@ export const words = { tested: 'Works', untested: 'Not tested', missing: 'Not su
 export const stages = { supported: ['Supported', 'tested'], development: ['In development', 'planned'] };
 export const features = { video: 'Video', input: 'Keyboard and mouse', drive: 'Virtual drive', power: 'Power and reset buttons', screen: 'Screen on the device', wifi: 'Wi-Fi', network: 'Network settings in the page', updates: 'Updates in the page' };
 
-const usbPi = 'Needs a setting, see below';
+const usbPi = 'Needs a line in config.txt, see below';
 const pi = {
   wifi: ['untested', 'Set it up in Raspberry Pi OS'],
   network: ['missing', 'Use the tools of Raspberry Pi OS'],
@@ -26,14 +26,14 @@ const pikvm = (screen) => ({
 export const makers = ['Sipeed', 'JetKVM', 'Luckfox', 'PiKVM', 'Raspberry Pi'];
 export const boards = [
   { slug: 'nanokvm-cube', maker: 'Sipeed', name: 'NanoKVM Cube', text: 'Small cube for the desk, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm', can: {
-    video: ['tested', '1920 × 1080. Other sizes were not tried yet'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
+    video: ['tested', 'Up to 1920 × 1080'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
     power: ['untested', 'With the ATX adapter board'], screen: ['tested', '128 × 64 pixels'], wifi: ['absent', ''], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
   { slug: 'nanokvm-lite', maker: 'Sipeed', name: 'NanoKVM Lite', text: 'The Cube without case and display, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm-lite', can: {
-    video: ['tested', '1920 × 1080. Other sizes were not tried yet'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
+    video: ['tested', 'Up to 1920 × 1080'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
     power: ['absent', ''], screen: ['absent', ''], wifi: ['absent', ''], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
   { slug: 'nanokvm-pcie', maker: 'Sipeed', name: 'NanoKVM PCIe', text: 'Card for inside a computer, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm', can: {
-    video: ['tested', '1920 × 1080. Other sizes were not tried yet'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
-    power: ['untested', 'Straight to the front panel pins'], screen: ['tested', '64 × 32 pixels, with its button'], wifi: ['untested', 'Optional part of the card'], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
+    video: ['tested', 'Up to 1920 × 1080'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
+    power: ['untested', 'Straight to the front panel pins. The reset button works'], screen: ['tested', '64 × 32 pixels, with its button'], wifi: ['untested', 'Optional part of the card'], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
   { slug: 'raspberry-pi-4', maker: 'Raspberry Pi', name: 'Raspberry Pi 4', text: 'With an HDMI HAT or a USB capture stick', stage: 'development', install: ['package'], can: {
     video: ['untested', 'The encoder and the page work with test pictures. No HAT or capture stick was tried'], input: ['untested', usbPi], drive: ['untested', usbPi],
     power: ['untested', 'With your own wiring'], screen: ['untested', 'Optional, with your own wiring'], ...pi } },
