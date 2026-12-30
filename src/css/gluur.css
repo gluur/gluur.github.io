@@ -179,3 +179,16 @@ kbd { background: var(--raised); border: 1px solid var(--rule); box-shadow: none
 .front .split img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
 .front li { margin-bottom: .5rem; }
 @media (max-width: 56rem) { .front .split { grid-template-columns: minmax(0, 1fr); } }
+
+/* The page that installs Gluur. */
+.front { width: 100%; }
+.board[aria-current] { border-color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); }
+.how { scroll-margin-top: 5rem; max-width: 52rem; }
+.how__head { display: flex; gap: 1.5rem; align-items: center; margin: 3rem 0 1.5rem; }
+.how__head img { width: 11rem; height: auto; border: 1px solid var(--rule); }
+.how__head h2 { margin: 0 0 .25rem; } .how__head p { margin: 0; }
+.flasher { padding-left: 1.5rem; } .flasher > li { margin-bottom: 2rem; }
+.flasher > li::marker { font-size: 1.25rem; font-weight: 650; }
+.flasher h3 { margin-bottom: .75rem; }
+.flasher progress { width: min(100%, 20rem); height: .75rem; accent-color: var(--yellow); vertical-align: middle; margin-right: .5rem; }
+.flasher__wrong { list-style: none; }

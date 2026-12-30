@@ -17,6 +17,7 @@ for (const b of boards) {
   const rows = [...text.split('## At a glance')[1].split('\n## ')[0].matchAll(/^\| ([^|]+?) \|/gm)].map((m) => m[1]).filter((r) => r !== 'Part');
   if (!same(rows, GLANCE)) wrong.push(`${file}: the first table has ${rows.join(', ')}`);
   if (!same(Object.keys(b.can), Object.keys(features))) wrong.push(`${b.slug}: the features in boards.mjs are not complete or not in order`);
+  if (!['card', 'usb', 'package', 'none'].includes(b.install)) wrong.push(`${b.slug}: boards.mjs does not say how to install Gluur`);
   for (const [f, [state]] of Object.entries(b.can)) if (!words[state]) wrong.push(`${b.slug}: ${f} has an unknown state`);
   if (!text.includes(`<WhatWorks board="${b.slug}"`) || !text.includes(`<Drawing name="${b.slug}"`)) wrong.push(`${file}: the list of features or the drawing is of another device`);
   for (const s of ['', '-small']) if (!existsSync(`static/img/hardware/${b.slug}${s}.svg`)) wrong.push(`${b.slug}${s}.svg is missing`);
