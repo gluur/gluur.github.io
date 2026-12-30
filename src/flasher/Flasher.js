@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import CodeBlock from '@theme/CodeBlock';
-import { On } from '@site/src/components/os';
+import { OnThis } from '@site/src/components/os';
 import { Buttons, Flow, Peek, Step, Trouble, useImages, Version } from './Flow';
 import { BootScene } from './scenes';
 import { FILTER, Rockusb, SECTOR, go, whyNot } from './rockusb.js';
@@ -229,9 +229,9 @@ export default function Flasher({ board, onMethod }) {
           ) : (
             <>
               <ol className="beats">{DO.map((s, i) => <li key={s}><button type="button" aria-pressed={beat === i} disabled={stage === 'loading'} onClick={() => { setBeat(i); setPlay(false); }}><span>{i + 1}</span>{s}</button></li>)}</ol>
-              <On is="linux"><Trouble title="First time on Linux: run this once"><p>Linux lets a browser reach the device only with a rule. We did not try this yet.</p><CodeBlock language="bash">{`echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2207", ATTR{idProduct}=="110c", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-gluur-usb.rules\nsudo udevadm control --reload`}</CodeBlock></Trouble></On>
-              <On is="windows"><Trouble title="First time on Windows: install a driver"><p>Do the three steps. Then open <a href="https://zadig.akeo.ie/">Zadig</a>, select the device with the USB ID 2207 110C, choose WinUSB, and select Install Driver. We did not try this yet.</p></Trouble></On>
-              <On is="macos"><p>If macOS asks to allow the accessory, select <b>Allow</b>.</p></On>
+              <OnThis is="linux"><Trouble title="First time on Linux: run this once"><p>Linux lets a browser reach the device only with a rule. We did not try this yet.</p><CodeBlock language="bash">{`echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2207", ATTR{idProduct}=="110c", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-gluur-usb.rules\nsudo udevadm control --reload`}</CodeBlock></Trouble></OnThis>
+              <OnThis is="windows"><Trouble title="First time on Windows: install a driver"><p>Do the three steps. Then open <a href="https://zadig.akeo.ie/">Zadig</a>, select the device with the USB ID 2207 110C, choose WinUSB, and select Install Driver. We did not try this yet.</p></Trouble></OnThis>
+              <OnThis is="macos"><p>If macOS asks to allow the accessory, select <b>Allow</b>.</p></OnThis>
               <InList name="Unknown device from Fuzhou Rockchip Electronics Company" />
               <Buttons back={stage === 'connect' ? () => setStage('image') : undefined}><button type="button" className="button button--big" disabled={stage === 'loading'} onClick={() => select(true)}>{stage === 'loading' ? 'Connecting\u2026' : 'Find my device'}</button></Buttons>
               <Trouble title="It is not in the list"><ul><li>Try another cable. With a cable that only charges, nothing appears.</li><li>Hold BOOT before you connect USB, not after.</li></ul></Trouble>

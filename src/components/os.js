@@ -1,4 +1,4 @@
-import React, { useEffect, useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 
 export const systems = { macos: 'macOS', windows: 'Windows', linux: 'Linux' };
 const KEY = 'gluur-os';
@@ -12,6 +12,7 @@ export function guess({ userAgent = '', platform = '' }) {
   if (/android|iphone|ipad|ipod/i.test(text)) return null;
   return /mac/i.test(text) ? 'macos' : /win/i.test(text) ? 'windows' : /linux|x11|cros/i.test(text) ? 'linux' : null;
 }
+const here = () => guess({ userAgent: navigator.userAgent, platform: navigator.userAgentData?.platform ?? navigator.platform });
 function stored() {
   try { const os = localStorage.getItem(KEY); return systems[os] ? os : null; } catch { return null; }
 }
@@ -21,8 +22,7 @@ export function useOs() {
   const os = useSyncExternalStore(subscribe, () => now, () => 'windows');
   useEffect(() => {
     if (known) return;
-    const platform = navigator.userAgentData?.platform ?? navigator.platform;
-    set(stored() ?? guess({ userAgent: navigator.userAgent, platform }) ?? 'windows');
+    set(stored() ?? here() ?? 'windows');
   }, []);
   return os;
 }
@@ -38,6 +38,13 @@ export function OsPills() {
       ))}
     </fieldset>
   );
+}
+
+// For steps that only work on this same computer: what the browser says, not what somebody chose.
+export function OnThis({ is, children }) {
+  const [os, setOs] = useState(null);
+  useEffect(() => setOs(here()), []);
+  return os === is ? children : null;
 }
 
 // `is` can name more than one, with a space between.

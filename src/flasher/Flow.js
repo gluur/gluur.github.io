@@ -5,7 +5,7 @@ import { Hand, Head } from '@site/src/components/Wall';
 import { OsPills } from '@site/src/components/os';
 
 /** The frame of an installation: the steps at the top, and below them a picture beside the text of one step. */
-export function Flow({ board, steps = [], step = 0, busy, children }) {
+export function Flow({ board, steps = [], step = 0, busy, pills, children }) {
   const top = useRef(null), first = useRef(step === 0);
   useEffect(() => {
     if (first.current) { first.current = false; return; }
@@ -16,7 +16,7 @@ export function Flow({ board, steps = [], step = 0, busy, children }) {
     <div className="flow" ref={top}>
       <header className="flow__head">
         <div><Link className="flow__back" to="/flasher/" style={busy ? { visibility: 'hidden' } : undefined}>{'\u2190'} Another device</Link><h1>{board.name}</h1></div>
-        {steps.length > 0 && <OsPills />}
+        {pills && <OsPills />}
       </header>
       {steps.length > 0 && (
         <ol className="flow__steps">

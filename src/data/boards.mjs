@@ -41,9 +41,9 @@ export const boards = [
   { slug: 'pikvm-v4-mini', maker: 'PiKVM', name: 'PiKVM V4 Mini', text: 'Closed box without a fan', stage: 'development', install: ['package'], can: pikvm('128 × 32') },
   { slug: 'pikvm-v4-plus', maker: 'PiKVM', name: 'PiKVM V4 Plus', text: 'The larger V4, with a fan', stage: 'development', install: ['package'], can: pikvm('128 × 64') },
   { slug: 'jetkvm', maker: 'JetKVM', name: 'JetKVM', text: 'Small box with a touch screen', stage: 'development', install: [], can: {
-    video: ['planned', 'The kernel driver for the encoder has not run on this device'], input: ['planned', ''], drive: ['planned', ''], power: ['planned', 'With the ATX or DC board of JetKVM'],
+    video: ['tested', 'Sizes up to 1920 × 1080'], input: ['tested', ''], drive: ['planned', ''], power: ['planned', 'With the ATX or DC board of JetKVM'],
     screen: ['planned', '300 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
   { slug: 'picokvm', maker: 'Luckfox', name: 'Luckfox PicoKVM', text: 'Small metal box with a touch screen', stage: 'development', install: ['usb', 'card'], image: 'picokvm', can: {
-    video: ['planned', 'The kernel driver for the encoder has not run on this device'], input: ['planned', ''], drive: ['planned', ''], power: ['missing', 'Needs an extra board, which Gluur does not know yet'],
-    screen: ['planned', '240 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
+    video: ['tested', 'Sizes up to 1920 × 1080'], input: ['tested', ''], drive: ['planned', ''], power: ['missing', 'Needs an extra board, which Gluur does not know yet'],
+    screen: ['tested', '240 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
 ];
