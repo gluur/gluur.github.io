@@ -4,8 +4,8 @@ import Link from '@docusaurus/Link';
 import { Hand, Head } from '@site/src/components/Wall';
 import { OsPills } from '@site/src/components/os';
 
-/** The frame of an installation: the steps at the top, and below them a picture beside the text of one step. */
-export function Flow({ board, steps = [], step = 0, busy, pills, children }) {
+/** The frame of an installation: the steps at the top, and below them a picture beside the text of one step. With `onStep` you can select the steps. */
+export function Flow({ board, steps = [], step = 0, busy, pills, onStep, children }) {
   const top = useRef(null), first = useRef(step === 0);
   useEffect(() => {
     if (first.current) { first.current = false; return; }
@@ -20,7 +20,10 @@ export function Flow({ board, steps = [], step = 0, busy, pills, children }) {
       </header>
       {steps.length > 0 && (
         <ol className="flow__steps">
-          {steps.map((s, i) => <li key={s} className={i < step ? 'is-done' : ''} aria-current={i === step ? 'step' : undefined}><span>{i < step ? '\u2713' : i + 1}</span>{s}</li>)}
+          {steps.map((s, i) => {
+            const label = <><span>{i < step ? '\u2713' : i + 1}</span>{s}</>;
+            return <li key={s} className={i < step ? 'is-done' : ''} aria-current={i === step ? 'step' : undefined}>{onStep ? <button type="button" onClick={() => onStep(i)}>{label}</button> : label}</li>;
+          })}
         </ol>
       )}
       {children}

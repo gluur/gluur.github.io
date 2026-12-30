@@ -34,7 +34,7 @@ export default function Card({ board, onMethod }) {
   const first = onMethod ? ['Method'] : [];
 
   return (
-    <Flow pills board={board} step={step + first.length} steps={[...first, 'Version', 'Write the card', 'Connect']}>
+    <Flow pills onStep={list.length > 0 ? (i) => (i < first.length ? onMethod() : setStep(i - first.length)) : undefined} board={board} step={step + first.length} steps={[...first, 'Version', 'Write the card', 'Connect']}>
       {step === 0 && (
         <Step title="Download Gluur" color="#7a5cff" picture={<Version list={list} value={chosen} onChange={setChosen} />}>
           {list.length > 0 ? (
