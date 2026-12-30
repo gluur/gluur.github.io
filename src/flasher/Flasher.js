@@ -53,13 +53,16 @@ async function startFiles(note) {
 
 /** The chip leaves for a moment when it starts the helper. The browser may then want the user to select it once more. */
 async function comesBack(gone) {
-  for (let n = 0; n < 12; n += 1) {
+  for (let n = 0; n < 4; n += 1) {
     await wait(500);
     const [device] = (await navigator.usb.getDevices()).filter((d) => d.vendorId === FILTER.vendorId && d.productId === FILTER.productId);
     if (device && device !== gone) return device;
   }
   return null;
 }
+
+// The names come from the chip and from Rockchip's helper, so we cannot change them.
+const InList = ({ name }) => <p>In the list of your browser it is called: <span className="inlist">{name}</span></p>;
 
 function Log({ lines }) {
   const [copied, setCopied] = useState(false), box = useRef(null);
@@ -88,6 +91,7 @@ export default function Flasher({ board, onMethod }) {
   const [stage, setStage] = useState('image');
   const [size, setSize] = useState(0);
   const [sure, setSure] = useState(false);
+  const [verify, setVerify] = useState(true);
   const [part, setPart] = useState(0);
   const [left, setLeft] = useState('');
   const [beat, setBeat] = useState(0);
@@ -175,9 +179,10 @@ export default function Flasher({ board, onMethod }) {
     const begin = Date.now();
     let last = 0, told = 0;
     note(`Erasing the device and writing ${file.name}`);
-    // Writing is the first half of the bar, checking the second one.
+    // With a check, writing is the first half of the bar and checking the second one.
+    const halves = verify ? 2 : 1;
     const show = (half) => (p) => {
-      const all = (half + p) / 2;
+      const all = (half + p) / halves;
       if (all - last < 0.004 && p < 1) return;
       last = all; setPart(all);
       if (Math.floor(p * 4) > told) { told = Math.floor(p * 4); note(`${half ? 'Compared' : 'Written'}: ${told * 25} %`); }
@@ -186,11 +191,13 @@ export default function Flasher({ board, onMethod }) {
     };
     try {
       setStage('writing'); await go(usb.current, file, 'write', show(0));
-      told = 0; note('Reading everything back');
-      setStage('comparing'); await go(usb.current, file, 'compare', show(1));
+      if (verify) {
+        told = 0; note('Reading everything back');
+        setStage('comparing'); await go(usb.current, file, 'compare', show(1));
+      }
       await usb.current.restart().catch(() => {});
       await usb.current.close();
-      note(`Every byte is correct. The device restarts. ${Math.round((Date.now() - begin) / 1000)} seconds`);
+      note(`${verify ? 'Every byte is correct' : 'Not checked, as you asked'}. The device restarts. ${Math.round((Date.now() - begin) / 1000)} seconds`);
       setStage('done');
     } catch (e) { failed(e); }
   }
@@ -216,6 +223,7 @@ export default function Flasher({ board, onMethod }) {
           {stage === 'select' ? (
             <>
               <p>The {name} answered, and started again in its USB mode. Your browser wants your permission a second time.</p>
+              <InList name="USB-MSC" />
               <Buttons><button type="button" className="button button--big" onClick={() => select(false)}>Select it again</button></Buttons>
             </>
           ) : (
@@ -224,8 +232,9 @@ export default function Flasher({ board, onMethod }) {
               <On is="linux"><Trouble title="First time on Linux: run this once"><p>Linux lets a browser reach the device only with a rule. We did not try this yet.</p><CodeBlock language="bash">{`echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2207", ATTR{idProduct}=="110c", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-gluur-usb.rules\nsudo udevadm control --reload`}</CodeBlock></Trouble></On>
               <On is="windows"><Trouble title="First time on Windows: install a driver"><p>Do the three steps. Then open <a href="https://zadig.akeo.ie/">Zadig</a>, select the device with the USB ID 2207 110C, choose WinUSB, and select Install Driver. We did not try this yet.</p></Trouble></On>
               <On is="macos"><p>If macOS asks to allow the accessory, select <b>Allow</b>.</p></On>
+              <InList name="Unknown device from Fuzhou Rockchip Electronics Company" />
               <Buttons back={stage === 'connect' ? () => setStage('image') : undefined}><button type="button" className="button button--big" disabled={stage === 'loading'} onClick={() => select(true)}>{stage === 'loading' ? 'Connecting\u2026' : 'Find my device'}</button></Buttons>
-              <Trouble title="It is not in the list"><ul><li>Its name can be missing. Look for 2207 or Rockchip.</li><li>Try another cable. With a cable that only charges, nothing appears.</li><li>Hold BOOT before you connect USB, not after.</li></ul></Trouble>
+              <Trouble title="It is not in the list"><ul><li>Try another cable. With a cable that only charges, nothing appears.</li><li>Hold BOOT before you connect USB, not after.</li></ul></Trouble>
             </>
           )}
         </Step>
@@ -242,6 +251,7 @@ export default function Flasher({ board, onMethod }) {
           <ul className="lost"><li>the system that is on it now, also if that is Gluur</li><li>all its settings, accounts and passwords</li><li>all files in its storage, such as disk images</li></ul>
           <p>The computer that it controls does not change.</p>
           <p><label className="sure"><input type="checkbox" checked={sure} onChange={(e) => setSure(e.target.checked)} /> I understand. Erase everything on it.</label></p>
+          <p><label className="sure sure--quiet"><input type="checkbox" checked={verify} onChange={(e) => setVerify(e.target.checked)} /> Check every byte afterwards, about 25 seconds</label></p>
           <Buttons back={() => { note('Stopped before writing. Nothing changed on the device.'); usb.current?.close(); usb.current = null; setSure(false); connect(); }}><button type="button" className="button button--big button--erase" disabled={!sure} onClick={install}>Erase and install</button></Buttons>
         </Step>
       )}
@@ -250,7 +260,7 @@ export default function Flasher({ board, onMethod }) {
           <Peek look={[-13 + part * 26, 22]} brow={-4}><div className="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={percent}><i style={{ width: `${part * 100}%` }} /></div></Peek>
         )}>
           <p className="percent">{percent} %</p>
-          <p>{left || 'This takes a few minutes.'}</p>
+          <p>{left || 'This takes about a minute.'}</p>
           <p>Leave the cable connected, and keep this page open.</p>
         </Step>
       )}

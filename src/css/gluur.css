@@ -255,6 +255,8 @@ kbd { background: var(--raised); border: 1px solid var(--rule); box-shadow: none
 .bar { height: 4.75rem; background: #fff; border: 5px solid var(--ink); border-radius: 18px; overflow: hidden; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffcf33, #ff8a3d, #f0506e); transition: width .3s linear; }
 .percent { font-size: 4rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sure.sure--quiet { font-weight: 400; }
+.inlist { display: inline-block; background: #004a77; color: #fff; border-radius: 4px; padding: .125rem .625rem; font-size: .9375rem; }
 .lost { margin: 0 0 1.125rem; padding-left: 1.25rem; }
 .step .button--erase:not(:disabled) { background: #f0506e; border-color: #f0506e; color: var(--ink); } .step .button--erase:not(:disabled):hover { background: #ff7c94; border-color: #ff7c94; }
 .log { margin-top: 1rem; } .log summary { cursor: pointer; color: var(--ifm-color-content-secondary); }
