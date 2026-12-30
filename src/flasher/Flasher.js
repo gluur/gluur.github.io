@@ -209,7 +209,7 @@ export default function Flasher({ board, onMethod }) {
     <Flow board={board} step={step + first.length} busy={busy} steps={[...first, 'Version', 'Connect', 'Install', 'Ready']}>
       {step === 0 && (
         <Step title="Choose the version" color="#7a5cff" picture={<Version list={list} value={chosen} onChange={(n) => { setChosen(n); setBad(''); }} disabled={getting !== null} own={own} />}>
-          {!able && <p className="step__warn">This browser cannot reach USB devices. Open this page in Chrome or Edge, on a computer.</p>}
+          {!able && <p className="step__warn">This browser cannot reach USB devices. Open this page in Chrome, Edge, or another browser based on Chromium, on a computer.</p>}
           {bad && <p className="step__warn" role="alert">{bad}</p>}
           {list.length > 0 || own ? <p>This page downloads Gluur, and writes it to the {name}. That erases everything on the device, with all its settings. It asks you again before it starts.</p> : null}
           {list.length > 0 || own ? <p>You need a USB cable that carries data. Some cables only charge.</p> : <p>There is no release for the {name} yet. If you built an image yourself, you can install it here.</p>}

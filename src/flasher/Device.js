@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
@@ -28,13 +28,22 @@ const methods = {
 };
 
 function Methods({ board, onChoose }) {
+  const [able, setAble] = useState(true);
+  useEffect(() => { setAble('usb' in navigator); }, []);
   return (
     <Flow board={board} steps={['Method', 'Version', 'Install']}>
       <h2 className="methods__title">Where do you want Gluur?</h2>
       <div className="methods">
         {board.install.map((id) => {
           const { title, color, Scene, text } = methods[id];
-          return <button key={id} type="button" className="method" onClick={() => onChoose(id)}><span className="method__picture" style={{ '--panel': color }}><Scene /></span><strong>{title}</strong><span className="method__text">{text}</span></button>;
+          const off = id === 'usb' && !able;
+          return (
+            <button key={id} type="button" className="method" disabled={off} onClick={() => onChoose(id)}>
+              <span className="method__picture" style={{ '--panel': color }}><Scene /></span>
+              {off && <span className="method__off"><b>Not possible in this browser.</b> Open this page in Chrome, Edge, or another browser based on Chromium, on a computer. Safari and Firefox cannot reach USB devices.</span>}
+              <strong>{title}</strong><span className="method__text">{text}</span>
+            </button>
+          );
         })}
       </div>
     </Flow>
