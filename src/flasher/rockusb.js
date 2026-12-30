@@ -31,6 +31,18 @@ export function packets(program) {
   return out;
 }
 
+/** Tells our helper which device it runs on, for its screen, and how large the image is, for its bar: the 20 bytes behind the mark.
+ * @param {Uint8Array} helper @param {string} board @param {number} sectors */
+export function tell(helper, board, sectors) {
+  const mark = "GLUUR-USB-BOARD:", out = helper.slice();
+  const text = new TextDecoder("latin1").decode(out), at = text.indexOf(mark) + mark.length;
+  if (at < mark.length || text.indexOf(mark, at) >= 0 || !/^[a-z0-9-]{1,15}$/.test(board)) throw new Error("This is not our start file.");
+  out.fill(0, at, at + 20);
+  out.set(new TextEncoder().encode(board), at);
+  new DataView(out.buffer).setUint32(at + 16, sectors, true);
+  return out;
+}
+
 export class Rockusb {
   /** @param {USBDevice} device */
   constructor(device) {

@@ -7,16 +7,16 @@ import CodeBlock from '@theme/CodeBlock';
 import { OnThis } from '@site/src/components/os';
 import { Buttons, Flow, Peek, Step, Trouble, useImages, Version } from './Flow';
 import { BootScene } from './scenes';
-import { FILTER, Rockusb, SECTOR, go, whyNot } from './rockusb.js';
+import { FILTER, Rockusb, SECTOR, go, tell, whyNot } from './rockusb.js';
 
-// The two programs that the chip takes into its memory for the connection. Nothing of them stays on the device.
+// The two programs that the chip takes into its memory for the connection: Rockchip's memory file, and our helper. Nothing of them stays on the device.
 const START = [
   [0x471, 'rv1106_ddr_924MHz_v1.16.bin', 'edd25584df4b84c692b054528fd277db34ac64337676defcad84461e720fe276'],
-  [0x472, 'rv1106_usbplug_v1.09.bin', 'd427508fa445285a8ce96071a68244f08e42db8ea370dfa62a3319a127ba33ef'],
+  [0x472, 'gluur-usb.bin', 'c46c4bdc2999612a864e10b8123a3ca70d5ef21bdca5b94f837a01c6a23ab0e7'],
 ];
 const PLACE = 'https://raw.githubusercontent.com/gluur/gluur/main/firmware/rv1106/';
 const wait = (ms) => new Promise((then) => setTimeout(then, ms));
-const DO = ['Unplug all cables, and take the memory card out.', 'Hold the button BOOT, and connect USB to this computer.', 'Count to three, and let go. Its screen stays dark.'];
+const DO = ['Unplug all cables, and take the memory card out.', 'Hold the button BOOT, and connect USB to this computer.', 'Count to three, and let go. Its screen is still dark.'];
 
 const limit = (work, ms, text) => Promise.race([work, wait(ms).then(() => { throw new Error(text); })]);
 
@@ -61,7 +61,7 @@ async function comesBack(gone) {
   return null;
 }
 
-// The names come from the chip and from Rockchip's helper, so we cannot change them.
+// The first name comes from the chip, so we cannot change it. The second one is ours.
 const InList = ({ name }) => <p>In the list of your browser it is called: <span className="inlist">{name}</span></p>;
 
 function Log({ lines }) {
@@ -165,7 +165,7 @@ export default function Flasher({ board, onMethod }) {
       usb.current = u;
       const files = await startFiles(note);
       await u.open();
-      for (const [which, program] of files) { await limit(u.load(which, program), 8000, 'The device did not take the start file.'); note(`Sent ${program.length} bytes to its memory, request 0x${which.toString(16)}`); await wait(100); }
+      for (const [which, bytes] of files) { const program = which === 0x472 ? tell(bytes, board.slug, file.size / SECTOR) : bytes; await limit(u.load(which, program), 8000, 'The device did not take the start file.'); note(`Sent ${program.length} bytes to its memory, request 0x${which.toString(16)}`); await wait(100); }
       await wait(300);
       await u.close();
       const back = await comesBack(device);
@@ -222,8 +222,8 @@ export default function Flasher({ board, onMethod }) {
           {wrong && <p className="step__warn" role="alert">{wrong} {wrong.startsWith('No device') ? 'If the list was empty, do the three steps again.' : 'Do the three steps again.'}</p>}
           {stage === 'select' ? (
             <>
-              <p>The {name} answered, and started again in its USB mode. Your browser wants your permission a second time.</p>
-              <InList name="USB-MSC" />
+              <p>The screen of your {name} now says "Connected". Your browser wants your permission a second time.</p>
+              <InList name={`Gluur ${name.split(' ').pop()}`} />
               <Buttons><button type="button" className="button button--big" onClick={() => select(false)}>Select it again</button></Buttons>
             </>
           ) : (
@@ -267,7 +267,7 @@ export default function Flasher({ board, onMethod }) {
       {stage === 'done' && (
         <Step wide title="Gluur is installed" color="#19b8a6" picture={<img src={wiring} alt={`The cables of the ${name}`} />}>
           <ol className="step__list">
-            <li>Unplug it from this computer. Leave the memory card out.</li>
+            <li>Unplug it from this computer.</li>
             <li>Connect the cables as in the picture.</li>
             <li>After about half a minute, its screen shows an address and a QR code. Open that address, and make your account.</li>
           </ol>

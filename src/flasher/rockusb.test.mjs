@@ -2,7 +2,7 @@
 // node --test test.mjs: the USB part against a simulated chip, which checks each byte that it gets.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { Rockusb, SECTOR, crc16, go, packets, whyNot } from "./rockusb.js";
+import { Rockusb, SECTOR, crc16, go, packets, tell, whyNot } from "./rockusb.js";
 
 class Chip {
   constructor(size, { damage = -1, fail = -1, short = false } = {}) {
@@ -99,4 +99,17 @@ test("only an image for this chip", async () => {
   assert.match(await whyNot(image(64 << 20, "x.img.gz")), /Unpack/);
   assert.match(await whyNot(image(1 << 20)), /complete/);
   assert.match(await whyNot(new File([new Uint8Array(64 << 20)], "a.img")), /not an image for/);
+});
+
+test("our helper gets the name of the device and the size of the image", () => {
+  const mark = new TextEncoder().encode("GLUUR-USB-BOARD:"), helper = new Uint8Array(200);
+  helper.set(mark, 64);
+  const out = tell(helper, "picokvm", 0x0a1800);
+  assert.equal(new TextDecoder().decode(out.subarray(80, 87)), "picokvm");
+  assert.deepEqual([...out.subarray(87, 100)], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x18, 0x0a, 0]);
+  assert.ok(helper.subarray(80).every((b) => b === 0));
+  assert.throws(() => tell(new Uint8Array(200), "picokvm", 1));
+  assert.throws(() => tell(helper, "a name that is too long", 1));
+  helper.set(mark, 120);
+  assert.throws(() => tell(helper, "picokvm", 1));
 });

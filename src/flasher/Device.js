@@ -24,7 +24,7 @@ function Other({ board }) {
 const kinds = { card: Card, usb: Flasher };
 const methods = {
   usb: { title: 'On the device', color: '#ffcf33', Scene: UsbScene, text: 'Over USB, from this page. No SD card needed. This erases everything on the device, with its settings. Not for the Lite models, because they have no storage of their own.' },
-  card: { title: 'On a MicroSD card', color: '#ff8a3d', Scene: CardScene, text: 'The original system stays. Take the card out, and it is back.' },
+  card: { title: 'On a MicroSD card', color: '#ff8a3d', Scene: CardScene, text: 'The original system stays. Take the card out, and it is back. This does not work if Gluur is already on the device itself.' },
 };
 
 function Methods({ board, onChoose }) {
