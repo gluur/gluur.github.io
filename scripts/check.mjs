@@ -1,6 +1,6 @@
 // Checks what the site build does not: that all device pages have the same sections, and that the text follows our rules.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
-import { boards, features, words } from '../src/data/boards.mjs';
+import { boards, features, makers, words } from '../src/data/boards.mjs';
 
 const SECTIONS = ['At a glance', 'Connecting', 'What works', 'Installing', 'Going back to the original system', 'Known limits', 'Sources'];
 const GLANCE = ['Processor', 'HDMI input', 'Video software', 'Network', 'Power', 'Display', 'Power and reset buttons', 'Storage', 'Name in Gluur'];
@@ -17,6 +17,7 @@ for (const b of boards) {
   const rows = [...text.split('## At a glance')[1].split('\n## ')[0].matchAll(/^\| ([^|]+?) \|/gm)].map((m) => m[1]).filter((r) => r !== 'Part');
   if (!same(rows, GLANCE)) wrong.push(`${file}: the first table has ${rows.join(', ')}`);
   if (!same(Object.keys(b.can), Object.keys(features))) wrong.push(`${b.slug}: the features in boards.mjs are not complete or not in order`);
+  if (!makers.includes(b.maker)) wrong.push(`${b.slug}: unknown maker`);
   if (!['card', 'usb', 'package', 'none'].includes(b.install)) wrong.push(`${b.slug}: boards.mjs does not say how to install Gluur`);
   for (const [f, [state]] of Object.entries(b.can)) if (!words[state]) wrong.push(`${b.slug}: ${f} has an unknown state`);
   if (!text.includes(`<WhatWorks board="${b.slug}"`) || !text.includes(`<Drawing name="${b.slug}"`)) wrong.push(`${file}: the list of features or the drawing is of another device`);

@@ -182,13 +182,23 @@ kbd { background: var(--raised); border: 1px solid var(--rule); box-shadow: none
 
 /* The page that installs Gluur. */
 .front { width: 100%; }
-.board[aria-current] { border-color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); }
-.how { scroll-margin-top: 5rem; max-width: 52rem; }
-.how__head { display: flex; gap: 1.5rem; align-items: center; margin: 3rem 0 1.5rem; }
+.front .boards + h2 { margin-top: 2.5rem; }
+.how { max-width: 52rem; }
+.how__head { display: flex; gap: 1.5rem; align-items: center; margin: 1rem 0 1.5rem; }
 .how__head img { width: 11rem; height: auto; border: 1px solid var(--rule); }
-.how__head h2 { margin: 0 0 .25rem; } .how__head p { margin: 0; }
+.how__head h1 { margin: 0 0 .25rem; } .how__head p { margin: 0; }
 .flasher { padding-left: 1.5rem; } .flasher > li { margin-bottom: 2rem; }
 .flasher > li::marker { font-size: 1.25rem; font-weight: 650; }
 .flasher h3 { margin-bottom: .75rem; }
 .flasher progress { width: min(100%, 20rem); height: .75rem; accent-color: var(--yellow); vertical-align: middle; margin-right: .5rem; }
 .flasher__wrong { list-style: none; }
+.pills { border: 0; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.pills legend { float: left; margin-right: .75rem; font-weight: 600; }
+.pill { position: relative; cursor: pointer; }
+.pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pill span { display: block; padding: .375rem 1rem; border: 1px solid #8a909c; border-radius: 999px; font-weight: 600; }
+.pill:hover span { border-color: var(--yellow); }
+.pill input:checked + span { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.pill input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.how .alert { margin-bottom: 1.5rem; } .how .alert > :last-child { margin-bottom: 0; }
+@media (max-width: 40rem) { .how__head { flex-direction: column; align-items: flex-start; } .how__head h1 { font-size: 1.75rem; } }

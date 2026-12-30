@@ -1,5 +1,6 @@
 import CodeBlock from '@theme/CodeBlock';
 import NotPublic from './_not-public.mdx';
+import { On, OsPills } from '@site/src/components/os';
 
 export const Only = ({when, children}) => (when ? children : null);
 
@@ -27,6 +28,8 @@ Everything on the card is erased.
 
 ### Steps
 
+<OsPills />
+
 1. Download these files from [Releases](https://github.com/gluur/gluur/releases), all of the same version, into one folder:
 
    | File | Contents |
@@ -37,7 +40,11 @@ Everything on the card is erased.
 
    Here and in the commands below, put the number of the version in the place of `VERSION`, such as `0.1.0-rc.6`.
 
-2. Check the files. Open [`release.pub.pem`](https://github.com/gluur/gluur/blob/main/keys/release.pub.pem), select **Download raw file**, and put it in the same folder. On macOS and Linux, open a terminal in that folder:
+2. Check the files.
+
+   <On is="macos linux">
+
+   Open [`release.pub.pem`](https://github.com/gluur/gluur/blob/main/keys/release.pub.pem), select **Download raw file**, and put it in the same folder. Open a terminal in that folder:
 
    ```bash
    openssl dgst -sha384 -verify release.pub.pem -signature gluur-VERSION.sha256.sig gluur-VERSION.sha256
@@ -46,23 +53,48 @@ Everything on the card is erased.
 
    The first command says `Verified OK`, and the second one `OK` behind the name of the image. If not, do not use the image.
 
-   On Windows, run this in PowerShell. The result must be the same as the number beside the name of the image in `gluur-VERSION.sha256`. Capital and small letters make no difference:
+   </On>
+   <On is="windows">
+
+   Run this in PowerShell, in the folder with the files. The result must be the same as the number beside the name of the image in `gluur-VERSION.sha256`. Capital and small letters make no difference:
 
    <CodeBlock language="powershell">{`Get-FileHash ${props.lite ? 'gluur-nanokvm-lite-VERSION.img' : 'gluur-nanokvm-VERSION.img'}`}</CodeBlock>
 
-   Windows itself has no `openssl` for the signature. [Git for Windows](https://git-scm.com/downloads/win) brings it: run the first command above in Git Bash.
+   If it is another number, do not use the image.
+
+   To check the signature too, you need `openssl`, which comes with [Git for Windows](https://git-scm.com/downloads/win). Open [`release.pub.pem`](https://github.com/gluur/gluur/blob/main/keys/release.pub.pem), select **Download raw file**, and put it in the same folder. Run this in Git Bash. It must say `Verified OK`:
+
+   ```bash
+   openssl dgst -sha384 -verify release.pub.pem -signature gluur-VERSION.sha256.sig gluur-VERSION.sha256
+   ```
+
+   </On>
 
 3. Write the image to the card.
 
-   **On Windows**, use [Raspberry Pi Imager](https://www.raspberrypi.com/software/), which also works on macOS and Linux. In the list of operating systems, select **Use custom**, and choose the image. Then choose the card. If it asks for settings of the system, skip them.
+   <On is="windows">
 
-   **On macOS**, find the number of the card with `diskutil list external`, and compare the size to be sure. If a card in a built-in reader is not there, use `diskutil list`. Put the number in the place of `N`:
+   Use [Raspberry Pi Imager](https://www.raspberrypi.com/software/). In the list of operating systems, select **Use custom**, and choose the image. Then choose the card. If it asks for settings of the system, skip them.
+
+   </On>
+   <On is="macos">
+
+   Find the number of the card with `diskutil list external`, and compare the size to be sure. If a card in a built-in reader is not there, use `diskutil list`. Put the number in the place of `N`:
 
    <CodeBlock language="bash">{`diskutil unmountDisk /dev/diskN\nsudo dd if=${props.lite ? 'gluur-nanokvm-lite-VERSION.img' : 'gluur-nanokvm-VERSION.img'} of=/dev/rdiskN bs=4m\ndiskutil eject /dev/diskN`}</CodeBlock>
 
-   **On Linux**, find the name of the card with `lsblk`, and compare the size to be sure. If volumes of the card are open, unmount them. Put the name in the place of `sdX`. It can also look like `mmcblk0`:
+   If you prefer a program with windows, use [Raspberry Pi Imager](https://www.raspberrypi.com/software/), and select **Use custom** for the image.
+
+   </On>
+   <On is="linux">
+
+   Find the name of the card with `lsblk`, and compare the size to be sure. If volumes of the card are open, unmount them. Put the name in the place of `sdX`. It can also look like `mmcblk0`:
 
    <CodeBlock language="bash">{`sudo dd if=${props.lite ? 'gluur-nanokvm-lite-VERSION.img' : 'gluur-nanokvm-VERSION.img'} of=/dev/sdX bs=4M conv=fsync`}</CodeBlock>
+
+   If you prefer a program with windows, use [Raspberry Pi Imager](https://www.raspberrypi.com/software/), and select **Use custom** for the image.
+
+   </On>
 
    If the computer then offers to format or initialize the card, say no.
 

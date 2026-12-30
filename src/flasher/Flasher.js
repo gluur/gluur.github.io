@@ -2,6 +2,8 @@
 // Installs Gluur over USB on a device with a RV1106, from the browser.
 import React, { useEffect, useRef, useState } from 'react';
 import Link from '@docusaurus/Link';
+import CodeBlock from '@theme/CodeBlock';
+import { On } from '@site/src/components/os';
 import { FILTER, Rockusb, SECTOR, go, whyNot } from './rockusb.js';
 
 // The two programs that the chip takes into its memory for the connection. Nothing of them stays on the device.
@@ -136,10 +138,17 @@ export default function Flasher({ name }) {
       </li>
       <li>
         <h3>Connect the {name}</h3>
+        <On is="windows">
+          <p>Windows needs a driver before a browser can reach the device. Do the steps below up to the list of the browser. If the device is not in the list, open <a href="https://zadig.akeo.ie/">Zadig</a>, select the device with the USB ID 2207 110C, choose WinUSB, and select Install Driver. We did not try this yet.</p>
+        </On>
+        <On is="linux">
+          <p>Linux lets a browser reach the device only with a rule. Run this once. We did not try this yet:</p>
+          <CodeBlock language="bash">{`echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2207", ATTR{idProduct}=="110c", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-gluur-usb.rules\nsudo udevadm control --reload`}</CodeBlock>
+        </On>
         <ol>
           <li>Unplug all cables from it, and take the memory card out.</li>
           <li>Hold the button BOOT. Keep holding it, and connect its USB port to this computer. The cable must carry data: some only charge.</li>
-          <li>Let go after three seconds. Its screen stays dark.</li>
+          <li>Let go after three seconds. Its screen stays dark.<On is="macos"> If macOS asks to allow the accessory, select Allow.</On></li>
           <li>Select the button below, and then the device in the list of the browser. Its name can be missing there: look for 2207 or Rockchip.</li>
         </ol>
         {stage === 'select' ? (
