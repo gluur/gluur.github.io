@@ -22,7 +22,8 @@ export default function Home() {
         <div className="hero-gluur__text">
           <h1>Your computer, from any browser</h1>
           <p>Gluur is open source software for small devices that plug into a computer. You see its screen and use its keyboard, mouse, and power button, even in the BIOS or after a crash. The video stack is open too, wherever that is possible.</p>
-          <Link className="button button--yellow" to="/docs/">Read how it works</Link>
+          <Link className="button button--yellow" to="/install/">Install Gluur</Link>
+          <Link className="button button--line" to="/docs/">Read how it works</Link>
           <Link className="button button--line" to="/docs/hardware/">Find your device</Link>
         </div>
       </header>
