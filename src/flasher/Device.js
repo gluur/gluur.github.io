@@ -32,7 +32,7 @@ function Methods({ board, onChoose }) {
   useEffect(() => { setAble('usb' in navigator); }, []);
   return (
     <Flow board={board} steps={['Method', 'Version', 'Install']}>
-      <h2 className="methods__title">Where do you want Gluur?</h2>
+      <h2 className="methods__title">How would you like to install Gluur?</h2>
       <div className="methods">
         {board.install.map((id) => {
           const { title, color, Scene, text } = methods[id];
