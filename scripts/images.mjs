@@ -1,4 +1,4 @@
-// Makes the list of images for the page /flasher/, from our releases on GitHub: npm run images
+// Makes the list of images for the page /install/, from our releases on GitHub: npm run images
 // A browser may not read the files of a release from another site. So the site has its own copy of the images that it writes over USB, compressed.
 import { createHash, createPublicKey, verify } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

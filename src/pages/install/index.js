@@ -8,7 +8,7 @@ const ways = { card: 'With an SD card', usb: 'Over USB, or with an SD card', pac
 
 function Choice({ slug, name, install }) {
   return (
-    <Link className={`choice choice--${install[0] ?? 'none'}`} to={`/flasher/${slug}/`}>
+    <Link className={`choice choice--${install[0] ?? 'none'}`} to={`/install/${slug}/`}>
       <img src={useBaseUrl(`/img/hardware/${slug}-small.svg`)} alt="" width="360" height="220" />
       <strong>{name}</strong><span>{ways[install[0]] ?? 'Not ready yet'}</span>
     </Link>

@@ -232,6 +232,9 @@ kbd { background: var(--raised); border: 1px solid var(--rule); box-shadow: none
 .step .button--quiet { background: transparent; border: 2px solid #8a909c; color: inherit; } .step .button--quiet:disabled { opacity: .5; }
 .flow__link { border: 0; background: none; padding: .25rem; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 .flow__more { border-top: 1px solid var(--rule); padding: .75rem 0; } .flow__more summary { cursor: pointer; font-weight: 600; } .flow__more[open] summary { margin-bottom: .75rem; }
+/* Long commands continue on the next line, a little to the right. */
+.step pre code { padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; float: none; min-width: 0; }
+.step pre .token-line { padding-left: 1.5rem; text-indent: -1.5rem; }
 .step--wide { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 
 .peek { --head: min(13rem, 42cqw); }

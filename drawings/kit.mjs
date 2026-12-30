@@ -69,7 +69,7 @@ export const at = (list) => list.map(([kind, x, y, turn, label, ly]) => group(x,
 // A button that sticks out
 export const button = (x, y) => circle(x, y + 1.500, 11, C.ink) + circle(x, y, 9.500, C.ink3, `stroke="${C.line}" stroke-width="1.500"`) + path(`M${x - 5} ${y - 4}A6.500 6.500 0 0 1 ${x + 5} ${y - 4}`, 'none', `stroke="${C.metal}" stroke-width="1.500" stroke-linecap="round"`);
 
-// The two sides of the PicoKVM, also for the page /flasher/
+// The two sides of the PicoKVM, also for the page /install/
 export const picokvmSide = (x, y) => path(`M${x} ${y + 8}L${x + 8} ${y}H${x + 212}L${x + 220} ${y + 8}V${y + 126}C${x + 220} ${y + 134} ${x + 216} ${y + 138} ${x + 208} ${y + 138}H${x + 12}C${x + 4} ${y + 138} ${x} ${y + 134} ${x} ${y + 126}Z`, C.ink2, `stroke="${C.ink}" stroke-width="2"`);
 export const picokvmPorts = (x, y) => picokvmSide(x, y) + at([['hdmi', x + 70, y + 40]]) + rect(x + 41, y + 74, 58, 15, 2, '#e9e3d3', `stroke="${C.metalDark}"`) + Array.from({ length: 10 }, (_, i) => rect(x + 47 + i * 5, y + 79, 2, 5, 0, C.gold)).join('') +
   at([['usbC', x + 70, y + 114], ['rj45', x + 158, y + 68]]) + tag(x + 70, y + 22, 'HDMI IN') + tag(x + 70, y + 68, 'PIN OUT') + tag(x + 38, y + 117, 'USB') + tag(x + 158, y + 34, 'ETH');

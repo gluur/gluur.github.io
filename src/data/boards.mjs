@@ -20,9 +20,9 @@ const pikvm = (screen) => ({
   ...pi,
 });
 
-// `install` says how somebody installs Gluur, for the page /flasher/, the best way first. card: an image on an SD card. usb: from the browser,
+// `install` says how somebody installs Gluur, for the page /install/, the best way first. card: an image on an SD card. usb: from the browser,
 // over USB. package: on top of another system. With nothing in it, the page says that it is not ready. `image` is the name in gluur-NAME-VERSION.img.
-// The order of the makers on the page /flasher/: first the one with supported devices, then by name.
+// The order of the makers on the page /install/: first the one with supported devices, then by name.
 export const makers = ['Sipeed', 'JetKVM', 'Luckfox', 'PiKVM', 'Raspberry Pi'];
 export const boards = [
   { slug: 'nanokvm-cube', maker: 'Sipeed', name: 'NanoKVM Cube', text: 'Small cube for the desk, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm', can: {

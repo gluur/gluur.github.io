@@ -15,7 +15,7 @@ export function Flow({ board, steps = [], step = 0, busy, pills, children }) {
   return (
     <div className="flow" ref={top}>
       <header className="flow__head">
-        <div><Link className="flow__back" to="/flasher/" style={busy ? { visibility: 'hidden' } : undefined}>{'\u2190'} Another device</Link><h1>{board.name}</h1></div>
+        <div><Link className="flow__back" to="/install/" style={busy ? { visibility: 'hidden' } : undefined}>{'\u2190'} Another device</Link><h1>{board.name}</h1></div>
         {pills && <OsPills />}
       </header>
       {steps.length > 0 && (

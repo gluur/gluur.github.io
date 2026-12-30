@@ -2,10 +2,10 @@
 import { themes } from 'prism-react-renderer';
 import { boards } from './src/data/boards.mjs';
 
-// One page for each device below /flasher/.
+// One page for each device below /install/.
 const flasher = () => ({
   name: 'flasher',
-  contentLoaded: ({ actions }) => boards.forEach(({ slug }) => actions.addRoute({ path: `/flasher/${slug}/`, component: '@site/src/flasher/Device.js', exact: true, slug })),
+  contentLoaded: ({ actions }) => boards.forEach(({ slug }) => actions.addRoute({ path: `/install/${slug}/`, component: '@site/src/flasher/Device.js', exact: true, slug })),
 });
 
 /** @type {import('@docusaurus/types').Config} */
@@ -38,7 +38,7 @@ export default {
       items: [
         { to: '/docs/', activeBaseRegex: '^/docs/(?!hardware)', position: 'left', label: 'Documentation' },
         { to: '/docs/hardware/', position: 'left', label: 'Supported hardware' },
-        { to: '/flasher/', position: 'left', label: 'Install' },
+        { to: '/install/', position: 'left', label: 'Install' },
         { href: 'https://github.com/gluur', position: 'right', label: 'GitHub' },
       ],
     },
