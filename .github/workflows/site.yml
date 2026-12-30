@@ -22,6 +22,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: The images of our releases
+        run: npm run images
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run build
       - name: The drawings in the repository are the ones that the scripts make
         run: git diff --exit-code -- static/img/hardware

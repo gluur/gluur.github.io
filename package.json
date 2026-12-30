@@ -5,6 +5,7 @@
   "scripts": {
     "start": "docusaurus start",
     "drawings": "node drawings/make.mjs",
+    "images": "node scripts/images.mjs",
     "check": "node scripts/check.mjs",
     "build": "npm run drawings && npm run check && docusaurus build",
     "serve": "docusaurus serve"

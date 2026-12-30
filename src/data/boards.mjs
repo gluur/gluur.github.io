@@ -20,30 +20,30 @@ const pikvm = (screen) => ({
   ...pi,
 });
 
-// How somebody installs Gluur, for the page /flasher/. card: an image on an SD card. usb: from the browser, over USB. package: on top of
-// another system. none: nothing to install yet.
+// `install` says how somebody installs Gluur, for the page /flasher/, the best way first. card: an image on an SD card. usb: from the browser,
+// over USB. package: on top of another system. With nothing in it, the page says that it is not ready. `image` is the name in gluur-NAME-VERSION.img.
 // The order of the makers on the page /flasher/: first the one with supported devices, then by name.
 export const makers = ['Sipeed', 'JetKVM', 'Luckfox', 'PiKVM', 'Raspberry Pi'];
 export const boards = [
-  { slug: 'nanokvm-cube', maker: 'Sipeed', name: 'NanoKVM Cube', text: 'Small cube for the desk, by Sipeed', stage: 'supported', install: 'card', can: {
+  { slug: 'nanokvm-cube', maker: 'Sipeed', name: 'NanoKVM Cube', text: 'Small cube for the desk, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm', can: {
     video: ['tested', '1920 × 1080. Other sizes were not tried yet'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
     power: ['untested', 'With the ATX adapter board'], screen: ['tested', '128 × 64 pixels'], wifi: ['absent', ''], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
-  { slug: 'nanokvm-lite', maker: 'Sipeed', name: 'NanoKVM Lite', text: 'The Cube without case and display, by Sipeed', stage: 'supported', install: 'card', can: {
+  { slug: 'nanokvm-lite', maker: 'Sipeed', name: 'NanoKVM Lite', text: 'The Cube without case and display, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm-lite', can: {
     video: ['tested', '1920 × 1080. Other sizes were not tried yet'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
     power: ['absent', ''], screen: ['absent', ''], wifi: ['absent', ''], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
-  { slug: 'nanokvm-pcie', maker: 'Sipeed', name: 'NanoKVM PCIe', text: 'Card for inside a computer, by Sipeed', stage: 'supported', install: 'card', can: {
+  { slug: 'nanokvm-pcie', maker: 'Sipeed', name: 'NanoKVM PCIe', text: 'Card for inside a computer, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm', can: {
     video: ['tested', '1920 × 1080. Other sizes were not tried yet'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
     power: ['untested', 'Straight to the front panel pins'], screen: ['tested', '64 × 32 pixels, with its button'], wifi: ['untested', 'Optional part of the card'], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
-  { slug: 'raspberry-pi-4', maker: 'Raspberry Pi', name: 'Raspberry Pi 4', text: 'With an HDMI HAT or a USB capture stick', stage: 'development', install: 'package', can: {
+  { slug: 'raspberry-pi-4', maker: 'Raspberry Pi', name: 'Raspberry Pi 4', text: 'With an HDMI HAT or a USB capture stick', stage: 'development', install: ['package'], can: {
     video: ['untested', 'The encoder and the page work with test pictures. No HAT or capture stick was tried'], input: ['untested', usbPi], drive: ['untested', usbPi],
     power: ['untested', 'With your own wiring'], screen: ['untested', 'Optional, with your own wiring'], ...pi } },
-  { slug: 'pikvm-v3', maker: 'PiKVM', name: 'PiKVM V3', text: 'HAT for the Raspberry Pi 4, or ready-made', stage: 'development', install: 'package', can: pikvm('128 × 32') },
-  { slug: 'pikvm-v4-mini', maker: 'PiKVM', name: 'PiKVM V4 Mini', text: 'Closed box without a fan', stage: 'development', install: 'package', can: pikvm('128 × 32') },
-  { slug: 'pikvm-v4-plus', maker: 'PiKVM', name: 'PiKVM V4 Plus', text: 'The larger V4, with a fan', stage: 'development', install: 'package', can: pikvm('128 × 64') },
-  { slug: 'jetkvm', maker: 'JetKVM', name: 'JetKVM', text: 'Small box with a touch screen', stage: 'development', install: 'none', can: {
+  { slug: 'pikvm-v3', maker: 'PiKVM', name: 'PiKVM V3', text: 'HAT for the Raspberry Pi 4, or ready-made', stage: 'development', install: ['package'], can: pikvm('128 × 32') },
+  { slug: 'pikvm-v4-mini', maker: 'PiKVM', name: 'PiKVM V4 Mini', text: 'Closed box without a fan', stage: 'development', install: ['package'], can: pikvm('128 × 32') },
+  { slug: 'pikvm-v4-plus', maker: 'PiKVM', name: 'PiKVM V4 Plus', text: 'The larger V4, with a fan', stage: 'development', install: ['package'], can: pikvm('128 × 64') },
+  { slug: 'jetkvm', maker: 'JetKVM', name: 'JetKVM', text: 'Small box with a touch screen', stage: 'development', install: [], can: {
     video: ['planned', 'The kernel driver for the encoder has not run on this device'], input: ['planned', ''], drive: ['planned', ''], power: ['planned', 'With the ATX or DC board of JetKVM'],
     screen: ['planned', '300 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
-  { slug: 'picokvm', maker: 'Luckfox', name: 'Luckfox PicoKVM', text: 'Small metal box with a touch screen', stage: 'development', install: 'usb', can: {
+  { slug: 'picokvm', maker: 'Luckfox', name: 'Luckfox PicoKVM', text: 'Small metal box with a touch screen', stage: 'development', install: ['usb', 'card'], image: 'picokvm', can: {
     video: ['planned', 'The kernel driver for the encoder has not run on this device'], input: ['planned', ''], drive: ['planned', ''], power: ['missing', 'Needs an extra board, which Gluur does not know yet'],
     screen: ['planned', '240 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
 ];

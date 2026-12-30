@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { C, rect, circle, path, text, group, port, screw, eyes, display, name, tag } from './kit.mjs';
+import { C, rect, circle, path, text, group, port, screw, eyes, display, name, tag, at, picokvmSide, picokvmPorts, picokvmSlots } from './kit.mjs';
 
 // Each device: size, body, places of the ports, and where its cables go. Port positions follow the public pictures and drawings of the makers.
-const at = (list) => list.map(([kind, x, y, turn, label, ly]) => group(x, y, port[kind](), turn) + (label ? tag(label[1] ?? x, y + (ly ?? 22), label[0], label[2] ?? true) : '')).join('');
 const pcEnd = { hdmi: ['hdmi', 'Computer', 'HDMI output'], usb: ['usb', 'Computer', 'USB port'], net: ['net', 'Router or switch', 'Network cable'], pins: ['pins', 'Mainboard', 'Front panel pins'], power: ['power', 'Power supply', '5 V, USB-C'] };
 const board = (x, y, w, h, r = 8, fill = C.ink) => rect(x, y, w, h, r, fill, `stroke="${C.ink3}" stroke-width="1.500"`);
 
@@ -28,9 +27,6 @@ function picokvmFront(x, y) {
   return rect(x + 166, y + 32, 6, 14, 2, C.ink3) + rect(x + 166, y + 62, 6, 14, 2, C.ink3) + rect(x, y, 168, 168, 30, C.ink2, `stroke="${C.ink3}" stroke-width="1.500"`) + rect(x + 14, y + 14, 140, 140, 18, C.ink) +
     rect(x + 36, y + 36, 96, 96, 3, '#050709', `stroke="${C.ink3}" stroke-width="1.500"`) + logoAt(x + 48, y + 48, 72);
 }
-const picokvmSide = (x, y) => path(`M${x} ${y + 8}L${x + 8} ${y}H${x + 212}L${x + 220} ${y + 8}V${y + 126}C${x + 220} ${y + 134} ${x + 216} ${y + 138} ${x + 208} ${y + 138}H${x + 12}C${x + 4} ${y + 138} ${x} ${y + 134} ${x} ${y + 126}Z`, C.ink2, `stroke="${C.ink}" stroke-width="2"`);
-const picokvmPorts = (x, y) => picokvmSide(x, y) + at([['hdmi', x + 70, y + 40]]) + rect(x + 41, y + 74, 58, 15, 2, '#e9e3d3', `stroke="${C.metalDark}"`) + Array.from({ length: 10 }, (_, i) => rect(x + 47 + i * 5, y + 79, 2, 5, 0, C.gold)).join('') +
-  at([['usbC', x + 70, y + 114], ['rj45', x + 158, y + 68]]) + tag(x + 70, y + 22, 'HDMI IN') + tag(x + 70, y + 68, 'PIN OUT') + tag(x + 38, y + 117, 'USB') + tag(x + 158, y + 34, 'ETH');
 const rpi = (x, y) => {
   const pins = Array.from({ length: 40 }, (_, i) => rect(x + 30 + Math.floor(i / 2) * 9.500, y + 9 + (i % 2 ? 0 : 9), 4, 4, 0, C.gold)).join('');
   return board(x, y, 310, 204, 12, '#1f6b4c') + rect(x + 25, y + 5, 194, 21, 2, C.ink) + pins + [[13, 13], [232, 13], [13, 191], [232, 191]].map(([a, b]) => circle(x + a, y + b, 6, C.paper, `stroke="${C.gold}" stroke-width="3"`)).join('') +
@@ -102,7 +98,7 @@ export const devices = {
     title: 'Luckfox PicoKVM', h: 400,
     left: 220,
     look: picokvmFront(-190, 100) + name(-106, 312, 'Front') + picokvmPorts(50, 24) + name(108, 184, 'Side with the ports') +
-      picokvmSide(50, 210) + circle(180, 256, 9, C.ink) + circle(222, 256, 9, C.ink) + tag(176, 238, 'RESET') + tag(222, 238, 'BOOT') + group(200, 322, port.sd()) + tag(160, 325, 'SD') + name(120, 372, 'Side with the card slot'),
+      picokvmSlots(50, 210) + name(120, 372, 'Side with the card slot'),
     smallLook: picokvmFront(-190, 16) + picokvmPorts(20, 31),
     small: [-200, 6, 450, 188],
     links: [['hdmi', 145, 64, 60, 'M145 64C168 28 230 26 290 36S390 60 452 60'], ['net', 232, 92, 132], ['usb', 136, 138, 204, 'M136 138C180 178 300 204 452 204']],

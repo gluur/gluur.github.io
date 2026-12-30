@@ -1,0 +1,22 @@
+[
+  {
+    "image": "nanokvm",
+    "version": "0.1.0-rc.6",
+    "date": "2026-12-29",
+    "test": true,
+    "file": "gluur-nanokvm-0.1.0-rc.6.img",
+    "size": 338690048,
+    "sha256": "6a4bf329c48efaed368c0e673ffb282082d4643a9ab016559e13183f092bab6e",
+    "url": "https://github.com/gluur/gluur/releases/download/v0.1.0-rc.6/gluur-nanokvm-0.1.0-rc.6.img"
+  },
+  {
+    "image": "nanokvm-lite",
+    "version": "0.1.0-rc.6",
+    "date": "2026-12-29",
+    "test": true,
+    "file": "gluur-nanokvm-lite-0.1.0-rc.6.img",
+    "size": 338690048,
+    "sha256": "c1ce9f4dbfdeb649e42b9f0787d2b715033c9af7dd2cfd6e9556b1566faadc59",
+    "url": "https://github.com/gluur/gluur/releases/download/v0.1.0-rc.6/gluur-nanokvm-lite-0.1.0-rc.6.img"
+  }
+]

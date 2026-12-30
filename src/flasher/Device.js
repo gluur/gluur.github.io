@@ -1,43 +1,53 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import MDXContent from '@theme/MDXContent';
 import { boards } from '@site/src/data/boards.mjs';
-import { Stage } from '@site/src/components/boards';
-import { OsPills } from '@site/src/components/os';
-import Card from '@site/docs/_parts/_install-nanokvm.mdx';
+import { Buttons, Flow, Step } from './Flow';
+import Card from './Card';
 import Flasher from './Flasher';
+import { CardScene, UsbScene } from './scenes';
 
-function How({ board }) {
-  const page = `/docs/hardware/${board.slug}/`;
-  const more = <p>See <Link to={page}>the page of the {board.name}</Link> for its cables, what works, and the way back to the original system.</p>;
-  switch (board.install) {
-    case 'card': return <>{more}<Card lite={board.slug === 'nanokvm-lite'} /></>;
-    case 'usb': return (
-      <>
-        {more}
-        <div className="alert alert--warning"><p>This is in development. Install it only on a device that you can do without for a while. There is no image to download yet: you need one that you <a href="https://github.com/gluur/gluur/blob/main/images/picokvm/README.md">built yourself</a>.</p></div>
-        <OsPills />
-        <Flasher name={board.name} />
-      </>
-    );
-    case 'package': return <p>On the {board.name}, Gluur is a package on top of the system that is there already. The commands run on the device itself, so they are the same for each computer. <Link to={`${page}#installing`}>See how to install it</Link>.</p>;
-    default: return <p>There is nothing to install on the {board.name} yet. <Link to={page}>See how far it is</Link>.</p>;
-  }
+// Devices without steps on this page
+function Other({ board }) {
+  const page = `/docs/hardware/${board.slug}/`, is = board.install[0] === 'package';
+  return (
+    <Flow board={board}>
+      <Step title={is ? 'Install it as a package' : 'Not ready yet'} color={is ? '#f0506e' : '#767c89'} picture={<img src={useBaseUrl(`/img/hardware/${board.slug}-small.svg`)} alt="" />}>
+        <p>{is ? `On the ${board.name}, Gluur is a package on top of the system that is there already. You run the commands on the device itself, so your computer makes no difference.` : `We are working on the ${board.name}. There is nothing to install yet.`}</p>
+        <Buttons><Link className="button button--big" to={is ? `${page}#installing` : page}>{is ? 'See the commands' : 'See how far it is'}</Link></Buttons>
+      </Step>
+    </Flow>
+  );
+}
+
+const kinds = { card: Card, usb: Flasher };
+const methods = {
+  usb: { title: 'On the device', color: '#ffcf33', Scene: UsbScene, text: 'Over USB, from this page. No SD card needed. This erases everything on the device, with its settings.' },
+  card: { title: 'On a MicroSD card', color: '#ff8a3d', Scene: CardScene, text: 'The original system stays. Take the card out, and it is back.' },
+};
+
+function Methods({ board, onChoose }) {
+  return (
+    <Flow board={board} steps={['Method', 'Version', 'Install']}>
+      <h2 className="methods__title">Where do you want Gluur?</h2>
+      <div className="methods">
+        {board.install.map((id) => {
+          const { title, color, Scene, text } = methods[id];
+          return <button key={id} type="button" className="method" onClick={() => onChoose(id)}><span className="method__picture" style={{ '--panel': color }}><Scene /></span><strong>{title}</strong><span className="method__text">{text}</span></button>;
+        })}
+      </div>
+    </Flow>
+  );
 }
 
 export default function Device({ route }) {
-  const board = boards.find((b) => b.slug === route.slug);
+  const board = boards.find((b) => b.slug === route.slug), choice = board.install.length > 1;
+  const [method, setMethod] = useState(choice ? null : board.install[0]);
+  const How = kinds[method] ?? Other;
   return (
     <Layout title={`Install Gluur on the ${board.name}`} description={`How to install Gluur on the ${board.name}.`}>
-      <main className="front markdown">
-        <p><Link to="/flasher/">All devices</Link></p>
-        <div className="how">
-          <div className="how__head"><img src={useBaseUrl(`/img/hardware/${board.slug}-small.svg`)} alt="" width="360" height="220" /><div><h1>Install Gluur on the {board.name}</h1><p><Stage board={board.slug} /></p></div></div>
-          <MDXContent><How board={board} /></MDXContent>
-        </div>
-      </main>
+      <main className="front">{choice && !method ? <Methods board={board} onChoose={setMethod} /> : <How board={board} onMethod={choice ? () => setMethod(null) : undefined} />}</main>
     </Layout>
   );
 }

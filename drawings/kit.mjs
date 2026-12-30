@@ -63,3 +63,14 @@ const icons = {
 export const target = (x, y, icon, a, b) => rect(x, y - 27, 216, 54, 9, C.white, `stroke="${C.line}"`) + group(x + 42, y, icons[icon]()) + text(x + 80, y - 3, a, { weight: 600, size: 14 }) + text(x + 80, y + 15, b, { size: 12.500, fill: '#565c68' });
 export const name = (x, y, s) => text(x, y, s, { size: 13, fill: '#565c68', anchor: 'middle' });
 export const tag = (x, y, s, dark = true) => text(x, y, s, { size: 9.500, weight: 600, anchor: 'middle', fill: dark ? '#e8eaee' : C.ink3 });
+
+// Ports in their places: kind, x, y, turn, label
+export const at = (list) => list.map(([kind, x, y, turn, label, ly]) => group(x, y, port[kind](), turn) + (label ? tag(label[1] ?? x, y + (ly ?? 22), label[0], label[2] ?? true) : '')).join('');
+// A button that sticks out
+export const button = (x, y) => circle(x, y + 1.500, 11, C.ink) + circle(x, y, 9.500, C.ink3, `stroke="${C.line}" stroke-width="1.500"`) + path(`M${x - 5} ${y - 4}A6.500 6.500 0 0 1 ${x + 5} ${y - 4}`, 'none', `stroke="${C.metal}" stroke-width="1.500" stroke-linecap="round"`);
+
+// The two sides of the PicoKVM, also for the page /flasher/
+export const picokvmSide = (x, y) => path(`M${x} ${y + 8}L${x + 8} ${y}H${x + 212}L${x + 220} ${y + 8}V${y + 126}C${x + 220} ${y + 134} ${x + 216} ${y + 138} ${x + 208} ${y + 138}H${x + 12}C${x + 4} ${y + 138} ${x} ${y + 134} ${x} ${y + 126}Z`, C.ink2, `stroke="${C.ink}" stroke-width="2"`);
+export const picokvmPorts = (x, y) => picokvmSide(x, y) + at([['hdmi', x + 70, y + 40]]) + rect(x + 41, y + 74, 58, 15, 2, '#e9e3d3', `stroke="${C.metalDark}"`) + Array.from({ length: 10 }, (_, i) => rect(x + 47 + i * 5, y + 79, 2, 5, 0, C.gold)).join('') +
+  at([['usbC', x + 70, y + 114], ['rj45', x + 158, y + 68]]) + tag(x + 70, y + 22, 'HDMI IN') + tag(x + 70, y + 68, 'PIN OUT') + tag(x + 38, y + 117, 'USB') + tag(x + 158, y + 34, 'ETH');
+export const picokvmSlots = (x, y) => picokvmSide(x, y) + button(x + 126, y + 46) + button(x + 172, y + 46) + tag(x + 126, y + 27, 'RESET') + tag(x + 172, y + 27, 'BOOT') + group(x + 150, y + 112, port.sd()) + tag(x + 110, y + 115, 'SD');
