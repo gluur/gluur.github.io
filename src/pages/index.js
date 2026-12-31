@@ -33,7 +33,7 @@ export default function Home() {
         <ol className="path" aria-label="The way of the picture on a NanoKVM">
           {path.map(([name, state, text]) => <li key={name} className={`path__${state}`}><strong>{name}</strong><span className="path__state">{states[state]}</span><span>{text}</span></li>)}
         </ol>
-        <p className="open-video__note">This is the path of the picture on the NanoKVM Cube and PCIe.</p>
+        <p className="open-video__note">This is the path of the picture on the NanoKVM Cube, Lite, and PCIe.</p>
         <Link className="button button--primary" to="/docs/project/open-video/">See what is open on each device</Link>
       </div></section>
       <main className="front">

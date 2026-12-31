@@ -49,7 +49,7 @@ export default function Updates() {
     <Layout title="Updates" description="Download signed updates for devices that run Gluur.">
       <main className="front">
         <h1>Updates</h1>
-        <p>From 0.1.0-rc.4 on, a device gets a new version by itself when you select the button in its settings. For an older version, or a device without internet, download the file here and choose it in the settings. <Link to="/docs/managing/updates/">See how to install an update</Link>.</p>
+        <p>From 0.1.0-rc.4 on, a device downloads and installs a new version when you select the button in its settings. For an older version, or a device without internet, download the file here and choose it in the settings. <Link to="/docs/managing/updates/">See how to install an update</Link>.</p>
         <p>The device checks the signature, and refuses a file that the project did not sign.</p>
         {versions.length ? versions.map((v) => <Version key={v} version={v} />) : <p>There are no updates yet.</p>}
       </main>
