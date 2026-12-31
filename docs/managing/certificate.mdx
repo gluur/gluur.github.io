@@ -3,26 +3,27 @@ title: Using your own certificate
 description: Replace the certificate that a Gluur device made itself, so that browsers trust it.
 ---
 
-import NewMenu from '../_parts/_new-menu.mdx';
-
 A new device makes its own certificate, and browsers warn about it. With a certificate for a name of your own, the warning disappears and passkeys work.
 
 If your network has an ACME server, the device can [get its certificate there](acme.mdx) and renew it.
 
-You need the permission to change settings. From 0.1.0-rc.5 on, only an administrator can change the certificate.
-
-<NewMenu />
+Only an administrator can change the certificate.
 
 ## Before starting
 
-You need two PEM files: the certificate with the ones above it, and its key without a password. For example, these are `fullchain.pem` and `privkey.pem`. The name in the certificate must lead to the address of the device in your network.
+You need:
+
+- two PEM files: the certificate with the ones above it, and its key without a password. For example, these are `fullchain.pem` and `privkey.pem`
+- a name in the certificate that leads to the address of the device in your network
 
 ## Installing the certificate
 
 1. Select **Settings**, then **Device**. At **Certificate**, select **New certificate**.
 2. Choose both files together.
 3. Enter your password, and select **Use this certificate**.
-4. Open the page again with the name from the certificate. The browser no longer warns.
+4. Open the page again with the name from the certificate.
+
+   The browser no longer warns.
 
 The device does not renew a certificate that you installed. Install the new one before the old one ends.
 
@@ -30,6 +31,6 @@ The device does not renew a certificate that you installed. Install the new one 
 
 Before you accept the warning of a new device, you can compare the SHA-256 fingerprint in your browser with the one in its log. In the page, the fingerprint is under **Settings**, then **Device**.
 
-## Going back
+## Going back to the certificate of the device
 
 At your certificate, select **Delete**. Enter your password, and select **Delete this certificate**. The device then uses the one that it made itself, and browsers warn again.

@@ -3,11 +3,9 @@ title: Logging in with SSH
 description: Turn SSH on for a Gluur device, add your keys, and know whose password root has.
 ---
 
-import NewMenu from '../_parts/_new-menu.mdx';
-
 With SSH you get a command line on the device itself, not on the computer that it controls. You do not need it for normal use.
 
-Only administrators can change this, and only if Gluur was installed with the SD card image. Raspberry Pi OS has its own SSH settings.
+Only administrators can change these settings, and only if Gluur was installed with the SD card image. Raspberry Pi OS has its own SSH settings.
 
 :::caution[Caution]
 
@@ -15,11 +13,43 @@ SSH asks for no login code and no passkey, and `root` can change everything on t
 
 :::
 
-<NewMenu />
+## Turning SSH on
+
+1. Select **Settings**, then **Device**.
+2. Under **SSH**, select **Turn SSH on**.
+3. Enter your password, and select **Turn on**. If you have a passkey, you can select **Use a passkey instead**.
+
+   The page shows the command for your terminal, such as `ssh root@gluur.local`.
+
+4. Run that command, and log in with [the password of `root`](#the-password-of-root) or with [a key](#adding-a-key).
+
+To turn it off again, select **Turn SSH off**. This also ends open connections.
+
+## The password of root
+
+`root` has the password of the first administrator. When that user gets a new password, `root` gets it too.
+
+If the first administrator is deleted, disabled, or no longer an administrator, `root` has no password. Another administrator can take that place with **Use my password for root**.
+
+## Adding a key
+
+With a key you log in without a password.
+
+1. Under **SSH keys**, select **New SSH key**.
+2. Paste the public key, or choose the file that ends in `.pub`. A title is optional.
+3. Enter your password, and select **Add SSH key**.
+
+Never enter a private key. The page refuses it, and does not send it to the device.
+
+The key works at once if SSH is on. Adding a key does not turn SSH on.
+
+## Deleting a key
+
+Delete every key that you do not know. A deleted key cannot log in again from that moment. A connection that is already open stays: to end it, select **Turn SSH off**.
 
 :::warning[A deleted key can still work in 0.1.0-rc.4 and older]
 
-Changes to the SSH keys in the page do not take effect at once. A new key works after a restart of the device. A deleted key works until the restart, and the last key that you delete works even after it. To correct this, [install 0.1.0-rc.5 or later](updates.mdx#installing-an-update).
+In these versions, a deleted key works until the device restarts, and the last key that you delete works even after that. A new key works only after a restart. To correct this, [install 0.1.0-rc.5 or later](updates.mdx#installing-an-update).
 
 If you cannot update now, select **Turn SSH off**. That works at once. If you want to use SSH again after that:
 
@@ -33,46 +63,19 @@ If you cannot update now, select **Turn SSH off**. That works at once. If you wa
 
 :::
 
-## Turning SSH on
-
-1. Select **Settings**, then **Device**.
-2. Under **SSH**, select **Turn SSH on**.
-3. Enter your password, and select **Turn on**. If you have a passkey, you can select **Use a passkey instead**.
-
-The page shows the command for your terminal, such as `ssh root@gluur.local`. **Turn SSH off** also ends open connections.
-
 ## Logging in on the serial port
 
-From 0.1.0-rc.6 on, a NanoKVM also has a login on its serial port UART1. Use it when the network does not work. It is always on, and `root` has the same password as for SSH. Without a password nobody gets in.
+A NanoKVM also has a login on its serial port UART1. Use it when the network does not work. It is always on, and `root` has the same password as for SSH. Without a password nobody gets in. Whoever can reach this port can try passwords there, without a limit.
 
-Connect a USB serial adapter for 3.3 V, and set your terminal to 115200 baud:
+You need a USB serial adapter for 3.3 V.
 
-| Adapter | NanoKVM Cube and PCIe | NanoKVM Lite |
-|---|---|---|
-| RXD | TX of UART1 | A19 |
-| TXD | RX of UART1 | A18 |
-| GND | GND | GND |
+1. Connect the adapter. Leave its supply pin free:
 
-Leave the supply pin of the adapter free. Whoever can reach this port can try passwords there, without a limit.
+   | Adapter | NanoKVM Cube and PCIe | NanoKVM Lite |
+   |---|---|---|
+   | RXD | TX of UART1 | A19 |
+   | TXD | RX of UART1 | A18 |
+   | GND | GND | GND |
 
-## The password of root
-
-`root` has the password of the first administrator. When that user gets a new password, `root` gets it too.
-
-If the first administrator is deleted, disabled, or no longer an administrator, `root` has no password. Another administrator can take that place with **Use my password for root**.
-
-## Adding a key
-
-With a key you log in without a password. From 0.1.0-rc.3 on, you can add keys in the page. In 0.1.0-rc.2, use the file `authorized_keys` beside [the settings file](settings-file.mdx#other-files).
-
-1. Under **SSH keys**, select **New SSH key**.
-2. Paste the public key, or choose the file that ends in `.pub`. A title is optional.
-3. Enter your password, and select **Add SSH key**.
-
-Never enter a private key. The page refuses it, and does not send it to the device.
-
-The key works at once if SSH is on. Adding a key does not turn SSH on.
-
-## Deleting a key
-
-Delete every key that you do not know. From 0.1.0-rc.5 on, a deleted key cannot log in again from that moment. A connection that is already open stays: to end it, select **Turn SSH off**.
+2. Open the port in a terminal program with 115200 baud, and press <kbd>Enter</kbd>.
+3. Log in as `root`.

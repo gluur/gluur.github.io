@@ -3,15 +3,11 @@ title: Connecting an AI agent
 description: Let a program such as Claude see and use a computer through Gluur, with a token that you control.
 ---
 
-import NewMenu from '../_parts/_new-menu.mdx';
-
 An AI agent can see the screen and use the keyboard, mouse, power button, and virtual drive. It connects through the Model Context Protocol (MCP). This is off until you turn it on.
-
-<NewMenu />
 
 ## Before you turn it on
 
-An agent works on a real computer, and nothing it does can be undone. Consider these points:
+An agent works on a real computer, and Gluur cannot undo what it does. Consider these points:
 
 - An agent may do what the user may do who made its token, except manage users. To allow it less, make a user for it.
 - It gets control only if nobody else has it. You can take the control back at any moment. An agent that does nothing for 2 minutes loses it.
@@ -24,7 +20,7 @@ You need the permission to change settings.
 1. Select **Settings**, then **AI agents**, then **Let programs in**.
 2. Enter your password, and select **Turn on**.
 
-This counts for the whole device. Each user makes their own tokens.
+This counts for the whole device. Each user makes their own tokens. A token is a long password for one program.
 
 ## Making a token
 
@@ -43,7 +39,7 @@ The program must trust the certificate of the device. If you [gave the device a 
 
 ### Trusting the certificate of the device
 
-Claude Code does not trust a certificate that the device made itself. From 0.1.0-rc.7 on, the page has the file and the steps:
+Claude Code does not trust a certificate that the device made itself. From 0.1.0-rc.7 on, the page has the file that you need:
 
 1. Under **AI agents**, open **Certificate for Claude Code**.
 2. Select **Download the certificate**, and save the file where it can stay.

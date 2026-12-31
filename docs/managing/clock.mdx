@@ -3,15 +3,9 @@ title: Setting the clock
 description: See the clock of a Gluur device, and choose the time servers that set it.
 ---
 
-Most devices have no clock with a battery, so they get the time from the network after each start. Certificates and login codes from an app need the right time.
+Certificates and login codes from an app need the right time. The device gets it from time servers on the network, so normally you do not have to do anything.
 
-From 0.1.0-rc.6 on, a device with the SD card image stores the time once an hour. After a power cut without a network, its clock is behind by up to an hour, plus the time without power.
-
-From 0.1.0-rc.7 on, a device can also take the time from your browser. It does that when an administrator logs in, no time server has answered since the start, and the two clocks are more than 60 seconds apart. The page then says that the time is from your browser.
-
-The settings on this page need 0.1.0-rc.3 or later. Older versions ask time servers too, but have no settings for it.
-
-You need the permission to change settings. The page shows the clock on every device. You can change who sets it only if Gluur was installed with the SD card image. Raspberry Pi OS sets the clock itself.
+To change the time servers, you need the permission to change settings, and a device that was installed with the SD card image. Raspberry Pi OS sets the clock itself.
 
 ## Checking the clock
 
@@ -23,19 +17,24 @@ If the clocks of the device and your computer are more than 30 seconds apart, th
 
 The device asks `pool.ntp.org`, and the time servers that your router names. If your network has a time server of its own, use that:
 
-1. Under **Time servers**, enter one name or address on each line, at most 4.
-2. Select **Save**.
+1. Select **Settings**, then **Time**.
+2. Under **Time servers**, enter one name or address on each line, at most 4.
+3. To use only these servers, turn off **Also use time servers from the router**.
+4. Select **Save**.
 
    The page says whether a server answered. This can take a moment.
 
-If your router names time servers, the device asks them too, from 0.1.0-rc.7 on. It asks at most 4 servers in all, yours first. To use only your own, turn off **Also use time servers from the router**.
-
-If an administrator had already chosen time servers before the update to 0.1.0-rc.7, the ones from the router are off. Turn on the same setting to use them.
+The device asks at most 4 servers in all, yours first. The time from a server is not protected against changes on the way, so use servers that you trust.
 
 **Use the default servers** fills in the first choice again. To stop the device from asking any server, turn off **Set the clock automatically**.
 
-:::note[Note]
+If an administrator had already chosen time servers before the update to 0.1.0-rc.7, **Also use time servers from the router** is off. Turn it on to use them.
 
-The time from a server is not protected against changes on the way. Use servers that you trust.
+## When no time server answers
 
-:::
+Most devices have no clock with a battery. This is what they do after a power cut without a network:
+
+- A device with the SD card image stores the time once an hour. After the power cut, its clock is behind by up to an hour, plus the time without power.
+- From 0.1.0-rc.7 on, the device can take the time from your browser. It does that when an administrator logs in, no time server has answered since the start, and the two clocks are more than 60 seconds apart. The page then says that the time is from your browser.
+
+If login codes fail because of the clock, log in with a [passkey or recovery code](login.mdx). They do not need the time.

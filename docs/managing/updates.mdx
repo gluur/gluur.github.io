@@ -3,23 +3,19 @@ title: Installing updates
 description: Install a signed Gluur update, and go back to the version before.
 ---
 
-import NewMenu from '../_parts/_new-menu.mdx';
-
 One button gets a new version from GitHub and installs it. The device installs nothing by itself, and accepts only files that the project signed.
 
 You need the permission to install updates.
 
-:::note[Note]
+:::note[For the NanoKVM devices]
 
 So far there are only test versions, for the NanoKVM devices. On a Raspberry Pi or PiKVM, install a newer package instead.
 
 :::
 
-<NewMenu />
-
 ## Looking for a new version
 
-Select **Settings**, then **Updates**, then **Look now**. Your browser asks GitHub for the list of versions, and the page says whether there is a new one. All files are also on the page [Updates](/updates/).
+Select **Settings**, then **Updates**, then **Look now**. Your browser asks GitHub for the list of versions, and the page says whether there is a new one.
 
 With **Look for updates every day**, the device looks by itself about once a day, and the page shows when there is something new. GitHub then sees your internet address. While this is off, the device itself contacts GitHub only when somebody installs a new version with the button.
 
@@ -27,47 +23,31 @@ With **Look for updates every day**, the device looks by itself about once a day
 
 These steps need 0.1.0-rc.4 or later on the device. An older version needs [the file](#installing-from-a-file).
 
-1. Under **Updates**, select the button **Install** with the number of the new version. If there is no such button, select **Look now** first.
+1. Select **Settings**, then **Updates**.
+2. Select the button **Install** with the number of the new version. If there is no such button, select **Look now** first.
 
    The page shows the download. Then the device checks the file and restarts, which takes about a minute. The picture stops, and the computer keeps running.
-2. Log in again.
+
+3. Log in again.
 
    The page says that the new version is installed and works.
 
-If something goes wrong, the page says what, and the button becomes **Try again**.
+Your settings, users, and images stay. If something goes wrong, the page says what, and the button becomes **Try again**.
+
+Some versions need a change from you, or show a warning once. See [Notes for each version](#notes-for-each-version).
 
 ### Installing from a file
 
-Use this for a device without a connection to GitHub, or with a version before 0.1.0-rc.4.
+Use this for a device without a connection to GitHub, or with a version before 0.1.0-rc.4. In 0.1.0-rc.2 and older, all settings are on one page, and some buttons have other names.
 
 1. Download the file for your device from the page [Updates](/updates/).
-2. Under **Updates**, select **Install from a file**.
+2. Select **Settings**, then **Updates**, then **Install from a file**.
 3. Choose the file, and enter your password.
 4. Select **Install**.
 
-### After the update to 0.1.0-rc.4
-
-Your browser shows its warning about the certificate again, because the device makes a new one with a stronger key. This happens once. A program that has a copy of the old certificate, such as an [AI agent](ai-agents.mdx), needs the new one. A certificate that you gave the device yourself stays.
-
-### After the update to 0.1.0-rc.5
-
-SSH keys that you added by hand to `/var/lib/gluur/ssh/authorized_keys` go away. Add them in the page [before the update](ssh.mdx#adding-a-key). Keys that you added in the page, or in `authorized_keys` on the first partition of the card, stay.
-
-### After the update to 0.1.0-rc.6
-
-An update does not change the boot loader. On a card that was written with an older version, the display stays dark until the system runs, and the card cannot open [as a USB drive](sd-card.mdx). For both, [write the new image](../hardware/index.mdx) to the card. That erases the card, with your settings, users, and images.
-
-### After the update to 0.1.0-rc.7
-
-You do not have to do anything. The boot loader is the same as in 0.1.0-rc.6, so a card that was written with that image does not have to be written again.
-
-The USB port now starts slow, and gets fast when the operating system of the computer asks for it. If the keyboard or mouse does not work after the update, [choose another speed](../using/screen-keyboard-mouse.mdx#choosing-the-speed-of-the-usb-port).
-
-The device can now use the time servers that your router names. If an administrator had already chosen time servers, this is off until you [turn it on](clock.mdx#choosing-time-servers).
-
 ### If the new version does not work
 
-From 0.1.0-rc.3 on, the new version stays when its server has started and can read your settings and users. If that does not work within 3 minutes, the old version comes back by itself. In 0.1.0-rc.2 and older, somebody must also log in within 10 minutes.
+The new version stays when its server has started and can read your settings and users. If that does not work within 3 minutes, the old version comes back by itself. In 0.1.0-rc.2 and older, somebody must also log in within 10 minutes.
 
 ## Going back to the version before
 
@@ -76,6 +56,31 @@ From 0.1.0-rc.3 on, the new version stays when its server has started and can re
 3. Enter your password, and select the button **Go back to** below it.
 
    For the system, the device restarts, which takes about a minute. For the server alone, it takes some seconds.
+
 4. Log in again. The page shows which version runs.
 
 Your settings, users, and images stay. If the version before does not start, the newer one comes back by itself.
+
+## Notes for each version
+
+Read the notes for every version that is newer than the one on your device.
+
+### After the update to 0.1.0-rc.7
+
+- The USB port now starts slow, and gets fast when the operating system of the computer asks for it. If the keyboard or mouse does not work after the update, [choose another speed](../using/screen-keyboard-mouse.mdx#choosing-the-speed-of-the-usb-port).
+- The device can now use the time servers that your router names. If an administrator had already chosen time servers, this is off until you [turn it on](clock.mdx#choosing-time-servers).
+- A card that was written with the image of 0.1.0-rc.6 does not have to be written again.
+
+### After the update to 0.1.0-rc.6
+
+An update does not change the boot loader, the first program that starts from the card. On a card that was written with an older version, the screen on the device stays dark until the system runs, and the card cannot open [as a USB drive](sd-card.mdx).
+
+For both, [write the new image](../hardware/index.mdx) to the card. **That erases the card, with your settings, users, and images.**
+
+### After the update to 0.1.0-rc.5
+
+SSH keys that you added by hand to `/var/lib/gluur/ssh/authorized_keys` go away. Add them in the page [before the update](ssh.mdx#adding-a-key). Keys that you added in the page, or in `authorized_keys` on the first partition of the card, stay.
+
+### After the update to 0.1.0-rc.4
+
+Your browser shows its warning about the certificate again, because the device makes a new one with a stronger key. This happens once. A program that has a copy of the old certificate, such as an [AI agent](ai-agents.mdx), needs the new one. A certificate that you gave the device yourself stays.

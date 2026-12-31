@@ -1,17 +1,21 @@
 ---
-title: Opening the SD card on a computer
-description: Use the SD card inside a NanoKVM as a USB drive, without taking it out.
+title: Opening the SD card as a USB drive
+description: Let the computer use the SD card inside a NanoKVM as a USB drive, without taking the card out.
 ---
 
-A NanoKVM can show its own SD card to the computer as a USB drive. You can then change [the settings file](settings-file.mdx) or read the log without taking the card out. While the drive is open, Gluur does not run, so the page does not open and you cannot see the computer.
+A NanoKVM can show its own SD card to the computer as a USB drive. You can then change [the settings file](settings-file.mdx) without taking the card out. On a computer with Linux, you can also [read the log](../troubleshooting.mdx#reading-the-log). Windows and macOS cannot read that part of the card.
+
+While the drive is open, Gluur does not run, so the page does not open and you cannot see the computer.
+
+## Before starting
+
+You need a card that was written with an image from 0.1.0-rc.6 or later. An update does not add this to an older card.
 
 :::warning[Use a computer that you trust]
 
 While the drive is open, the computer can read and change everything on the card, with your settings and passwords. So it can also take over the device.
 
 :::
-
-You need a card that was written with an image from 0.1.0-rc.6 or later. An update does not add this to an older card.
 
 :::danger[Never format the card]
 
@@ -24,21 +28,23 @@ Windows or macOS may offer to format or initialize the parts of the card that th
 This needs 0.1.0-rc.7 or later, and only an administrator can do it.
 
 1. Connect the USB port of the device to the computer that should get the drive.
-2. Select **Settings**, then **Device**. Under **USB drive**, select **Open the card as a USB drive**.
+2. Select **Settings**, then **Device**. Under **USB drive**, select **Open the card as a USB drive**. If there is no part **USB drive**, the card was written with an image before 0.1.0-rc.6.
 3. Enter your password, and select **Open the card as a USB drive**.
 
-The device restarts, and the computer finds the drive. If there is no part **USB drive** in the page, the card was written with an image before 0.1.0-rc.6.
+   The device restarts, and the computer finds the drive.
 
 ## Opening the drive with the button
 
-This works on a NanoKVM Cube and PCIe, with the button that also turns the display on. The Lite has no display, so [use a file](#opening-the-drive-with-a-file) there.
+This works on a NanoKVM Cube and PCIe, with the button that also turns on the screen on the device. The Lite has no such screen, so [use a file](#opening-the-drive-with-a-file) there.
 
-1. Turn the device off. Take away every cable that gives it power.
+1. Turn the device off: take away every cable that gives it power.
 2. Connect its USB port to the computer.
-3. Hold the button while the power comes on. The display says **Keep pressing for USB**.
+3. Hold the button while the power comes on. The screen on the device says **Keep pressing for USB**.
 4. After 3 seconds, it says **Let go of the button**. Let go.
 
-The display says **USB drive: SD card**, and the computer finds the drive. On the smaller display of the PCIe, the texts are shorter. If you let go too early, the device starts normally.
+   It says **USB drive: SD card**, and the computer finds the drive.
+
+The smaller screen of the PCIe has shorter texts. If you let go too early, the device starts normally.
 
 ## Opening the drive with a file
 
@@ -60,4 +66,7 @@ The file counts once: the device removes it before it opens the drive.
 
 Eject the drive on the computer. The device then restarts and runs normally.
 
-If the computer neither reads nor writes for 5 minutes, the drive closes by itself. From 0.1.0-rc.7 on, an administrator can change this time: select **Settings**, then **Device**, and choose 1, 5, 15, or 60 minutes at **Close an unused drive after**. With **Off**, the drive closes only when you eject it or take the power away.
+If the computer neither reads nor writes for 5 minutes, the drive closes by itself. From 0.1.0-rc.7 on, an administrator can change this time:
+
+1. Select **Settings**, then **Device**.
+2. At **Close an unused drive after**, choose 1, 5, 15, or 60 minutes. With **Off**, the drive closes only when you eject it or take the power away.
