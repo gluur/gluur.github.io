@@ -34,12 +34,6 @@ The NanoKVM Lite has the same base hardware as the [NanoKVM Cube](nanokvm-cube.m
 
 Put the board on something that does not conduct electricity.
 
-:::warning[Warning]
-
-With 0.1.0-rc.5 or older, disconnect everything from the pins A15 and A27 of the board before the first start of a new card. Those versions look for a display there once. A27 is also the pin for a reset button, so a computer that is wired to it could restart. Newer versions do not use these pins for that.
-
-:::
-
 :::caution[Caution]
 
 Use a normal 5 V USB port. Sipeed warns that a supply that gives 12 V without asking can damage the device.
@@ -63,7 +57,7 @@ Use a normal 5 V USB port. Sipeed warns that a supply that gives 12 V without as
 - A screen size of 1366 × 768 does not work. See [Screen sizes](../using/screen-keyboard-mouse.mdx#screen-sizes).
 - If the computer turns its USB ports off when it shuts down, the Lite turns off too.
 - Without a display, find the device at `gluur.local` or in the list of devices of your router.
-- The Lite has no clock with a battery. Login codes from an app work only after it got the time from the network.
+- The Lite has no clock with a battery. After a power cut, login codes from an app can fail until it has the time from the network. See [Setting the clock](../managing/clock.mdx).
 
 ## Sources
 

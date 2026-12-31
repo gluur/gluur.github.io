@@ -17,7 +17,9 @@ Our SD card images are made for these devices, and we fix what does not work on 
 
 <Boards stage="development" />
 
-For the Raspberry Pi 4 and PiKVM there is a [package](https://github.com/gluur/server/releases) to try. For the others there is nothing to install yet, so do not buy one for Gluur now.
+For the Raspberry Pi 4 and PiKVM there is a [package](https://github.com/gluur/server/releases) to try. For the others there is nothing to download yet, so do not buy one for Gluur now.
+
+The GL.iNet Comet PoE has no page here yet. So far there is only [a Linux kernel for it](https://github.com/gluur/gluur/tree/main/soc/rv1126).
 
 ## What the states of a part mean
 
@@ -36,7 +38,7 @@ For the Raspberry Pi 4 and PiKVM there is a [package](https://github.com/gluur/s
   <tbody>{boards.map((b) => <tr key={b.slug}><td><a href={`/docs/hardware/${b.slug}/`}>{b.name}</a></td><td><Stage board={b.slug} /></td>{['video', 'input', 'power', 'screen'].map((f) => <td key={f}><State is={b.can[f][0]} /></td>)}</tr>)}</tbody>
 </table>
 
-The virtual drive has the same state as the keyboard and mouse on every device.
+The page of each device has the complete list, with the virtual drive, Wi-Fi, and updates.
 
 ## Devices that do not work
 
