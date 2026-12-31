@@ -1,13 +1,13 @@
 ---
 title: Using the screen on the device
-description: What the small display on a Gluur device shows, and when it turns off.
+description: What the small screen on a Gluur device shows, how to turn it on, and when it turns off.
 ---
 
-Some devices have a small display. It shows how to reach the device and whether somebody uses it, so you can see that without a browser.
+Some devices have a small screen. Without a browser, it tells you how to reach the device and whether somebody uses it.
 
 ## What it shows
 
-Before the setup, the display shows the address to open. After that, there are four pages:
+Before the setup, the screen shows the address to open. After that, there are four pages:
 
 | Page | Shows |
 |---|---|
@@ -18,7 +18,9 @@ Before the setup, the display shows the address to open. After that, there are f
 
 It never shows names of users, passwords, or codes.
 
-On a NanoKVM Cube or PCIe with an image from 0.1.0-rc.6 or later, the display works from the first seconds on:
+### While the device starts
+
+On a NanoKVM Cube or PCIe, the screen works from the first seconds on. For this, the SD card must be written with an image from 0.1.0-rc.6 or later.
 
 | Text | Meaning |
 |---|---|
@@ -28,22 +30,36 @@ On a NanoKVM Cube or PCIe with an image from 0.1.0-rc.6 or later, the display wo
 | **No system found** | Nothing on the card starts. Write the image again |
 | **USB drive: SD card** | The computer can use [the SD card as a USB drive](../managing/sd-card.mdx) |
 
-The smaller display of the PCIe has shorter texts.
+The smaller screen of the PCIe has shorter texts.
 
-## Using the button
+## Turning it on
 
-If the display is dark, the first press turns it on. Each further press shows the next page. The button never presses a button of the computer.
+If the screen is dark, press the button of the device once. Each further press shows the next page. This button never presses a button of the computer.
 
-A PiKVM has no button for the display. There it turns on when the device starts, and for the reasons below.
+To turn the screen on from the page, select **Settings**, then **Device**, then **Turn it on now**. A PiKVM has no button for the screen, so use this there.
 
-## What turns it on
+The screen also turns on by itself:
 
-It turns on when somebody logs in, watches, takes control or gives it back, when the computer or its picture comes or goes, when the network changes, and when an update fails. Such news turns it on at most 6 times an hour, except when somebody takes control or the address changes. To turn it on from the page, select **Settings**, then **Device**, then **Turn it on now**.
+- when somebody logs in, watches, takes control, or gives it back
+- when the computer or its picture comes or goes
+- when the network changes
+- when an update fails
 
-## Touch screens with colour
+This happens at most 6 times an hour, except when somebody takes control or the address changes. On a PiKVM, the screen also turns on when the device starts.
 
-:::note
-This part is for the [JetKVM](../hardware/jetkvm.mdx) and the [PicoKVM](../hardware/picokvm.mdx), which are in development. It works on a PicoKVM. We have no JetKVM to try it on.
+## Changing when it turns off
+
+1. Select **Settings**, then **Device**.
+2. Under **Screen on the device**, choose a time after **Turn it off after**.
+
+The normal time is 5 minutes. A picture that stays for a long time burns into this kind of screen. To slow that down, the picture moves a little every two minutes. With **Never**, it still burns in after a long time.
+
+## Using a touch screen
+
+:::note[JetKVM and PicoKVM]
+
+The [JetKVM](../hardware/jetkvm.mdx) and the [PicoKVM](../hardware/picokvm.mdx) have a touch screen with colours. Both devices are in development. The touch screen works on a PicoKVM, and was not tried on a JetKVM yet.
+
 :::
 
 The screen shows a large face. It is dark with closed eyes when nobody watches, and yellow with open eyes when somebody does. During the setup it also shows a QR code with the address, so you can open the page with a phone.
@@ -59,11 +75,4 @@ You can add a page with buttons for power and reset of the computer. It is off a
 1. Select **Settings**, then **Device**.
 2. Under **Screen on the device**, turn on **Power buttons on the screen**.
 
-A finger must stay on a button for 2 seconds, so a short touch does nothing. If you hold **Power** for 8 seconds in total, the computer is forced off and can lose unsaved work.
-
-## Changing when it turns off
-
-1. Select **Settings**, then **Device**.
-2. Under **Screen on the device**, choose a time after **Turn it off after**.
-
-The normal time is 5 minutes. The picture moves a little every two minutes, so that it burns in less. With **Never**, it still burns into the display after a long time.
+To press a button, hold your finger on it for 2 seconds. A short touch does nothing. If you hold **Power** for 8 seconds in total, the computer is forced off and can lose unsaved work.
