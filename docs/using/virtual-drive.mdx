@@ -10,17 +10,21 @@ To upload or delete images, you need the permission for images. To insert or eje
 ## Uploading an image
 
 1. Select **Disk**.
-2. Under **Images on the device**, choose a file:
+2. Select **Upload an image**, and choose a file:
    - An `.iso` file can appear as a CD or as a USB disk.
    - An `.img` file appears as a USB disk.
-3. Wait until the upload is ready.
+3. Wait until the image is in the list under **Images on the device**.
 
-The images stay on the device. How many fit depends on its SD card.
+The images stay on the device. The page shows how much room is left.
+
+If the upload stops, for example because the connection is lost, select **Upload an image** again and choose the same file. The upload continues where it was.
+
+The name of the file can have letters without accents, digits, spaces, and `. _ - + ( )`. If the device refuses a name, rename the file.
 
 ## Inserting an image
 
 1. Select **Disk**.
-2. At the image, choose **As CD** or **As disk**.
+2. At an `.iso` file, select **As CD** or **As disk**. At an `.img` file, select **Insert**.
 
    The computer finds the drive after a few seconds.
 
@@ -35,4 +39,25 @@ Only one image can be in the drives at a time, and the computer cannot write to 
 1. Eject the drive on the computer first, if its system runs.
 2. Select **Disk**, then **Eject**.
 
-If the computer still uses the drive, the image stays in it and the page says so.
+If the computer has locked the drive, the image stays in it and the page says so. Linux locks every CD, so eject it there. If the page shows **Force it out**, you can take the image out anyway. A program that still reads from it can then fail.
+
+## Deleting an image
+
+1. Select **Disk**. If the image is in the drive, eject it first.
+2. At the image, select **Delete**, then **Really delete**.
+
+## Keeping images on a memory card
+
+:::note
+
+This part is for the [JetKVM](../hardware/jetkvm.mdx) and the [PicoKVM](../hardware/picokvm.mdx), which are in development. It was not tried on a device yet.
+
+:::
+
+These devices have storage of their own, and work without a memory card. With a card, there is more room for images. A NanoKVM keeps its images on the SD card that it starts from, so it does not have this.
+
+1. Put the card in the device, and restart the device.
+2. Select **Disk**. The page says what is on the card.
+3. If the card has other files, an administrator can select **Erase this card…**. This needs your Gluur password, and **all files on the card are lost**.
+
+The device restarts, and new images go to the card. Those in the device itself stay there, and you see them again without the card. If you take the card out while the device runs, its images are gone until you put it back and restart.
