@@ -1,28 +1,15 @@
 ---
 title: Status
-description: What works in Gluur today, what was tested, and what you can download.
+description: What works in Gluur today, what was not tried yet, and what you can download.
 ---
 
 Gluur is in development and not ready for daily use. This page was last checked on 31 December 2026.
 
-The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and PCIe. The others are in development.
+The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, NanoKVM Lite, and NanoKVM PCIe. The others are in development.
 
-## What you can download
+## What works on a NanoKVM
 
-| Part | Available |
-|---|---|
-| Kernel, drivers, and firmware for NanoKVM boards | Linux 7.3 in the [update files](/updates/), and as source in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/sg200x) |
-| Boot loader for NanoKVM boards | In the SD card images, and as source in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/sg200x/boot) |
-| Kernel for the GL.iNet Comet PoE | As source, in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/rv1126). Tested in an emulator. There is nothing to install yet |
-| System for NanoKVM boards | As source, in [`gluur/alpine`](https://github.com/gluur/alpine) |
-| Server, [`gluur/server`](https://github.com/gluur/server) | Public, in development |
-| Updates for a NanoKVM that runs Gluur | Yes, as signed [update files](/updates/) |
-| SD card images for a first installation on a NanoKVM | Test versions, in [Releases](https://github.com/gluur/gluur/releases). You can also [build them yourself](https://github.com/gluur/gluur/blob/main/BUILDING.md) |
-| Package for the Raspberry Pi and PiKVM | Yes, in [`gluur/server`](https://github.com/gluur/server/releases) |
-
-## What was tested
-
-| Part | Works on a NanoKVM |
+| Part | Works |
 |---|---|
 | Video, with [18 screen sizes](../using/screen-keyboard-mouse.mdx#screen-sizes) | Yes |
 | Keyboard, mouse, and virtual drive | Yes |
@@ -52,6 +39,19 @@ The [supported devices](../hardware/index.mdx) are the NanoKVM Cube, Lite, and P
 
 Each [device page](../hardware/index.mdx) has this for one device.
 
+## What you can download
+
+| Part | Available |
+|---|---|
+| SD card images for a first installation on a NanoKVM | Test versions, in [Releases](https://github.com/gluur/gluur/releases). You can also [build them yourself](https://github.com/gluur/gluur/blob/main/BUILDING.md) |
+| Updates for a NanoKVM that runs Gluur | Yes, as signed [update files](/updates/) |
+| Package for the Raspberry Pi and PiKVM | Yes, in [`gluur/server`](https://github.com/gluur/server/releases) |
+| System for NanoKVM boards | As source, in [`gluur/alpine`](https://github.com/gluur/alpine) |
+| Server for all devices | As source, in [`gluur/server`](https://github.com/gluur/server) |
+| Kernel, drivers, and firmware for NanoKVM boards | Linux 7.3 in the [update files](/updates/), and as source in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/sg200x) |
+| Boot loader for NanoKVM boards | In the SD card images, and as source in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/sg200x/boot) |
+| Kernel for the GL.iNet Comet PoE | As source, in [`gluur/gluur`](https://github.com/gluur/gluur/tree/main/soc/rv1126). Tested in an emulator. There is nothing to install yet |
+
 ## What is missing before a first release
 
-- A test of the power button on a real computer.
+A test of the power button on a real computer.

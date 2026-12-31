@@ -3,7 +3,7 @@ title: Open video stack
 description: Which parts of the video path in Gluur are open source, which ones we wrote ourselves, and what is still closed.
 ---
 
-Gluur opens the whole video stack of a KVM, wherever that is possible: the drivers that capture the picture, the firmware that encodes it, the server that sends it, and the page that shows it. The aim is that you can read, change, and build all of these parts yourself.
+The video stack is everything that the picture passes on its way to your browser: the drivers that capture it, the firmware that encodes it, the server that sends it, and the page that shows it. Encoding makes the picture small enough for the network. Gluur opens all of this, wherever that is possible. The aim is that you can read, change, and build all of these parts yourself.
 
 All parts that we wrote are public: the kernel, the drivers, and our encoder firmware in [`gluur/gluur`](https://github.com/gluur/gluur), and the page and the code that controls the video in [`gluur/server`](https://github.com/gluur/server).
 

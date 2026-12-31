@@ -4,15 +4,15 @@ title: About Gluur
 description: What Gluur is, how it works, and what you need.
 ---
 
-Gluur lets you see and control a computer from a browser, even when its operating system does not run. It is the software for a small device that you plug into that computer.
+Gluur lets you see and control a computer from a browser, even when its operating system does not run. It is the software for a small device that you plug into that computer. Such a device is called a KVM over IP: keyboard, video, and mouse over the network.
 
-Gluur is open source, and that includes the video stack. On devices such as the NanoKVM, important parts that capture and encode the picture originally come only as finished files without source. We [replace them with open ones](project/open-video.mdx) wherever that is possible.
+Gluur is open source. We also [replace the closed parts that make the picture](project/open-video.mdx) with open ones, wherever that is possible.
 
-Such a device is called a KVM over IP: keyboard, video, and mouse over the network.
-
-:::warning[Warning]
+:::note[Test versions]
 
 Gluur is in development and not ready for daily use. See [what works today](project/status.mdx).
+
+These pages describe 0.1.0-rc.7. If your device does not have a setting that you read about here, [install the newest version](managing/updates.mdx).
 
 :::
 
@@ -20,11 +20,11 @@ Gluur is in development and not ready for daily use. See [what works today](proj
 
 The device sits between the computer and your network:
 
-- An HDMI cable brings the picture from the computer to the device. The device turns it into H.264 video for your browser.
+- An HDMI cable brings the picture from the computer to the device. The device sends it to your browser as video.
 - A USB cable goes the other way. The computer sees a keyboard, a mouse, and a USB drive.
-- Optionally, two wires press the power and reset buttons, and one pair reads the power light.
+- Optionally, wires to the mainboard press the power and reset buttons, and read the power light.
 
-Nothing is installed on the computer. That is why it works in the BIOS, in a boot menu, during an installation, and after a crash.
+You install nothing on the computer. So Gluur also works in the BIOS, in a boot menu, during an installation, and after a crash.
 
 ![The Gluur page in a browser, with the screen of a simulated computer and buttons for keys, power, disk, full screen, and settings](/img/live.png)
 
@@ -48,7 +48,6 @@ Do not make the page reachable from the internet. To use it from outside, connec
 
 ## Next steps
 
-- [Find your device](hardware/index.mdx)
-- [Install Gluur](/install/)
-- [Set up a device](getting-started/setting-up.mdx)
-- [See which parts of the video stack are open](project/open-video.mdx)
+1. [Find your device](hardware/index.mdx), and see how to connect it.
+2. [Install Gluur](/install/).
+3. [Set up the device](getting-started/setting-up.mdx).
