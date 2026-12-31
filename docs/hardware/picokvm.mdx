@@ -3,7 +3,9 @@ title: Luckfox PicoKVM
 description: The state of Gluur on the Luckfox PicoKVM, with its ports and what is still missing.
 ---
 
-The PicoKVM is a small metal box with a touch screen, made by Luckfox. Gluur runs on it, with the picture, the keyboard, the mouse, and the touch screen. It is still in development, and there is nothing to download yet.
+The PicoKVM is a small metal box with a touch screen, made by Luckfox. Gluur runs on it, with the picture, the keyboard, the mouse, and the touch screen. It is still in development.
+
+It has the same chip as the [JetKVM](jetkvm.mdx), and both use the same image.
 
 ## At a glance
 
@@ -41,12 +43,12 @@ PIN OUT has a serial line and other signals with 3.3 V. The buttons BOOT and RES
 
 ## Installing
 
-There is no release for the PicoKVM yet, so you cannot install it now. When there is one, the [install page](/install/picokvm/) has two ways:
+The first version for the PicoKVM is 0.1.0-rc.7. The [install page](/install/picokvm/) has two ways:
 
 - **On the device.** Chrome or Edge writes Gluur to the built-in memory over USB. It takes about a minute, and **erases everything on the device**, with its settings. The Lite and the Base Lite have no built-in memory, so this is not for them. It works from a Mac. Windows and Linux were not tried yet.
 - **On a microSD card.** The original system stays on the device, and starts again without the card. This does not work if Gluur is already in the built-in memory: the device looks there first.
 
-Developers can look at the [source of the image](https://github.com/gluur/gluur/blob/main/images/picokvm/README.md). It does not have all changes that the board needs yet.
+Developers can look at the [source of the image](https://github.com/gluur/gluur/blob/main/images/luckfox-picokvm/README.md).
 
 ## Going back to the original system
 

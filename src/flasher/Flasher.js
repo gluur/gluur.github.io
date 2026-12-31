@@ -214,7 +214,7 @@ export default function Flasher({ board, onMethod }) {
           {list.length > 0 || own ? <p>This page downloads Gluur, and writes it to the {name}. That erases everything on the device, with all its settings. It asks you again before it starts.</p> : null}
           {list.length > 0 || own ? <p>You need a USB cable that carries data. Some cables only charge.</p> : <p>There is no release for the {name} yet. If you built an image yourself, you can install it here.</p>}
           <Buttons back={getting === null ? onMethod : undefined}><button type="button" className="button button--big" disabled={!able || getting !== null || !(own || list.length)} onClick={next}>{getting === null ? 'Next' : getting < 100 ? `Downloading, ${getting} %` : 'Checking\u2026'}</button></Buttons>
-          <Trouble title="Use an image that you built yourself"><p><a href="https://github.com/gluur/gluur/blob/main/images/picokvm/README.md">How to build one</a></p><p><input type="file" accept=".img" aria-label="Your own image" disabled={getting !== null} onChange={(e) => chooseOwn(e.target.files[0])} /></p></Trouble>
+          <Trouble title="Use an image that you built yourself"><p><a href="https://github.com/gluur/gluur/blob/main/images/luckfox-picokvm/README.md">How to build one</a></p><p><input type="file" accept=".img" aria-label="Your own image" disabled={getting !== null} onChange={(e) => chooseOwn(e.target.files[0])} /></p></Trouble>
         </Step>
       )}
       {step === 1 && (

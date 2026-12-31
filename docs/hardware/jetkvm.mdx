@@ -3,7 +3,9 @@ title: JetKVM
 description: The state of Gluur on the JetKVM, with its ports and what is still missing.
 ---
 
-JetKVM is a small box with a touch screen. Gluur for it is in development and was not tried on a device yet, so there is nothing to download.
+JetKVM is a small box with a touch screen. Gluur runs on the model with a microSD card, with the picture, the keyboard, the virtual drive and the touch screen. It is still in development.
+
+It has the same chip as the [PicoKVM](picokvm.mdx), and both use the same image.
 
 ## At a glance
 
@@ -11,7 +13,7 @@ JetKVM is a small box with a touch screen. Gluur for it is in development and wa
 |---|---|
 | Processor | RV1106G3, ARM with one core and 32 bits, with an H.264 encoder |
 | HDMI input | Full-size HDMI, or mini HDMI on the original model |
-| Video software | Open drivers, not tried on this device yet. [Details](../project/open-video.mdx#jetkvm-and-picokvm) |
+| Video software | Open drivers. [Details](../project/open-video.mdx#jetkvm-and-picokvm) |
 | Network | 100 Mbit/s |
 | Power | 5 V over USB-C. One model takes power over Ethernet |
 | Screen on the device | Colour, with touch |
@@ -36,24 +38,24 @@ The original model has the same ports in other places and shapes: mini HDMI at t
 
 <WhatWorks board="jetkvm" />
 
-These parts are ready, but were not tried on a device yet:
-
-- the server for ARM with 32 bits
-- the messages to the ATX and DC boards
-- a boot loader, and a Linux kernel with an open driver for the H.264 encoder. Both work on the [PicoKVM](picokvm.mdx), which has the same chip
-- an image with the complete system, for the built-in memory or a card
+The messages to the ATX and DC boards are ready, but were not tried on a device yet.
 
 ## Installing
 
-There is nothing to download yet. Developers can [build the image](https://github.com/gluur/gluur/blob/main/images/jetkvm/README.md), but it was not started on a JetKVM yet.
+The [install page](/install/jetkvm/) has the steps for the model with a card slot: write Gluur to a new microSD card, and swap it with the card in the JetKVM. The first version for the JetKVM is 0.1.0-rc.7.
+
+The original model has no card slot, and Gluur was not tried on it.
 
 ## Going back to the original system
 
-JetKVM documents [how to restore its firmware](https://jetkvm.com/docs) over USB. Gluur was not installed on a JetKVM yet, so we have not tried this.
+Put the original card back in. If you no longer have it, JetKVM documents [how to make a new one](https://jetkvm.com/docs/advanced-usage/factory-reset-microsd). We have not tried that yet.
 
 ## Known limits
 
-- Nothing was tried on a JetKVM yet.
+- The picture has at most 30 images per second.
+- There is no sound yet.
+- We tested only the model with a microSD card.
+- Updates in the page were not tried yet.
 - The [JetKVM Mini](index.mdx#devices-that-do-not-work) is a different device, and Gluur cannot run on it.
 
 ## Sources
