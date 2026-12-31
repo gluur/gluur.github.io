@@ -16,7 +16,7 @@ description: Problems with the page, picture, keyboard, drive, and login of a Gl
 | Problem | What to do |
 |---|---|
 | The page says **No signal** | Turn the computer on or wake it with a key, and check the HDMI cable |
-| The page says **This screen size does not work yet** or **This video signal does not work yet** | Set the computer to 1920 × 1080 with 60 Hz. The keyboard and mouse still work. See [Screen sizes](using/screen-keyboard-mouse.mdx#screen-sizes) |
+| The page says **This screen size does not work yet**, **This refresh rate does not work yet**, or **This video signal does not work yet** | Set the computer to the size that the page names, with 60 Hz. The keyboard and mouse still work. See [Screen sizes](using/screen-keyboard-mouse.mdx#screen-sizes) |
 | The page says **Looking for a signal…** | Wait. After the computer changes the size of its picture, a NanoKVM needs about 10 seconds. Before 0.1.0-rc.7 it can be up to two minutes |
 | The picture stands still for seconds | Choose **Slow network** under **Settings**, then **Video** |
 
@@ -30,6 +30,7 @@ description: Problems with the page, picture, keyboard, drive, and login of a Gl
 |---|---|
 | The computer beeps again and again, or loses the keyboard or mouse | Set the [USB speed](using/screen-keyboard-mouse.mdx#choosing-the-speed-of-the-usb-port) to **Compatible** |
 | The virtual drive is slow while the computer starts | This is normal with the USB speed **Automatic**. It gets fast when the operating system runs |
+| The page says that the computer has locked the drive | Linux does that with every CD. Eject it on the computer, for example with `eject /dev/sr0`, or select **Force it out** |
 | Each key counts twice in the BIOS | [Install 0.1.0-rc.7 or later](managing/updates.mdx#installing-an-update) |
 
 If the wrong letters appear, see [If typed text is wrong](using/screen-keyboard-mouse.mdx#if-typed-text-is-wrong).
@@ -51,6 +52,18 @@ On a Raspberry Pi or PiKVM:
 journalctl -u gluur
 ```
 
-With the SD card image, open the folder `log` on the volume `boot`. For that, put the card in a computer, or open it [as a USB drive](managing/sd-card.mdx). It has one file for each start. If there is no file, the device stopped before the system ran.
+With the SD card image, [log in with SSH](managing/ssh.mdx):
 
-The log never has passwords, keys, or typed text.
+- `logread` shows the log since the last start.
+- The folder `/var/lib/gluur/log` has one file for each of the last ten starts.
+
+If the device does not start, put its card in a computer with Linux. Windows and macOS cannot read this part of the card. Put the name of the card in the place of `sdX`:
+
+```bash
+sudo debugfs -R 'ls -p /log' /dev/sdX8
+sudo debugfs -R 'cat /log/start-0001.txt' /dev/sdX8
+```
+
+If there is no file, the device stopped before the system ran.
+
+The log has network addresses, but never passwords, keys, or typed text.
