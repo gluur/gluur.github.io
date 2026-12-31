@@ -10,7 +10,7 @@ export const Only = ({when, children}) => (when ? children : null);
 
 :::caution[Caution]
 
-For the first start, disconnect the cable for the power and reset buttons. The power button was not tried yet. Keep the original SD card, so that you can go back.
+Leave the cable for the power and reset buttons off until the page of the device works. The power button was not tried yet. Keep the original SD card, so that you can go back.
 
 :::
 
@@ -24,7 +24,7 @@ You need:
 - a computer with a card reader
 - a network cable to a router that gives out addresses
 
-Everything on the card is erased.
+Everything on the card is erased. The [install page](/install/) shows these steps with pictures.
 
 ### Steps
 
@@ -38,7 +38,7 @@ Everything on the card is erased.
    | `gluur-VERSION.sha256` | The list of checksums |
    | `gluur-VERSION.sha256.sig` | The signature of the list |
 
-   Here and in the commands below, put the number of the version in the place of `VERSION`, such as `0.1.0-rc.6`.
+   Here and in the commands below, put the number of the version in the place of `VERSION`, such as `0.1.0-rc.7`.
 
 2. Check the files.
 
@@ -98,8 +98,8 @@ Everything on the card is erased.
 
    If the computer then offers to format or initialize the card, say no.
 
-4. <>{props.lite ? 'Put the card in the device.' : 'Take the original card out of the device, and put the new one in.'}</>
+4. <>{props.lite ? 'Take the power away from the device, and put the card in.' : 'Take the power away from the device: remove every cable that powers it. For a NanoKVM PCIe, also turn the computer off and unplug it. Then take the original card out, and put the new one in.'}</>
 
-5. Connect the cables as in the drawing. <Only when={!props.lite}>Do not hold a button of the device while the power comes on, because that opens [the SD card as a USB drive](/docs/managing/sd-card/).</Only>
+5. Connect the cables as in the drawing. <Only when={!props.lite}>Leave the cable for the power and reset buttons off for now. Do not hold a button of the device while the power comes on, because that opens [the SD card as a USB drive](/docs/managing/sd-card/).</Only>
 
 6. Wait about three minutes, then continue with [Setting up a device](/docs/getting-started/setting-up/).
