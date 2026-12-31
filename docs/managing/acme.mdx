@@ -3,7 +3,7 @@ title: Getting a certificate from an ACME server
 description: Let a Gluur device get its certificate from the ACME server in your own network, and renew it.
 ---
 
-If your network has a certificate server of its own that speaks ACME, such as [step-ca](https://smallstep.com/docs/step-ca/), the device can get its certificate there. It also gets the next one by itself. This needs 0.1.0-rc.7 or later.
+If your network has a certificate server of its own that speaks ACME, such as [step-ca](https://smallstep.com/docs/step-ca/), the device can get its certificate there. It also gets the next one by itself. This needs 0.1.0-rc.7 or later, and was not tried on a device yet.
 
 Without such a server, [install a certificate yourself](certificate.mdx). Let's Encrypt does not work here, because it needs a device that the whole internet can reach.
 
@@ -46,9 +46,13 @@ Check these points:
 
 ## Renewing
 
-The device gets a new certificate after two thirds of the time for which the old one is valid, or earlier if the server says so. If that fails, it tries again by itself. The page shows the date, what went wrong, and a warning when the end comes near.
+The device gets a new certificate after two thirds of the time for which the old one is valid, or earlier if the server says so. If that fails, it tries again by itself. If the server says that it should come back later, it waits a day at most. The page shows the date, what went wrong, and a warning when the end comes near.
 
 If the certificate ends before there is a new one, the device uses the one that it made itself, and browsers warn. It keeps trying.
+
+## Changing the server or the names
+
+At the certificate, select **Change the ACME server**, and do the steps above again.
 
 ## Stopping
 

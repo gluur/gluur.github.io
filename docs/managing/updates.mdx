@@ -19,15 +19,15 @@ So far there are only test versions, for the NanoKVM devices. On a Raspberry Pi 
 
 ## Looking for a new version
 
-Select **Settings**, then **Updates**, then **Look now**. All files are also on the page [Updates](/updates/).
+Select **Settings**, then **Updates**, then **Look now**. Your browser asks GitHub for the list of versions, and the page says whether there is a new one. All files are also on the page [Updates](/updates/).
 
-With **Look for updates every day**, the device looks by itself about once a day, and the page shows when there is something new. GitHub then sees your internet address. While this is off, the device contacts GitHub only when somebody installs a new version with the button.
+With **Look for updates every day**, the device looks by itself about once a day, and the page shows when there is something new. GitHub then sees your internet address. While this is off, the device itself contacts GitHub only when somebody installs a new version with the button.
 
 ## Installing an update
 
 These steps need 0.1.0-rc.4 or later on the device. An older version needs [the file](#installing-from-a-file).
 
-1. Under **Updates**, select the button **Install** with the number of the new version.
+1. Under **Updates**, select the button **Install** with the number of the new version. If there is no such button, select **Look now** first.
 
    The page shows the download. Then the device checks the file and restarts, which takes about a minute. The picture stops, and the computer keeps running.
 2. Log in again.
@@ -63,6 +63,8 @@ You do not have to do anything. The boot loader is the same as in 0.1.0-rc.6, so
 
 The USB port now starts slow, and gets fast when the operating system of the computer asks for it. If the keyboard or mouse does not work after the update, [choose another speed](../using/screen-keyboard-mouse.mdx#choosing-the-speed-of-the-usb-port).
 
+The device can now use the time servers that your router names. If an administrator had already chosen time servers, this is off until you [turn it on](clock.mdx#choosing-time-servers).
+
 ### If the new version does not work
 
 From 0.1.0-rc.3 on, the new version stays when its server has started and can read your settings and users. If that does not work within 3 minutes, the old version comes back by itself. In 0.1.0-rc.2 and older, somebody must also log in within 10 minutes.
@@ -70,7 +72,10 @@ From 0.1.0-rc.3 on, the new version stays when its server has started and can re
 ## Going back to the version before
 
 1. Select **Settings**, then **Updates**.
-2. At **System** or **Server**, select the button to go back.
-3. Enter your password, and confirm.
+2. At **System** or **Server**, select **Go back to** with the number of the version before. If there is no such button, the device has no version to go back to.
+3. Enter your password, and select the button **Go back to** below it.
 
-Your settings, users, and images stay.
+   For the system, the device restarts, which takes about a minute. For the server alone, it takes some seconds.
+4. Log in again. The page shows which version runs.
+
+Your settings, users, and images stay. If the version before does not start, the newer one comes back by itself.

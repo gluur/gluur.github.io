@@ -14,7 +14,7 @@ An AI agent can see the screen and use the keyboard, mouse, power button, and vi
 An agent works on a real computer, and nothing it does can be undone. Consider these points:
 
 - An agent may do what the user may do who made its token, except manage users. To allow it less, make a user for it.
-- It gets control only if nobody else has it. You can take the control back at any moment.
+- It gets control only if nobody else has it. You can take the control back at any moment. An agent that does nothing for 2 minutes loses it.
 - Text on the screen can mislead an agent. Do not leave it alone with a computer that matters.
 
 ## Turning it on
@@ -23,6 +23,8 @@ You need the permission to change settings.
 
 1. Select **Settings**, then **AI agents**, then **Let programs in**.
 2. Enter your password, and select **Turn on**.
+
+This counts for the whole device. Each user makes their own tokens.
 
 ## Making a token
 
@@ -37,7 +39,7 @@ Whoever has the token can use the computer, so keep it secret.
 
 For Claude Code, run the command that the page shows. For other programs, use the address `https://ADDRESS/mcp` and send the token in the header `Authorization: Bearer TOKEN`.
 
-The program must trust the certificate of the device. If you [gave the device a certificate](certificate.mdx) from a public certificate authority, you have nothing to do.
+The program must trust the certificate of the device. If you [gave the device a certificate](certificate.mdx) from a public certificate authority, you have nothing to do. If it is from an authority of your own, the program must trust the root certificate of that authority.
 
 ### Trusting the certificate of the device
 
@@ -82,4 +84,4 @@ An agent sees only the tools that its user may use.
 
 ## Turning it off
 
-Select **Let no programs in**. All agents lose their connection at once. To stop only one, remove its token.
+Select **Let no programs in**. All agents lose their connection at once. To stop only one, select **Delete** at its token, then **Delete this token**.
