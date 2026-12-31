@@ -39,7 +39,8 @@ export default function Card({ board, onMethod }) {
         <Step title="Download Gluur" color="#7a5cff" picture={<Version list={list} value={chosen} onChange={setChosen} />}>
           {list.length > 0 ? (
             <>
-              <p>You need a MicroSD card of at least 1 GB, and a card reader in or at your computer.</p>
+              <p>You need a MicroSD card of at least 4 GB, and a card reader in or at your computer.</p>
+              {board.card && <p>{board.card.which}</p>}
               <p><a className="button button--big" href={image.url} onClick={() => setTimeout(go(1), 600)}>Download</a><small className="step__small">{image.file}, {Math.round(image.size / 1e6)} MB</small></p>
               <Buttons back={onMethod}><button type="button" className="flow__link" onClick={go(1)}>I have it already</button></Buttons>
               <Check key={image.file} image={image} />
@@ -65,7 +66,7 @@ export default function Card({ board, onMethod }) {
       {step === 2 && (
         <Step wide title="Connect it" color="#19b8a6" picture={<img src={wiring} alt={`The cables of the ${board.name}`} />}>
           <ol className="step__list">
-            <li>Put the card in the {board.name}.{onMethod && ' The original system stays on the device: without the card, it starts again.'}</li>
+            <li>{board.card ? board.card.put : `Put the card in the ${board.name}.`}{onMethod && ' The original system stays on the device: without the card, it starts again.'}</li>
             <li>Connect the cables as in the picture.</li>
             <li>Wait about three minutes. Later starts are faster.</li>
             <li>Open its page, and make your account. Do it soon: the first visitor becomes the administrator.</li>

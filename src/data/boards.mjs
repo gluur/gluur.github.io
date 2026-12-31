@@ -22,6 +22,7 @@ const pikvm = (screen) => ({
 
 // `install` says how somebody installs Gluur, for the page /install/, the best way first. card: an image on an SD card. usb: from the browser,
 // over USB. package: on top of another system. With nothing in it, the page says that it is not ready. `image` is the name in gluur-NAME-VERSION.img.
+// `card` has more to say about the card, for a device whose own system is on a card too: `which` before the download, `put` where it goes in.
 // The order of the makers on the page /install/: first the one with supported devices, then by name.
 export const makers = ['Sipeed', 'JetKVM', 'Luckfox', 'PiKVM', 'Raspberry Pi'];
 export const boards = [
@@ -40,9 +41,11 @@ export const boards = [
   { slug: 'pikvm-v3', maker: 'PiKVM', name: 'PiKVM V3', text: 'HAT for the Raspberry Pi 4, or ready-made', stage: 'development', install: ['package'], can: pikvm('128 × 32') },
   { slug: 'pikvm-v4-mini', maker: 'PiKVM', name: 'PiKVM V4 Mini', text: 'Closed box without a fan', stage: 'development', install: ['package'], can: pikvm('128 × 32') },
   { slug: 'pikvm-v4-plus', maker: 'PiKVM', name: 'PiKVM V4 Plus', text: 'The larger V4, with a fan', stage: 'development', install: ['package'], can: pikvm('128 × 64') },
-  { slug: 'jetkvm', maker: 'JetKVM', name: 'JetKVM', text: 'Small box with a touch screen', stage: 'development', install: [], can: {
+  { slug: 'jetkvm', maker: 'JetKVM', name: 'JetKVM', text: 'Small box with a touch screen', stage: 'development', install: ['card'], image: 'picokvm',
+    card: { which: 'This is for the JetKVM with a card slot. The original model has no slot, and Gluur is not ready for it yet. Use a new card, and keep the one from your JetKVM: the original system is on it.',
+      put: 'Take the old card out of the slot on the right side, and put the new one in. With the old card, the original system starts again.' }, can: {
     video: ['tested', 'Sizes up to 1920 × 1080'], input: ['tested', ''], drive: ['planned', ''], power: ['planned', 'With the ATX or DC board of JetKVM'],
-    screen: ['planned', '300 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
+    screen: ['tested', '280 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
   { slug: 'picokvm', maker: 'Luckfox', name: 'Luckfox PicoKVM', text: 'Small metal box with a touch screen', stage: 'development', install: ['usb', 'card'], image: 'picokvm', can: {
     video: ['tested', 'Sizes up to 1920 × 1080'], input: ['tested', ''], drive: ['planned', ''], power: ['missing', 'Needs an extra board, which Gluur does not know yet'],
     screen: ['tested', '240 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['planned', ''], updates: ['planned', ''] } },
