@@ -3,7 +3,7 @@ title: Erasing all settings
 description: Make a Gluur device like new with a factory reset, from the page or with a file on the SD card.
 ---
 
-A factory reset erases all settings and users of the device. The computer that it controls keeps running. This needs 0.1.0-rc.7 or later, installed with the SD card image.
+A factory reset erases all settings and users of the device. The computer that it controls keeps running. This needs 0.1.0-rc.7 or later, installed with the SD card image. It was not tried on a device yet.
 
 If only the password is lost, do not reset the device. [The settings file](settings-file.mdx#getting-back-in) gives you a new one and keeps the rest.
 
@@ -31,7 +31,7 @@ Only an administrator can do this. The device refuses while an update is being i
 2. Select **Settings**, then **Device**. At **Factory reset**, select **Erase all settings**.
 3. To erase the images too, turn on **Erase the images for the virtual drive too**.
 4. Enter your password, and select **Erase and restart**.
-5. Wait about a minute, and open `https://gluur.local`. The browser warns about the certificate again.
+5. Wait one or two minutes, and open `https://gluur.local`. If that does not open, use the address on the screen of the device or in your router. The browser warns about the certificate again.
 6. [Set up the device](../getting-started/setting-up.mdx).
 
 ## Resetting with a file
@@ -42,8 +42,9 @@ Use this if you cannot log in and want to start again.
 2. Make an empty file with the name `factory-reset` on the volume `GLUUR`. On Windows, `factory-reset.txt` works too.
 3. Optionally, put a [`gluur.toml`](settings-file.mdx) with an `[admin]` part beside it. The device reads it right after the reset, so nobody else can become the administrator.
 4. Eject the volume, put the card back, and start the device.
+5. After one or two minutes, open the page. Without a `gluur.toml`, it asks you to [set up the device](../getting-started/setting-up.mdx).
 
-The device removes the file, so it counts once. The images stay.
+The device removes the file, so it counts once. The images stay. If the file `usb-drive` is on the card too, the card opens as a USB drive first.
 
 ## Giving the device away
 

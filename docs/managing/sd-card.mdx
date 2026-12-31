@@ -5,6 +5,12 @@ description: Use the SD card inside a NanoKVM as a USB drive, without taking it 
 
 A NanoKVM can show its own SD card to the computer as a USB drive. You can then change [the settings file](settings-file.mdx) or read the log without taking the card out. While the drive is open, Gluur does not run, so the page does not open and you cannot see the computer.
 
+:::warning[Use a computer that you trust]
+
+While the drive is open, the computer can read and change everything on the card, with your settings and passwords. So it can also take over the device.
+
+:::
+
 You need a card that was written with an image from 0.1.0-rc.6 or later. An update does not add this to an older card.
 
 :::danger[Never format the card]
@@ -21,7 +27,7 @@ This needs 0.1.0-rc.7 or later, and only an administrator can do it.
 2. Select **Settings**, then **Device**. Under **USB drive**, select **Open the card as a USB drive**.
 3. Enter your password, and select **Open the card as a USB drive**.
 
-The device restarts, and the computer finds the drive. The computer can read everything on the card, with your settings. If there is no part **USB drive** in the page, the card was written with an image before 0.1.0-rc.6.
+The device restarts, and the computer finds the drive. If there is no part **USB drive** in the page, the card was written with an image before 0.1.0-rc.6.
 
 ## Opening the drive with the button
 
@@ -54,4 +60,4 @@ The file counts once: the device removes it before it opens the drive.
 
 Eject the drive on the computer. The device then restarts and runs normally.
 
-If the computer neither reads nor writes for 5 minutes, the drive closes by itself. From 0.1.0-rc.7 on, an administrator can change this time: select **Settings**, then **Device**, and choose it at **Close an unused drive after**. With **Off**, the drive closes only when you eject it or take the power away.
+If the computer neither reads nor writes for 5 minutes, the drive closes by itself. From 0.1.0-rc.7 on, an administrator can change this time: select **Settings**, then **Device**, and choose 1, 5, 15, or 60 minutes at **Close an unused drive after**. With **Off**, the drive closes only when you eject it or take the power away.
