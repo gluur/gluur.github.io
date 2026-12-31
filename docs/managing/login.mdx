@@ -5,14 +5,14 @@ description: Change your password, add a passkey, and turn on login codes from a
 
 import NewMenu from '../_parts/_new-menu.mdx';
 
-You manage your own login under **Settings**, then **Your account**. Nobody else can see your passkeys or codes.
+You manage your own login under **Settings**, then **Your account**. Nobody else can see your password, codes, or passkeys. An administrator can see how many passkeys you have, and people who manage users can see whether you use login codes.
 
 <NewMenu />
 
 ## Changing your password
 
 1. Select **Change password**.
-2. Enter your current password, and a new one with at least 10 characters.
+2. Enter your current password, and twice a new one with at least 10 characters.
 3. Select **Change password**.
 
 All your other browsers have to log in again. From 0.1.0-rc.5 on, your passkeys and tokens are removed too, unless you turn off **Also remove my passkeys and tokens**.
@@ -21,11 +21,15 @@ All your other browsers have to log in again. From 0.1.0-rc.5 on, your passkeys 
 
 With a passkey, you log in with your fingerprint, face, or PIN. The password keeps working.
 
-Browsers allow passkeys only on an address with a name and a certificate that they trust. So first [use your own certificate](certificate.mdx).
+Browsers allow passkeys only on an address with a name and a certificate that they trust. So first [use your own certificate](certificate.mdx), and open the page with a name from it. An address that is a number does not work.
 
 1. Select **New passkey**.
 2. Enter a title for the passkey and your password, and select **Add passkey**.
 3. Follow the steps of your browser.
+
+   The new passkey is in the list, and the login page then offers it.
+
+If you lose the phone or key with a passkey, select **Delete** at that passkey, then **Delete this passkey**. Logins that were made with it end.
 
 ## Turning on login codes
 
@@ -34,13 +38,23 @@ An authenticator app on your phone shows a new code every 30 seconds. After you 
 1. At **Two-factor authentication**, select **Turn on**.
 2. Enter your password, and select **Continue**.
 3. Scan the picture with your app, and enter the code that it shows.
-4. Select **Turn on**.
-5. Print or write down the 10 recovery codes. You cannot see them again.
+4. Select **Turn on**. Your other browsers are logged out.
+5. Print or write down the 10 recovery codes, and select **I have saved them**. You cannot see them again.
 
 Each recovery code works once, in place of a code from the app. A login with a passkey needs no code.
 
+If only a few recovery codes are left, select **Make new ones**. The old ones then stop working. To use only your password again, select **Turn off** at **Authenticator app**. Both need your password.
+
 :::note[Note]
 
-Most devices have no clock with a battery. After a start, codes from an app work only when the device got the [time](clock.mdx) from the network. Passkeys and recovery codes always work.
+Most devices have no clock with a battery. After a start, codes from an app work only when the device got the [time](clock.mdx) from the network. Passkeys and recovery codes do not need the time.
 
 :::
+
+If you lost your phone and your recovery codes, somebody who manages users can [turn off the login codes](users.mdx#changing-or-removing-a-user) for you.
+
+## Seeing where you are logged in
+
+**Your logins** shows each browser in which you are logged in. If you do not know one, select **Log out** there, and [change your password](#changing-your-password).
+
+A login ends after 12 hours without use, and after 7 days at the latest. To end your own, select **Settings**, then **Log out**.

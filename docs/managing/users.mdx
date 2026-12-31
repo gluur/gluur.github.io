@@ -18,7 +18,22 @@ You need the permission to manage users.
 | **Viewer** | Watch the screen |
 | **Operator** | Also use the keyboard, mouse, power buttons, and virtual drive |
 | **Administrator** | Everything, also change settings, install updates, upload images, and manage users |
-| **Custom** | What you choose |
+| **Custom** | What you choose from the list below |
+
+For **Custom**, turn on what the user may do:
+
+| Permission | What it allows |
+|---|---|
+| **Watch the screen** | See the picture. The next three permissions turn this on too |
+| **Keyboard and mouse** | Control the computer, and paste text |
+| **Power and reset** | Press the buttons of the computer. A NanoKVM Lite does not have this |
+| **Insert and eject images** | Use the virtual drive |
+| **Upload and delete images** | Change which images are on the device |
+| **Change video, network and clock** | Also the USB speed, the screen on the device, and letting AI agents in |
+| **Install updates** | Install a version, and go back to the one before |
+| **Manage users** | Add, change, and delete users. Only an administrator can give this |
+
+An administrator has all of these. Some settings are for administrators only: the name of the device, SSH, another certificate, the USB drive, and the factory reset.
 
 ## Adding a user
 
@@ -26,6 +41,8 @@ You need the permission to manage users.
 2. Enter a name and a password.
 3. Under **May do**, choose the permissions.
 4. Enter your own password, and select **Save**.
+
+The user can log in at once, and can [choose another password](login.mdx#changing-your-password) then.
 
 ## Changing or removing a user
 
@@ -35,13 +52,13 @@ You need the permission to manage users.
 
 Changes work at once. A user with a new password is logged out everywhere, and their passkeys and tokens are removed.
 
-To delete a user, enter your own password, and select **Delete this user**. Select it again to confirm.
+To delete a user, enter your own password, and select **Delete this user**, then **Really delete this user**.
 
 If somebody lost the phone with their login codes, turn off **Two-factor authentication** for them.
 
 ## Rules
 
-- Nobody can give more permissions than they have.
+- Nobody can give more permissions than they have, or change a user who has more.
 - Only an administrator can let others manage users.
 - The last administrator cannot be removed or turned off.
 
