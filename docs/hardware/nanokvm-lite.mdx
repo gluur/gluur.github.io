@@ -6,7 +6,7 @@ description: Gluur on the Sipeed NanoKVM Lite, with ports, cables, installation,
 import Install from '../_parts/_install-nanokvm.mdx';
 import Back from '../_parts/_back-nanokvm.mdx';
 
-The NanoKVM Lite has the same base hardware as the [NanoKVM Cube](nanokvm-cube.mdx), and an image of its own. It has no case, no display, and no connection for the power and reset buttons. What works on the Cube works here too.
+The NanoKVM Lite has the same base hardware as the [NanoKVM Cube](nanokvm-cube.mdx), and an image of its own. It has no case, no screen, and no connection for the power and reset buttons.
 
 ## At a glance
 
@@ -17,7 +17,7 @@ The NanoKVM Lite has the same base hardware as the [NanoKVM Cube](nanokvm-cube.m
 | Video software | Open source on the main chip, with our own encoder firmware. [Details](../project/open-video.mdx#nanokvm-cube-and-pcie) |
 | Network | 100 Mbit/s, cable only |
 | Power | 5 V from the USB port of the computer, about 1 W |
-| Display | None |
+| Screen on the device | None |
 | Power and reset buttons | None |
 | Storage | microSD card, not included |
 | Name in Gluur | `nanokvm-lite` |
@@ -56,7 +56,7 @@ Use a normal 5 V USB port. Sipeed warns that a supply that gives 12 V without as
 
 - A screen size of 1366 × 768 does not work. See [Screen sizes](../using/screen-keyboard-mouse.mdx#screen-sizes).
 - If the computer turns its USB ports off when it shuts down, the Lite turns off too.
-- Without a display, find the device at `gluur.local` or in the list of devices of your router.
+- The Lite has no screen that shows its address. Find it at `gluur.local`, or in the list of devices of your router.
 - The Lite has no clock with a battery. After a power cut, login codes from an app can fail until it has the time from the network. See [Setting the clock](../managing/clock.mdx).
 
 ## Sources

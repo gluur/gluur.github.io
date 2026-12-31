@@ -28,7 +28,7 @@ export const boards = [
   { slug: 'nanokvm-cube', maker: 'Sipeed', name: 'NanoKVM Cube', text: 'Small cube for the desk, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm', can: {
     video: ['tested', 'Up to 1920 × 1080'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
     power: ['untested', 'With the ATX adapter board'], screen: ['tested', '128 × 64 pixels'], wifi: ['absent', ''], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
-  { slug: 'nanokvm-lite', maker: 'Sipeed', name: 'NanoKVM Lite', text: 'The Cube without case and display, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm-lite', can: {
+  { slug: 'nanokvm-lite', maker: 'Sipeed', name: 'NanoKVM Lite', text: 'The Cube without case and screen, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm-lite', can: {
     video: ['tested', 'Up to 1920 × 1080'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
     power: ['absent', ''], screen: ['absent', ''], wifi: ['absent', ''], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
   { slug: 'nanokvm-pcie', maker: 'Sipeed', name: 'NanoKVM PCIe', text: 'Card for inside a computer, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm', can: {

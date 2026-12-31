@@ -5,13 +5,13 @@ description: The devices that Gluur supports, the ones in development, and how f
 
 import {boards, features, words} from '@site/src/data/boards.mjs';
 
-Gluur supports the three NanoKVM devices with the chip SG2002. We are working on the others.
+Gluur supports the NanoKVM Cube, NanoKVM Lite, and NanoKVM PCIe. We are working on the others. The page of each device shows its ports, what works, and how to install Gluur.
 
 ## Supported
 
 <Boards stage="supported" />
 
-Our SD card images are made for these devices, and we fix what does not work on them. There are signed [updates](/updates/) for all three. The [images for a first installation](https://github.com/gluur/gluur/releases) are test versions so far. The page of each device shows what works.
+There are SD card images and signed [updates](/updates/) for all three, and we fix what does not work on them. So far these are test versions.
 
 ## In development
 
@@ -21,16 +21,6 @@ For the Raspberry Pi 4 and PiKVM there is a [package](https://github.com/gluur/s
 
 The GL.iNet Comet PoE has no page here yet. So far there is only [a Linux kernel for it](https://github.com/gluur/gluur/tree/main/soc/rv1126).
 
-## What the states of a part mean
-
-| State | Meaning |
-|---|---|
-| <State is="tested" /> | It works on this device |
-| <State is="untested" /> | It is built, but was not tried on a device yet |
-| <State is="planned" /> | Work has begun. At most there is a package to try |
-| <State is="missing" /> | Gluur cannot do it on this device |
-| <State is="absent" /> | The device does not have this part |
-
 ## Comparing the devices
 
 <table>
@@ -39,6 +29,16 @@ The GL.iNet Comet PoE has no page here yet. So far there is only [a Linux kernel
 </table>
 
 The page of each device has the complete list, with the virtual drive, Wi-Fi, and updates.
+
+### What the states mean
+
+| State | Meaning |
+|---|---|
+| <State is="tested" /> | It works on this device |
+| <State is="untested" /> | It is built, but was not tried on a device yet |
+| <State is="planned" /> | Work has begun. At most there is a package to try |
+| <State is="missing" /> | Gluur cannot do it on this device |
+| <State is="absent" /> | The device does not have this part |
 
 ## Devices that do not work
 

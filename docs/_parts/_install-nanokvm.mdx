@@ -10,7 +10,7 @@ export const Only = ({when, children}) => (when ? children : null);
 
 :::caution[Caution]
 
-Leave the cable for the power and reset buttons off until the page of the device works. The power button was not tried yet. Keep the original SD card, so that you can go back.
+Leave the cable for the power and reset buttons off until the page of the device works. The power button was not tried yet.
 
 :::
 
@@ -24,7 +24,7 @@ You need:
 - a computer with a card reader
 - a network cable to a router that gives out addresses
 
-Everything on the card is erased. The [install page](/install/) shows these steps with pictures.
+The new card is erased, so use one without files that you need. <Only when={!props.lite}>Keep the original card, so that you can go back.</Only> The [install page](/install/) shows these steps with pictures.
 
 ### Steps
 
@@ -60,7 +60,7 @@ Everything on the card is erased. The [install page](/install/) shows these step
 
    <CodeBlock language="powershell">{`Get-FileHash ${props.lite ? 'gluur-nanokvm-lite-VERSION.img' : 'gluur-nanokvm-VERSION.img'}`}</CodeBlock>
 
-   If it is another number, do not use the image.
+   If the number is different, do not use the image.
 
    To check the signature too, you need `openssl`, which comes with [Git for Windows](https://git-scm.com/downloads/win). Open [`release.pub.pem`](https://github.com/gluur/gluur/blob/main/keys/release.pub.pem), select **Download raw file**, and put it in the same folder. Run this in Git Bash. It must say `Verified OK`:
 
@@ -83,7 +83,7 @@ Everything on the card is erased. The [install page](/install/) shows these step
 
    <CodeBlock language="bash">{`diskutil unmountDisk /dev/diskN\nsudo dd if=${props.lite ? 'gluur-nanokvm-lite-VERSION.img' : 'gluur-nanokvm-VERSION.img'} of=/dev/rdiskN bs=4m\ndiskutil eject /dev/diskN`}</CodeBlock>
 
-   If you prefer a program with windows, use [Raspberry Pi Imager](https://www.raspberrypi.com/software/), and select **Use custom** for the image.
+   If you do not want to use the terminal, use [Raspberry Pi Imager](https://www.raspberrypi.com/software/), and select **Use custom** for the image.
 
    </On>
    <On is="linux">
@@ -92,7 +92,7 @@ Everything on the card is erased. The [install page](/install/) shows these step
 
    <CodeBlock language="bash">{`sudo dd if=${props.lite ? 'gluur-nanokvm-lite-VERSION.img' : 'gluur-nanokvm-VERSION.img'} of=/dev/sdX bs=4M conv=fsync`}</CodeBlock>
 
-   If you prefer a program with windows, use [Raspberry Pi Imager](https://www.raspberrypi.com/software/), and select **Use custom** for the image.
+   If you do not want to use the terminal, use [Raspberry Pi Imager](https://www.raspberrypi.com/software/), and select **Use custom** for the image.
 
    </On>
 
@@ -102,4 +102,4 @@ Everything on the card is erased. The [install page](/install/) shows these step
 
 5. Connect the cables as in the drawing. <Only when={!props.lite}>Leave the cable for the power and reset buttons off for now. Do not hold a button of the device while the power comes on, because that opens [the SD card as a USB drive](/docs/managing/sd-card/).</Only>
 
-6. Wait about three minutes, then continue with [Setting up a device](/docs/getting-started/setting-up/).
+6. Wait about three minutes. The first start takes that long. Then continue with [Setting up a device](/docs/getting-started/setting-up/).

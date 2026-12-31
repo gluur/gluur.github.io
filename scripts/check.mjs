@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { boards, features, makers, words } from '../src/data/boards.mjs';
 
 const SECTIONS = ['At a glance', 'Connecting', 'What works', 'Installing', 'Going back to the original system', 'Known limits', 'Sources'];
-const GLANCE = ['Processor', 'HDMI input', 'Video software', 'Network', 'Power', 'Display', 'Power and reset buttons', 'Storage', 'Name in Gluur'];
+const GLANCE = ['Processor', 'HDMI input', 'Video software', 'Network', 'Power', 'Screen on the device', 'Power and reset buttons', 'Storage', 'Name in Gluur'];
 const wrong = [];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const bare = (s) => s.replace(/```[\s\S]*?```/g, '').replace(/^---[\s\S]*?\n---/, '');
