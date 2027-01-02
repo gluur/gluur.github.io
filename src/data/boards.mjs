@@ -34,7 +34,7 @@ export const boards = [
     power: ['absent', ''], screen: ['absent', ''], wifi: ['absent', ''], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
   { slug: 'nanokvm-pcie', maker: 'Sipeed', name: 'NanoKVM PCIe', text: 'Card for inside a computer, by Sipeed', stage: 'supported', install: ['card'], image: 'nanokvm', can: {
     video: ['tested', 'Up to 1920 × 1080'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'],
-    power: ['untested', 'Straight to the front panel pins. The reset button works'], screen: ['tested', '64 × 32 pixels, with its button'], wifi: ['untested', 'Optional part of the card'], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
+    power: ['untested', 'Straight to the front panel pins. The reset button works, and the power button was not tried yet'], screen: ['tested', '64 × 32 pixels, with its button'], wifi: ['untested', 'Optional part of the card'], network: ['untested', ''], updates: ['tested', 'Test versions so far'] } },
   { slug: 'raspberry-pi-4', maker: 'Raspberry Pi', name: 'Raspberry Pi 4', text: 'With an HDMI HAT or a USB capture stick', stage: 'development', install: ['package'], can: {
     video: ['untested', 'The encoder and the page work with test pictures. No HAT or capture stick was tried'], input: ['untested', usbPi], drive: ['untested', usbPi],
     power: ['untested', 'With your own wiring'], screen: ['untested', 'Optional, with your own wiring'], ...pi } },
@@ -44,9 +44,9 @@ export const boards = [
   { slug: 'jetkvm', maker: 'JetKVM', name: 'JetKVM', text: 'Small box with a touch screen', stage: 'development', install: ['card'], image: 'jetkvm',
     card: { which: 'This is for the JetKVM with a card slot. The original model has no slot, and Gluur is not ready for it yet. Use a new card, and keep the one from your JetKVM: the original system is on it.',
       put: 'Take the power away, take the old card out of the slot on the right side, and put the new one in. With the old card, the original system starts again.' }, can: {
-    video: ['tested', 'Sizes up to 1920 × 1080'], input: ['tested', ''], drive: ['tested', ''], power: ['planned', 'With the ATX or DC board of JetKVM'],
+    video: ['tested', 'Up to 1920 × 1080'], input: ['tested', ''], drive: ['tested', 'CD and disk images, read only'], power: ['planned', 'With the ATX or DC board of JetKVM'],
     screen: ['tested', '280 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['untested', ''], updates: ['untested', ''] } },
   { slug: 'picokvm', maker: 'Luckfox', name: 'Luckfox PicoKVM', text: 'Small metal box with a touch screen', stage: 'development', install: ['usb', 'card'], image: 'luckfox-picokvm', can: {
-    video: ['tested', 'Sizes up to 1920 × 1080'], input: ['tested', ''], drive: ['untested', ''], power: ['missing', 'Needs an extra board, which Gluur does not know yet'],
-    screen: ['tested', '240 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['untested', ''], updates: ['untested', ''] } },
+    video: ['tested', 'Up to 1920 × 1080'], input: ['tested', 'Also in a BIOS'], drive: ['untested', ''], power: ['missing', 'Needs an extra board, which Gluur does not know yet'],
+    screen: ['tested', '240 × 240 pixels, with colour and touch'], wifi: ['absent', ''], network: ['untested', ''], updates: ['tested', 'From a file. The button for a new version was not tried yet'] } },
 ];
